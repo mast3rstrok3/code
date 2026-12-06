@@ -32,13 +32,11 @@ function DevelopmentBranchRow() {
       serverScoped
       settingKeys={["worktreeBaseBranch"]}
       {...searchableSetting("worktree-base-branch")}
-      description={gt(
-        "New worktrees start from this branch unless you pick another. Leave empty to use dev when the repository has it, else its default branch.",
-      )}
+      description={gt`New worktrees start from this branch unless you pick another. Leave empty to use dev when the repository has it, else its default branch.`}
       resetAction={
         mixed || settings.worktreeBaseBranch !== null ? (
           <SettingResetButton
-            ariaLabel={gt("Reset development branch to default")}
+            ariaLabel={gt`Reset development branch to default`}
             onClick={() => updateSettings({ worktreeBaseBranch: null })}
           />
         ) : null
@@ -52,10 +50,10 @@ function DevelopmentBranchRow() {
             const branch = next.trim();
             updateSettings({ worktreeBaseBranch: branch === "" ? null : branch });
           }}
-          placeholder={mixed ? gt("Mixed") : gt("dev, else default")}
+          placeholder={mixed ? gt`Mixed` : gt`dev, else default`}
           autoCapitalize="none"
           spellCheck={false}
-          aria-label={gt("Development branch")}
+          aria-label={gt`Development branch`}
         />
       }
     />
@@ -72,14 +70,12 @@ function StartFromRemoteRow() {
       serverScoped
       settingKeys={["newWorktreesStartFromOrigin"]}
       {...searchableSetting("start-from-origin")}
-      description={gt(
-        "Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.",
-      )}
+      description={gt`Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.`}
       resetAction={
         settings.newWorktreesStartFromOrigin !==
         DEFAULT_UNIFIED_SETTINGS.newWorktreesStartFromOrigin ? (
           <SettingResetButton
-            ariaLabel={gt("Reset new worktrees start from remote to default")}
+            ariaLabel={gt`Reset new worktrees start from remote to default`}
             onClick={() =>
               updateSettings({
                 newWorktreesStartFromOrigin: DEFAULT_UNIFIED_SETTINGS.newWorktreesStartFromOrigin,
@@ -95,7 +91,7 @@ function StartFromRemoteRow() {
           onCheckedChange={(checked) =>
             updateSettings({ newWorktreesStartFromOrigin: Boolean(checked) })
           }
-          aria-label={gt("Start new worktrees from remote by default")}
+          aria-label={gt`Start new worktrees from remote by default`}
         />
       }
     />
@@ -112,7 +108,7 @@ export function WorktreesSettingsPanel() {
     <SettingsPageContainer>
       <SettingsSection
         id="worktree-creation"
-        title={gt("Creation", { $context: "settings section about creating worktrees" })}
+        title={gt({ context: "settings section about creating worktrees" })`Creation`}
       >
         {!isProjectScope && <WorktreesDirectoryRow />}
         <DevelopmentBranchRow />
@@ -121,7 +117,7 @@ export function WorktreesSettingsPanel() {
           <WorktreeSubmodulesRow />
         </AdvancedSettings>
       </SettingsSection>
-      <SettingsSection id="worktree-branches" title={gt("Branches")}>
+      <SettingsSection id="worktree-branches" title={gt`Branches`}>
         <BranchNamingSettings />
       </SettingsSection>
       <WorktreeCleanupSection />

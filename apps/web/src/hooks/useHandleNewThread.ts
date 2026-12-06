@@ -56,7 +56,7 @@ import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore"
 import { getClientSettings, useClientSettings } from "./useSettings";
 import { toastManager } from "../components/ui/toast";
 import { m } from "../i18n/messages";
-import { msg } from "gt-react";
+import { msg, part, plural } from "gt-react";
 import { getLocalStorageItem, useLocalStorage } from "./useLocalStorage";
 import * as Schema from "effect/Schema";
 import { useAtomValue } from "@effect/atom-react";
@@ -212,10 +212,13 @@ export function createNewThreadHandler(router: AnyRouter) {
           toastManager.add({
             type: "warning",
             title: m(
-              msg(
-                "{count, plural, one {# attachment stayed} other {# attachments stayed}} in the original draft",
+              msg`${plural(
                 { count: remainingCount },
-              ),
+                {
+                  one: part`${{ count: remainingCount }} attachment stayed in the original draft`,
+                  other: part`${{ count: remainingCount }} attachments stayed in the original draft`,
+                },
+              )}`,
             ),
             description: m(msg("Return to the original draft or attach the files again.")),
           });
@@ -382,9 +385,10 @@ export function createNewThreadHandler(router: AnyRouter) {
             ...(carryInteractionMode ? { interactionMode: carryInteractionMode } : {}),
           });
         }
-        const storedDraft = getComposerDraft(emptyStoredDraftThread.draftId);
-        const storedDraftHasExplicitModelPick = hasExplicitComposerModelSelection(storedDraft);
-        if (!storedDraftHasExplicitModelPick) {
+        if (
+          !isDraftAlreadyOpen ||
+          !hasExplicitComposerModelSelection(getComposerDraft(emptyStoredDraftThread.draftId))
+        ) {
           applyStickyState(emptyStoredDraftThread.draftId);
           const modelSelectionOverride = resolveModelSelectionOverride(
             emptyStoredDraftThread.draftId,
