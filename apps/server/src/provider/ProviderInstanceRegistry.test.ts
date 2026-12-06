@@ -36,6 +36,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as PubSub from "effect/PubSub";
+import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 import { HttpClient, HttpClientResponse } from "effect/http";
@@ -1126,6 +1127,45 @@ describe("ProviderInstanceRegistry secret environment", () => {
       yield* mutator.reconcile({ ...fixture.configMap });
       expect(fixture.reads).toHaveLength(readsAtStartup);
       expect(yield* registry.listUnavailable).toHaveLength(1);
+    });
+  });
+
+  // Agent shells reach the Stacks controller this server uses, with its own token (ADR 0018 in
+  // healthcare-infra); the instance's own variables still win.
+  it.effect("gives every instance this server's app stack controller", () => {
+    const fixture = setup({ [secret.reference]: "sk-live" });
+    return Effect.gen(function* () {
+      yield* fixture.make.pipe(
+        Effect.provide(
+          Layer.effect(
+            ServerConfig.ServerConfig,
+            Effect.gen(function* () {
+              const config = yield* ServerConfig.ServerConfig;
+              return {
+                ...config,
+                appStackBackendUrl: new URL("https://stacks.example.test"),
+                appStackBackendBearerToken: Redacted.make("controller-token"),
+              };
+            }),
+          ).pipe(
+            Layer.provide(ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "stack-env" })),
+            Layer.provide(NodeServices.layer),
+          ),
+        ),
+      );
+
+      expect(fixture.created).toEqual([
+        [
+          {
+            name: "APP_DEV_STACK_API_URL",
+            value: "https://stacks.example.test/api/app-dev-stacks",
+            sensitive: false,
+          },
+          { name: "APP_DEV_STACK_API_TOKEN", value: "controller-token", sensitive: true },
+          { name: "OPENAI_API_KEY", value: "sk-live", sensitive: true },
+          { name: "BASE_URL", value: "https://example.test", sensitive: false },
+        ],
+      ]);
     });
   });
 

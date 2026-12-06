@@ -27,6 +27,8 @@ import * as Stream from "effect/Stream";
 
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 
+import { appStackEnvironment } from "../appStackEnvironment.ts";
+import * as ServerConfig from "../config.ts";
 import { buildUnavailableProviderSnapshot } from "./unavailableProviderSnapshot.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
 import type { AnyProviderDriver, ProviderInstance } from "@t3tools/provider-core/server/driver";
@@ -266,6 +268,7 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
   readonly entry: ProviderInstanceConfig;
   readonly deferSecrets: boolean;
   readonly carriedSecrets?: InstanceSecrets | undefined;
+  readonly serverEnvironment: ResolvedProviderInstanceEnvironment;
 }): Effect.fn.Return<
   | { readonly kind: "live"; readonly live: LiveEntry }
   | {
@@ -284,6 +287,7 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
     entry,
     deferSecrets,
     carriedSecrets,
+    serverEnvironment,
   } = input;
   const blocked = input.blockedReason(entry.driver);
   if (blocked !== undefined) {
@@ -380,7 +384,12 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
       instanceId,
       displayName: entry.displayName,
       accentColor: entry.accentColor,
-      environment: secrets.environment,
+      environment: [
+        ...serverEnvironment.filter(
+          (variable) => !secrets.environment.some(({ name }) => name === variable.name),
+        ),
+        ...secrets.environment,
+      ],
       enabled,
       usageAccess: Effect.sync(() => usageAccess),
       config:
@@ -428,13 +437,14 @@ const makeReconcile = <R>(input: {
   readonly driversById: ReadonlyMap<ProviderDriverKind, AnyProviderDriver<R>>;
   readonly blockedReason: BlockedReason;
   readonly parentScope: Scope.Scope;
+  readonly serverEnvironment: ResolvedProviderInstanceEnvironment;
 }): ((
   configMap: ProviderInstanceConfigMap,
   rebuild?: ReadonlySet<ProviderInstanceId>,
   deferSecrets?: boolean,
   carried?: ReadonlyMap<ProviderInstanceId, InstanceSecrets>,
 ) => Effect.Effect<void, never, R | SecretResolver.SecretResolver>) => {
-  const { state, driversById, blockedReason, parentScope } = input;
+  const { state, driversById, blockedReason, parentScope, serverEnvironment } = input;
   return (configMap, rebuild = new Set(), deferSecrets = false, carried = new Map()) =>
     Effect.gen(function* () {
       const previousEntries = yield* Ref.get(state.entries);
@@ -544,6 +554,7 @@ const makeReconcile = <R>(input: {
           entry,
           deferSecrets,
           carriedSecrets: carried.get(instanceId),
+          serverEnvironment,
         });
         if (result.kind === "live") {
           builtEntries.set(instanceId, result.live);
@@ -588,6 +599,17 @@ const makeReconcile = <R>(input: {
     });
 };
 
+// Every instance's agent shells reach the Stacks controller this server uses, with this server's
+// token, so tools such as Rudi's `pnpm check` can ask it for check jobs and services. A variable
+// the instance sets itself wins.
+const serverEnvironmentOf: Effect.Effect<ResolvedProviderInstanceEnvironment> = Effect.map(
+  Effect.serviceOption(ServerConfig.ServerConfig),
+  (config) =>
+    Object.entries(appStackEnvironment(Option.getOrUndefined(config)) ?? {}).map(
+      ([name, value]) => ({ name, value, sensitive: name === "APP_DEV_STACK_API_TOKEN" }),
+    ),
+);
+
 export const makeProviderInstanceRegistry = Effect.fn(
   "ProviderInstanceRegistry.makeProviderInstanceRegistry",
 )(function* <R>(input: {
@@ -629,6 +651,7 @@ export const makeProviderInstanceRegistry = Effect.fn(
     driversById,
     blockedReason: input.blockedReason ?? (() => undefined),
     parentScope,
+    serverEnvironment: yield* serverEnvironmentOf,
   });
   const configMapRef = yield* Ref.make(input.configMap);
   const semaphore = yield* Semaphore.make(1);
