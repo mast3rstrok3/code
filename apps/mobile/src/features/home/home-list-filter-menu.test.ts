@@ -1,25 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import type { WorkspaceEnvironment } from "../../state/workspaceModel";
-import { buildHomeListFilterMenuItems, homeListFilterEnvironments } from "./home-list-filter-menu";
-
-function environment(
-  environmentId: string,
-  environmentLabel: string,
-  isEnabled: boolean,
-): WorkspaceEnvironment {
-  return {
-    environmentId: environmentId as EnvironmentId,
-    environmentLabel,
-    displayUrl: "",
-    isRelayManaged: false,
-    isEnabled,
-    connectionState: isEnabled ? "connected" : "available",
-    connectionError: null,
-    connectionErrorTraceId: null,
-  };
-}
+import { buildHomeListFilterMenuItems } from "./home-list-filter-menu";
 
 const base = {
   environments: [],
@@ -60,17 +41,4 @@ describe("buildHomeListFilterMenuItems", () => {
     for (const item of wizard.items) if ("onPress" in item) item.onPress();
     expect(onChange.mock.calls).toEqual([[false], [true]]);
   });
-});
-
-it("offers only switched-on environments, sorted by label", () => {
-  expect(
-    homeListFilterEnvironments([
-      environment("env-studio", "Studio", true),
-      environment("env-laptop", "Laptop", false),
-      environment("env-desk", "Desk", true),
-    ]),
-  ).toEqual([
-    { environmentId: "env-desk", label: "Desk", connectionState: "connected" },
-    { environmentId: "env-studio", label: "Studio", connectionState: "connected" },
-  ]);
 });

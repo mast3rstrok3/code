@@ -41,7 +41,7 @@ export function SkillMarkdown({
             aria-pressed={showRaw}
           >
             {showRaw ? <TextIcon /> : <CodeIcon />}
-            {showRaw ? gt("Show formatted") : gt("Show raw")}
+            {showRaw ? gt`Show formatted` : gt`Show raw`}
           </Button>
           {parsed.envelopeTag && !showRaw ? (
             <span className="text-2xs text-muted-foreground">
