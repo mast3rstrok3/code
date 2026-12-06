@@ -39,13 +39,13 @@ export function ThreadListFilters(props: {
       contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 2, paddingBottom: 10, gap: 8 }}
     >
       <ListFilterMenu
-        label={selectedEnvironment?.label ?? gt("All environments")}
-        accessibilityLabel={gt("Filter threads by environment")}
+        label={selectedEnvironment?.label ?? gt`All environments`}
+        accessibilityLabel={gt`Filter threads by environment`}
         active={selectedEnvironment !== undefined}
         actions={[
           {
             id: "all",
-            title: gt("All environments"),
+            title: gt`All environments`,
             state: props.selectedEnvironmentId === null ? "on" : "off",
           },
           ...props.environments.map((environment) => ({
@@ -68,13 +68,13 @@ export function ThreadListFilters(props: {
         }}
       />
       <ListFilterMenu
-        label={selectedProject?.label ?? gt("All projects")}
-        accessibilityLabel={gt("Filter threads by project")}
+        label={selectedProject?.label ?? gt`All projects`}
+        accessibilityLabel={gt`Filter threads by project`}
         active={selectedProject !== undefined}
         actions={[
           {
             id: "all",
-            title: gt("All projects"),
+            title: gt`All projects`,
             state: props.selectedProjectKey === null ? "on" : "off",
           },
           ...props.projects.map((project) => ({
@@ -99,7 +99,7 @@ export function ThreadListFilters(props: {
           <ListFilterMenu
             key={scope.environmentId}
             label={selected?.title ?? scope.title}
-            accessibilityLabel={`Filter threads by ${scope.title.toLowerCase()}`}
+            accessibilityLabel={gt`Filter threads by ${{ scope: scope.title.toLowerCase() }}`}
             active={selected !== undefined}
             actions={scope.options.map((option) => ({
               id: option.key,
@@ -115,7 +115,7 @@ export function ThreadListFilters(props: {
       workspaceUserMenuIsCustomized(props.userScopes) ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("Reset thread filters")}
+          accessibilityLabel={gt`Reset thread filters`}
           className="h-8 w-8 items-center justify-center"
           onPress={() => {
             props.onEnvironmentChange(null);

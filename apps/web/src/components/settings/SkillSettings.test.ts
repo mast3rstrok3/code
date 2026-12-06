@@ -12,7 +12,7 @@ import {
 describe("skill catalog settings", () => {
   it("publishes skill and doc navigation entries", () => {
     expect(
-      settingsNavGroups(false)
+      settingsNavGroups(false, false)
         .flatMap((group) => group.paths)
         .filter((to) => to === "/settings/skills" || to === "/settings/docs"),
     ).toEqual(["/settings/skills", "/settings/docs"]);

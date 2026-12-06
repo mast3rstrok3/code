@@ -3,7 +3,6 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   buildT3ProjectFileJsonSchema,
-  parseT3ProjectFile,
   resolveAppReviewE2eCommands,
   resolveImplementationValidationCommands,
   T3ProjectFileFromJson,
@@ -42,14 +41,18 @@ describe("buildT3ProjectFileJsonSchema", () => {
     expect(Object.keys(schema.properties).sort()).toEqual([
       "$schema",
       "defaultThreadEnvMode",
+      "e2eAffectedCommands",
       "e2eCommands",
       "e2eConcurrency",
       "e2ePreflight",
       "e2ePrepare",
       "e2eTimeoutMinutes",
       "iconPath",
+      "ignoreRepositories",
       "scripts",
       "validationCommands",
+      "worktreeLayout",
+      "worktreeSparsePatternsPath",
       "worktreeSubmodules",
     ]);
     const e2eCommands = JSON.stringify(schema.properties.e2eCommands);
@@ -75,6 +78,7 @@ describe("buildT3ProjectFileJsonSchema", () => {
       "previewUrl",
       "runOnSettle",
       "runOnWorktreeCreate",
+      "stopOnSettle",
     ]);
   });
 
@@ -121,16 +125,5 @@ describe("resolveAppReviewE2eCommands", () => {
     expect(resolveAppReviewE2eCommands(projectFile)).toEqual(["pnpm test:e2e"]);
     expect(resolveAppReviewE2eCommands(decodeJson("{}"))).toEqual([]);
     expect(resolveAppReviewE2eCommands(null)).toEqual([]);
-  });
-});
-
-describe("parseT3ProjectFile", () => {
-  it("reads project defaults from JSONC with a URL in a block comment", () => {
-    expect(
-      parseT3ProjectFile(`{
-        /* See https://t3.codes/schema/t3.json */
-        "defaultThreadEnvMode": "worktree"
-      }`),
-    ).toEqual({ defaultThreadEnvMode: "worktree" });
   });
 });

@@ -10,8 +10,10 @@ import {
   type ScopedThreadRef,
 } from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
+import { msg } from "gt-react";
 
 import { PREVIEW_RECENT_URL_LIMIT } from "./components/preview/previewConstants";
+import { m } from "./i18n/messages";
 import { appAtomRegistry } from "./rpc/atomRegistry";
 
 export interface DesktopPreviewOverlay {
@@ -26,6 +28,7 @@ export interface DesktopPreviewOverlay {
   audioMuted: boolean;
   audible: boolean;
   controller: "human" | "agent" | "none";
+  viewerSize: { readonly width: number; readonly height: number } | null;
   favicon: DesktopPreviewFavicon | null;
 }
 
@@ -411,6 +414,8 @@ function isPreviewStateEqual(
       previous.audioMuted === next.audioMuted &&
       previous.audible === next.audible &&
       previous.controller === next.controller &&
+      previous.viewerSize?.width === next.viewerSize?.width &&
+      previous.viewerSize?.height === next.viewerSize?.height &&
       previous.favicon?.dataUrl === next.favicon?.dataUrl &&
       previous.favicon?.pageUrl === next.favicon?.pageUrl &&
       previous.favicon?.capturedAt === next.favicon?.capturedAt)
@@ -557,8 +562,12 @@ export function resolvePreviewRuntimeCapability(
     message:
       previewBrowser?.message ??
       (previewBrowser?.status === "disabled"
-        ? "Server-hosted browser preview is disabled."
-        : "Preview is only available in the T3 Code desktop app or with a server-hosted browser."),
+        ? m(msg("Server-hosted browser preview is disabled."))
+        : m(
+            msg(
+              "Preview is only available in the T3 Code desktop app or with a server-hosted browser.",
+            ),
+          )),
   };
 }
 
