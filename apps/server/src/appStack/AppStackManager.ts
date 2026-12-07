@@ -473,8 +473,10 @@ export class AppStackManager extends Context.Service<
               ),
             ),
           ),
+          // A 404 means the stack is already gone, often because deleting another
+          // member of its bundle took it along.
           Effect.flatMap((response) =>
-            response.status >= 200 && response.status < 300
+            (response.status >= 200 && response.status < 300) || response.status === 404
               ? Effect.succeed({ deleted: true as const })
               : responseMessage(response).pipe(
                   Effect.flatMap((message) =>

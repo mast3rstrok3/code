@@ -21,6 +21,7 @@ import {
   appStackStatusFilterCounts,
   autoCreateNotice,
   defaultAppStackBundleSelection,
+  deleteAppStacks,
   isProtectedAppStack,
   missingAppStackBundleMembers,
   normalizePreviewHref,
@@ -257,6 +258,24 @@ describe("AppStackPanel list management", () => {
       ),
     ).toBe("Failed to delete 1 of 3 App Stacks. Broken stack: Denied");
     expect(appStackBulkDeleteFailureMessage([], 2)).toBeNull();
+  });
+
+  it("deletes each bundle once and reports a failure against every selected member", async () => {
+    const deleted: string[] = [];
+    const failures = await deleteAppStacks(
+      [
+        makeStack({ id: "rudi", bundleId: "bundle-a" }),
+        makeStack({ id: "cortex", bundleId: "bundle-a" }),
+        makeStack({ id: "solo" }),
+        makeStack({ id: "web", bundleId: "bundle-b" }),
+      ],
+      async (stack) => {
+        deleted.push(stack.id);
+        return stack.id === "web" ? "Denied" : null;
+      },
+    );
+    expect(deleted).toEqual(["rudi", "solo", "web"]);
+    expect(failures.map(({ stack, message }) => [stack.id, message])).toEqual([["web", "Denied"]]);
   });
 });
 

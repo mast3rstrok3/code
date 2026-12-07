@@ -837,6 +837,25 @@ it.effect("reports all-mode as unsupported for remote all-stack log reads", () =
   }).pipe(Effect.provide(layer));
 });
 
+it.effect("treats a stack the controller no longer has as deleted", () => {
+  const requests: Array<HttpClientRequest.HttpClientRequest> = [];
+  const layer = makeLayer({
+    bearerToken: "backend-token",
+    requests,
+    response: (request) =>
+      request.url.endsWith("/gone")
+        ? Response.json({ detail: "Stack not found" }, { status: 404 })
+        : new Response("Internal Server Error", { status: 500 }),
+  });
+
+  return Effect.gen(function* () {
+    const manager = yield* AppStackManager;
+    assert.deepEqual(yield* manager.delete({ stackId: "gone" }), { deleted: true });
+    const error = yield* manager.delete({ stackId: "broken" }).pipe(Effect.flip);
+    assert.equal(error.status, 500);
+  }).pipe(Effect.provide(layer));
+});
+
 it.effect("posts the protection toggle to the controller", () => {
   const requests: Array<HttpClientRequest.HttpClientRequest> = [];
   const layer = makeLayer({
