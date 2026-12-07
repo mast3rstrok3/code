@@ -3,6 +3,7 @@ import { displayStackName } from "@t3tools/client-runtime/app-stack-logs";
 import {
   appStackBulkDeleteConfirmation,
   appStackBulkDeleteFailureMessage,
+  deleteAppStacks,
   appStackProtectionAction,
   appStackStartShape,
   autoCreateNotice,
@@ -229,12 +230,7 @@ export function useAppStackActions(input: {
       destructive: true,
       onConfirm: () => {
         setError(null);
-        void Promise.all(
-          stacks.map(async (stack) => ({ stack, message: await executeDelete(stack) })),
-        ).then((results) => {
-          const failures = results.flatMap((result) =>
-            result.message === null ? [] : [{ stack: result.stack, message: result.message }],
-          );
+        void deleteAppStacks(stacks, executeDelete).then((failures) => {
           setError(appStackBulkDeleteFailureMessage(failures, stacks.length));
           input.onChanged();
           onDone(new Set(failures.map(({ stack }) => stack.id)));

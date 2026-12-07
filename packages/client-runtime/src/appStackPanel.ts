@@ -203,6 +203,32 @@ export function appStackBulkDeleteConfirmation(count: number): string {
   ].join("\n");
 }
 
+/**
+ * Deletes each bundle once. The controller deletes a whole bundle with any
+ * member, and parallel deletes of one bundle deadlock in its database.
+ */
+export async function deleteAppStacks(
+  stacks: ReadonlyArray<AppStack>,
+  deleteStack: (stack: AppStack) => Promise<string | null>,
+): Promise<AppStackDeleteFailure[]> {
+  const bundles = new Map<string, { readonly target: AppStack; readonly members: AppStack[] }>();
+  for (const stack of stacks) {
+    const key = stack.bundleId ?? stack.id;
+    const bundle = bundles.get(key);
+    if (bundle === undefined) bundles.set(key, { target: stack, members: [stack] });
+    else bundle.members.push(stack);
+  }
+  const results = await Promise.all(
+    Array.from(bundles.values(), async ({ target, members }) => ({
+      members,
+      message: await deleteStack(target),
+    })),
+  );
+  return results.flatMap(({ members, message }) =>
+    message === null ? [] : members.map((stack) => ({ stack, message })),
+  );
+}
+
 export function appStackBulkDeleteFailureMessage(
   failures: ReadonlyArray<AppStackDeleteFailure>,
   totalCount: number,
