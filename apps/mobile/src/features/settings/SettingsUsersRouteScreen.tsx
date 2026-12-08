@@ -13,10 +13,12 @@ import {
 } from "@t3tools/contracts";
 import {
   addWorkspaceUserGithubOwnerToken,
+  canRemoveWorkspaceUser,
   clearWorkspaceUserGithubPersonalAccessToken,
   createWorkspaceUser,
   githubFineGrainedTokenUrl,
   githubOwnerTokenValidationMessage,
+  removeWorkspaceUser,
   removeWorkspaceUserGithubOwnerToken,
   renameWorkspaceUser,
   replaceWorkspaceUserGithubOwnerToken,
@@ -230,13 +232,14 @@ export function SettingsUserRouteScreen({
   readonly userId: WorkspaceUserId;
 }>) {
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
   const { openToken } = useSettingsUserNavigation();
   const { environmentId, userId } = route.params;
   const users = useWorkspaceUsers(environmentId);
   const user = users?.find((candidate) => candidate.id === userId) ?? null;
   const canWrite = useEnvironmentScope(environmentId, AuthSettingsWriteScope);
   const save = useSaveWorkspaceUsers(environmentId);
-  const [pending, setPending] = useState<"rename" | "legacy" | null>(null);
+  const [pending, setPending] = useState<"rename" | "legacy" | "remove" | null>(null);
 
   const promptRename = () => {
     if (!users || !user) return;
@@ -274,6 +277,24 @@ export function SettingsUserRouteScreen({
         void save(clearWorkspaceUserGithubPersonalAccessToken(users, user.id)).finally(() =>
           setPending(null),
         );
+      },
+    });
+  };
+
+  const confirmRemoveUser = () => {
+    if (!users || !user) return;
+    Dialog.confirm({
+      title: `Remove ${user.displayName}?`,
+      message:
+        "Their GitHub tokens are deleted. Their threads and projects stay and show under All users. Adding a user with the same name gives them back.",
+      confirmText: "Remove",
+      destructive: true,
+      onConfirm: () => {
+        setPending("remove");
+        void save(removeWorkspaceUser(users, user.id)).then((saved) => {
+          setPending(null);
+          if (saved) navigation.goBack();
+        });
       },
     });
   };
@@ -358,6 +379,18 @@ export function SettingsUserRouteScreen({
                 />
               </View>
             </SettingsSection>
+            {canRemoveWorkspaceUser(user) ? (
+              <SettingsSection>
+                <ListActionRow
+                  icon="trash"
+                  tone="danger"
+                  label="Remove user"
+                  loading={pending === "remove"}
+                  disabled={disabled}
+                  onPress={confirmRemoveUser}
+                />
+              </SettingsSection>
+            ) : null}
           </>
         )}
       </ScreenScrollView>

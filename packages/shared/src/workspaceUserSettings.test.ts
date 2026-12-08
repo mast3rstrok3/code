@@ -1,4 +1,4 @@
-import { WorkspaceUserId, type WorkspaceUser } from "@t3tools/contracts";
+import { DEFAULT_WORKSPACE_USER_ID, WorkspaceUserId, type WorkspaceUser } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -7,6 +7,7 @@ import {
   createWorkspaceUser,
   githubFineGrainedTokenUrl,
   githubOwnerTokenValidationMessage,
+  removeWorkspaceUser,
   removeWorkspaceUserGithubOwnerToken,
   renameWorkspaceUser,
   replaceWorkspaceUserGithubOwnerToken,
@@ -61,6 +62,17 @@ describe("renameWorkspaceUser", () => {
       github,
     });
     expect(nextUsers?.[0]?.github).toBe(github);
+  });
+});
+
+describe("removeWorkspaceUser", () => {
+  it("removes another user but never the default user", () => {
+    const main = user({ id: DEFAULT_WORKSPACE_USER_ID, displayName: "Main" });
+    const alice = user({ id: "alice", displayName: "Alice" });
+
+    expect(removeWorkspaceUser([main, alice], alice.id)).toEqual([main]);
+    expect(removeWorkspaceUser([main, alice], main.id)).toBeNull();
+    expect(removeWorkspaceUser([main], WorkspaceUserId.make("missing"))).toBeNull();
   });
 });
 

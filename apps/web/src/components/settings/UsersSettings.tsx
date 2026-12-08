@@ -1,8 +1,25 @@
-import { CheckIcon, ExternalLinkIcon, KeyRoundIcon, PlusIcon, XIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ExternalLinkIcon,
+  KeyRoundIcon,
+  PlusIcon,
+  Trash2Icon,
+  XIcon,
+} from "lucide-react";
 import { useState } from "react";
-import type { GithubOwnerTokenVerification, WorkspaceUser } from "@t3tools/contracts";
+import {
+  DEFAULT_WORKSPACE_USER_ID,
+  type GithubOwnerTokenVerification,
+  type WorkspaceUser,
+} from "@t3tools/contracts";
 
-import { usePrimarySettings, useUpdatePrimarySettings } from "../../hooks/useSettings";
+import {
+  getClientSettings,
+  updateClientSettings,
+  usePrimarySettings,
+  useUpdatePrimarySettings,
+} from "../../hooks/useSettings";
+import { ensureLocalApi } from "../../localApi";
 import { usePrimaryEnvironmentId } from "../../state/environments";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -12,10 +29,12 @@ import { Input } from "../ui/input";
 import { SettingsPageContainer, SettingsSection } from "./settingsLayout";
 import {
   addWorkspaceUserGithubOwnerToken,
+  canRemoveWorkspaceUser,
   clearWorkspaceUserGithubPersonalAccessToken,
   createWorkspaceUser,
   githubFineGrainedTokenUrl,
   githubOwnerTokenValidationMessage,
+  removeWorkspaceUser,
   removeWorkspaceUserGithubOwnerToken,
   renameWorkspaceUser,
   replaceWorkspaceUserGithubOwnerToken,
@@ -60,6 +79,21 @@ function useVerifyGithubOwnerToken() {
   };
 }
 
+/** This device stops acting as or viewing a removed user; other devices fall back on their own. */
+function forgetRemovedWorkspaceUserLocally(userId: WorkspaceUser["id"]): void {
+  const { activeWorkspaceUserId, activeWorkspaceUserView } = getClientSettings();
+  const actingAsUser = activeWorkspaceUserId === userId;
+  const viewingUser =
+    activeWorkspaceUserView.kind === "user" && activeWorkspaceUserView.userId === userId;
+  if (!actingAsUser && !viewingUser) {
+    return;
+  }
+  void updateClientSettings({
+    ...(actingAsUser ? { activeWorkspaceUserId: DEFAULT_WORKSPACE_USER_ID } : {}),
+    ...(viewingUser ? { activeWorkspaceUserView: { kind: "all" } } : {}),
+  });
+}
+
 function updateWorkspaceUserArray(
   nextUsers: ReadonlyArray<WorkspaceUser> | null,
   onWorkspaceUsersChange: (users: ReadonlyArray<WorkspaceUser>) => void,
@@ -96,6 +130,23 @@ function WorkspaceUserSettingsRow({
     updateWorkspaceUserArray(nextUsers, onWorkspaceUsersChange);
   };
 
+  const handleRemove = async () => {
+    const confirmed = await ensureLocalApi()
+      .dialogs.confirm(
+        `Remove ${user.displayName}?\nTheir GitHub tokens are deleted. Their threads and projects stay and show under All users. Adding a user with the same name gives them back.`,
+        { variant: "destructive" },
+      )
+      .catch(() => false);
+    if (!confirmed) {
+      return;
+    }
+    const nextUsers = removeWorkspaceUser(workspaceUsers, user.id);
+    if (nextUsers) {
+      onWorkspaceUsersChange(nextUsers);
+      forgetRemovedWorkspaceUserLocally(user.id);
+    }
+  };
+
   return (
     <div className="grid gap-3 border-t border-border/60 px-4 py-3.5 first:border-t-0 sm:px-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -114,6 +165,21 @@ function WorkspaceUserSettingsRow({
             Stable user id <code className="text-2xs">{user.id}</code>
           </p>
         </div>
+        {canRemoveWorkspaceUser(user) ? (
+          <Button
+            type="button"
+            size="sm"
+            variant="destructive-outline"
+            onClick={() => void handleRemove()}
+          >
+            <Trash2Icon className="size-3.5" />
+            Remove user
+          </Button>
+        ) : (
+          <Badge variant="secondary" size="sm">
+            Main user
+          </Badge>
+        )}
       </div>
 
       <form

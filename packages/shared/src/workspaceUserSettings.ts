@@ -1,4 +1,4 @@
-import type { WorkspaceUser } from "@t3tools/contracts";
+import { DEFAULT_WORKSPACE_USER_ID, type WorkspaceUser } from "@t3tools/contracts";
 import {
   createWorkspaceUserIdFromDisplayName,
   hasWorkspaceUserDisplayNameConflict,
@@ -100,6 +100,23 @@ export function renameWorkspaceUser(
   return workspaceUsers.map((candidate) =>
     candidate.id === userId ? { ...candidate, displayName: validation.displayName } : candidate,
   );
+}
+
+/** The default user owns records saved before users existed, so it always stays. */
+export function canRemoveWorkspaceUser(user: WorkspaceUser): boolean {
+  return user.id !== DEFAULT_WORKSPACE_USER_ID;
+}
+
+/** Their threads and projects keep the id, so re-adding the same name takes them back. */
+export function removeWorkspaceUser(
+  workspaceUsers: ReadonlyArray<WorkspaceUser>,
+  userId: WorkspaceUser["id"],
+): ReadonlyArray<WorkspaceUser> | null {
+  const user = workspaceUsers.find((candidate) => candidate.id === userId);
+  if (!user || !canRemoveWorkspaceUser(user)) {
+    return null;
+  }
+  return workspaceUsers.filter((candidate) => candidate.id !== userId);
 }
 
 /** Removes the legacy token saved before tokens had owners. */
