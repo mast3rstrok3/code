@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off
+// oxlint-disable effecttsgo/node-builtin-import -- tests read recordings and launch Chromium through Node APIs.
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NodeEvents from "node:events";
 import * as NodeStream from "node:stream";

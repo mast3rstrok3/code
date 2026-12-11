@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - runs real git and the generated shell scripts against temporary directories.
+// oxlint-disable effecttsgo/node-builtin-import -- runs real git and the generated shell scripts against temporary directories.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";

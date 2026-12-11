@@ -300,7 +300,7 @@ const make = Effect.gen(function* () {
   const requestKey = Effect.fn("WizardService.requestKey")(function* (
     ...parts: ReadonlyArray<string>
   ) {
-    // @effect-diagnostics-next-line globalJsonInEffect:off - a JSON array keeps the parts apart.
+    // oxlint-disable-next-line effecttsgo/global-json-in-effect -- a JSON array keeps the parts apart.
     const bytes = new TextEncoder().encode(JSON.stringify(parts));
     const digest = yield* crypto.digest(Digest.sha256, bytes);
     return Hex.encode(digest).slice(0, 32);

@@ -1,4 +1,3 @@
-// @effect-diagnostics nodeBuiltinImport:off
 /**
  * T3's real `t3_background_wait` handler and ThreadManagementService over a Claude session.
  * Only the adapter is the eval's: like Claude's, it matches task IDs against the session's
@@ -40,7 +39,9 @@ import * as ThreadHandoff from "../../apps/server/src/peer/handoff/ThreadHandoff
 import * as PeerLinks from "../../apps/server/src/peer/PeerLinks.ts";
 import * as RemoteDelegation from "../../apps/server/src/peer/RemoteDelegation.ts";
 import * as SqlitePersistence from "../../apps/server/src/persistence/Sqlite.ts";
+import * as ProjectService from "../../apps/server/src/project/ProjectService.ts";
 import * as ServerSettings from "../../apps/server/src/serverSettings.ts";
+import * as GitVcsDriver from "../../apps/server/src/vcs/GitVcsDriver.ts";
 
 const threadId = ThreadId.make("mcp-tool-use-eval");
 const providerThreadId = ProviderThreadId.make("provider-thread:mcp-tool-use-eval");
@@ -112,6 +113,13 @@ export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWa
       ),
       Layer.provide(Layer.mock(PeerLinks.PeerLinks)({})),
       Layer.provide(Layer.mock(RemoteDelegation.RemoteDelegation)({})),
+      Layer.provide(
+        Layer.mergeAll(
+          Layer.mock(ProjectService.ProjectService)({}),
+          Layer.mock(GitVcsDriver.GitVcsDriver)({}),
+          ServerSettings.layerTest(),
+        ),
+      ),
     ),
   );
   type Entry = Parameters<McpServer.McpServer["Service"]["addTool"]>[0];

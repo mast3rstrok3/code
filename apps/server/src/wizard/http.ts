@@ -1,4 +1,4 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- a plain hash keeps the token compare constant-time.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- a plain hash keeps the token compare constant-time.
 import * as NodeCrypto from "node:crypto";
 
 import { WizardCreateThreadRequest, WizardSendMessageRequest } from "@t3tools/contracts";
