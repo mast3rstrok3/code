@@ -68,11 +68,27 @@ import { VcsStatusBroadcaster } from "../vcs/VcsStatusBroadcaster.ts";
 import { buildCodexAdditionalContext } from "./CodexDeveloperInstructions.ts";
 import { DocumentText } from "./DocumentText.ts";
 import { EnvironmentThemeService } from "../environmentTheme.ts";
+import { loadSkillsPlugin } from "../skills/SkillCatalog.ts";
+import * as SkillsPlugin from "../skills/SkillsPlugin.ts";
 import { ProviderRegistry } from "./ProviderRegistry.ts";
 import budget from "./agentContextBudget.json" with { type: "json" };
 
+// The real catalog, since the `skill` tool's description lists the bundled skills.
+const layerBundledSkills = Layer.effect(
+  SkillsPlugin.SkillsPlugin,
+  Effect.map(loadSkillsPlugin(`${import.meta.dirname}/../skills/plugin`), ({ catalog }) =>
+    SkillsPlugin.SkillsPlugin.of({
+      catalog,
+      directory: Effect.undefined,
+      providerSkills: Effect.succeed([]),
+      load: () => Effect.die("unused"),
+    }),
+  ),
+).pipe(Layer.orDie);
+
 // Registration only stores tool definitions, so the handlers' services are never called.
 const toolHandlerServices = Layer.mergeAll(
+  layerBundledSkills,
   Layer.mock(AppStackManager)({}),
   Layer.mock(AnalyticsService)({}),
   Layer.mock(AssetSigner)({}),

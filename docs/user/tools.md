@@ -84,7 +84,8 @@ supported yet.
 
 `"disabledSkills": ["grill-me"]` hides those skills from agents on the environment. Use each skill's
 exact name. Only Claude, Codex and OpenCode apply it; other agents have no way to hide one skill, so they
-can still use it.
+can still use it. T3 Code's bundled skills, such as `t3:tdd`, are the exception: every agent respects
+it for them.
 
 ## Per project
 

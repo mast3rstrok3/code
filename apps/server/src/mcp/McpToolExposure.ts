@@ -5,11 +5,15 @@ import * as Effect from "effect/Effect";
 export const TOOL_SEARCH = "tool_search";
 export const TOOL_CALL = "tool_call";
 
-/** What a deferring client lists before it searches. Pi's extension declares the same three. */
+/**
+ * What a deferring client lists before it searches. Pi's extension declares the same ones. `skill`
+ * is direct because its description is how an agent learns which skills exist.
+ */
 const DIRECT_TOOLS: ReadonlySet<string> = new Set([
   "orchestrator_capabilities",
   "delegate_task",
   "task_status",
+  "skill",
   TOOL_SEARCH,
 ]);
 

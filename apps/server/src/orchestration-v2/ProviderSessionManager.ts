@@ -773,13 +773,24 @@ export const layerWithOptions = (
                 >(["orchestration", "worktree", "pull-requests", "issues", "app-review"]);
                 if (browserToolsAvailable) capabilities.add("preview");
                 if (deviceToolsAvailable) capabilities.add("device");
-                const backgroundWait = yield* registry.get(providerInstanceId).pipe(
+                const adapterTools = yield* registry.get(providerInstanceId).pipe(
                   Effect.flatMap((adapter) => adapter.getCapabilities()),
-                  Effect.map((adapter) => adapter.tools.supportsBackgroundWait === true),
+                  Effect.map((adapter) => adapter.tools),
                   Effect.option,
+                );
+                const backgroundWait = Option.map(
+                  adapterTools,
+                  (adapter) => adapter.supportsBackgroundWait === true,
+                );
+                const bundledSkills = Option.map(
+                  adapterTools,
+                  (adapter) => adapter.loadsBundledSkills !== true,
                 );
                 if (Option.getOrElse(backgroundWait, () => false)) {
                   capabilities.add("background-wait");
+                }
+                if (Option.getOrElse(bundledSkills, () => false)) {
+                  capabilities.add("skills");
                 }
                 const subagent = yield* projectionStore.getThread(threadId).pipe(
                   Effect.map((thread) => thread.lineage.relationshipToParent === "subagent"),
@@ -811,11 +822,15 @@ export const layerWithOptions = (
                     ) &&
                     [...resolved.capabilities].every(
                       (capability) =>
-                        capability === "background-wait" || capabilities.has(capability),
+                        capability === "background-wait" ||
+                        capability === "skills" ||
+                        capabilities.has(capability),
                     ) &&
                     // A failed capability read cannot tell that the live credential is wrong.
                     (Option.isNone(backgroundWait) ||
                       resolved.capabilities.has("background-wait") === backgroundWait.value) &&
+                    (Option.isNone(bundledSkills) ||
+                      resolved.capabilities.has("skills") === bundledSkills.value) &&
                     // A credential issued while the lineage read failed is replaced once it works.
                     (resolved.thread.subagent === true) === subagent
                   ) {
