@@ -4004,6 +4004,8 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           SkillsPlugin.SkillsPlugin.of({
             catalog: { pluginName: "t3", skills: [], docs: [] },
             directory: Effect.succeed("/state/skills-plugin/0123456789abcdef"),
+            providerSkills: Effect.succeed([]),
+            load: () => Effect.die("unused"),
           }),
         ),
       );

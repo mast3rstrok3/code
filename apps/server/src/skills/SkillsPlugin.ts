@@ -1,4 +1,4 @@
-import type { SkillCatalog as SkillCatalogContract } from "@t3tools/contracts";
+import type { ServerProviderSkill, SkillCatalog as SkillCatalogContract } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -12,9 +12,17 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import { appendSkillAdditions } from "@t3tools/shared/serverSettings";
+
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import { loadSkillsPlugin, renderSkillsPlugin, type SkillsPluginSource } from "./SkillCatalog.ts";
+import {
+  loadSkillsPlugin,
+  renderSkillsPlugin,
+  skillFilePath,
+  stripSkillFrontmatter,
+  type SkillsPluginSource,
+} from "./SkillCatalog.ts";
 
 export class SkillsPluginWriteError extends Schema.TaggedError<SkillsPluginWriteError>()(
   "SkillsPluginWriteError",
@@ -28,9 +36,35 @@ export class SkillsPluginWriteError extends Schema.TaggedError<SkillsPluginWrite
   }
 }
 
+export class BundledSkillNotFoundError extends Schema.TaggedError<BundledSkillNotFoundError>()(
+  "BundledSkillNotFoundError",
+  {
+    skill: Schema.String,
+    path: Schema.optional(Schema.String),
+    /** What the caller can ask for instead: skill names, or the skill's file paths. */
+    available: Schema.Array(Schema.String),
+  },
+) {
+  override get message(): string {
+    const available = this.available.length === 0 ? "none" : this.available.join(", ");
+    return this.path === undefined
+      ? `T3 Code has no bundled skill named ${this.skill}. Skills: ${available}.`
+      : `The ${this.skill} skill has no file ${this.path}. Files: ${available}.`;
+  }
+}
+
+export interface LoadedBundledSkill {
+  /** `<pluginName>:<skill>`, the name every agent knows it by. */
+  readonly name: string;
+  readonly content: string;
+  /** The skill's folder in the materialized plugin, where its relative links resolve. */
+  readonly directory?: string;
+}
+
 /**
  * The Claude Code plugin T3 Code ships. Claude cannot read a bundle inside the desktop app's asar
  * archive, so sessions load a copy in the state directory with the user's additions applied.
+ * Other agents get the same skills through `load`, which T3's MCP `skill` tool serves.
  */
 export class SkillsPlugin extends Context.Service<
   SkillsPlugin,
@@ -38,8 +72,21 @@ export class SkillsPlugin extends Context.Service<
     readonly catalog: SkillCatalogContract;
     /** The plugin directory new Claude sessions load; undefined when the bundle failed to load. */
     readonly directory: Effect.Effect<string | undefined>;
+    /** The skills as every provider lists them, `<pluginName>:<skill>`, for composers to offer. */
+    readonly providerSkills: Effect.Effect<ReadonlyArray<ServerProviderSkill>>;
+    /** A skill's instructions with the user's additions, or one of its supporting files. */
+    readonly load: (input: {
+      readonly name: string;
+      readonly path?: string | undefined;
+    }) => Effect.Effect<LoadedBundledSkill, BundledSkillNotFoundError>;
   }
 >()("t3/skills/SkillsPlugin") {}
+
+/** Accepts the forms agents and users write a skill in: `tdd`, `t3:tdd`, `/t3:tdd`, `$t3:tdd`. */
+export const bundledSkillName = (pluginName: string, raw: string) => {
+  const name = raw.trim().replace(/^[/\p{Sc}]/u, "");
+  return name.startsWith(`${pluginName}:`) ? name.slice(pluginName.length + 1) : name;
+};
 
 /** `dist/skills/plugin` beside the bundled server, else `src/skills/plugin` beside this module. */
 const resolveBundledDirectory = Effect.fn("SkillsPlugin.resolveBundledDirectory")(function* () {
@@ -129,6 +176,10 @@ const make = Effect.gen(function* () {
     return SkillsPlugin.of({
       catalog: { pluginName: "t3", skills: [], docs: [] },
       directory: Effect.undefined,
+      providerSkills: Effect.succeed([]),
+      load: Effect.fn("SkillsPlugin.load")(function* ({ name }) {
+        return yield* new BundledSkillNotFoundError({ skill: name, available: [] });
+      }),
     });
   }
   const source = loaded.value;
@@ -163,7 +214,60 @@ const make = Effect.gen(function* () {
     Effect.forkScoped,
   );
 
-  return SkillsPlugin.of({ catalog: source.catalog, directory: Ref.get(current) });
+  const { pluginName, skills, docs } = source.catalog;
+  const load = Effect.fn("SkillsPlugin.load")(function* (input: {
+    readonly name: string;
+    readonly path?: string | undefined;
+  }) {
+    const name = bundledSkillName(pluginName, input.name);
+    const skill = skills.find((candidate) => candidate.name === name);
+    if (skill === undefined) {
+      return yield* new BundledSkillNotFoundError({
+        skill: input.name,
+        available: skills.map((candidate) => `${pluginName}:${candidate.name}`),
+      });
+    }
+    const materialized = yield* Ref.get(current);
+    const loaded = {
+      name: `${pluginName}:${name}`,
+      ...(materialized === undefined ? {} : { directory: path.join(materialized, "skills", name) }),
+    };
+    if (input.path === undefined) {
+      const file = source.files.get(skillFilePath(name)) ?? "";
+      return {
+        ...loaded,
+        content: stripSkillFrontmatter(appendSkillAdditions(file, name, additions)),
+      };
+    }
+    const docPath = input.path.trim().replace(/^\.\//, "");
+    const doc = docs.find((candidate) => candidate.skill === name && candidate.path === docPath);
+    if (doc === undefined) {
+      return yield* new BundledSkillNotFoundError({
+        skill: loaded.name,
+        path: input.path,
+        available: docs.filter((candidate) => candidate.skill === name).map(({ path }) => path),
+      });
+    }
+    return { ...loaded, content: doc.content };
+  });
+
+  const providerSkills = Effect.map(Ref.get(current), (materialized) =>
+    skills.map((skill): ServerProviderSkill => ({
+      name: `${pluginName}:${skill.name}`,
+      description: skill.description,
+      path: path.join(materialized ?? bundled, ...skillFilePath(skill.name).split("/")),
+      scope: "user",
+      enabled: true,
+      ...(skill.userInvocationOnly ? { userInvocationOnly: true } : {}),
+    })),
+  );
+
+  return SkillsPlugin.of({
+    catalog: source.catalog,
+    directory: Ref.get(current),
+    providerSkills,
+    load,
+  });
 });
 
 export const layer = Layer.effect(SkillsPlugin, make);

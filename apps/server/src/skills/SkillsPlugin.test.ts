@@ -109,4 +109,44 @@ it.layer(
       assert.isFalse(yield* fileSystem.exists(stale));
     }),
   );
+
+  it.effect("serves each skill, with its additions and files, to agents without the plugin", () =>
+    Effect.gen(function* () {
+      const plugin = yield* SkillsPlugin.SkillsPlugin.pipe(
+        Effect.provide(
+          SkillsPlugin.layer.pipe(
+            Layer.provide(
+              ServerSettings.ServerSettingsService.layerTest({
+                workflowStepInstructions: { tdd: "Use fixtures." },
+              }),
+            ),
+          ),
+        ),
+      );
+      const directory = yield* plugin.directory;
+
+      for (const name of ["tdd", "t3:tdd", "/t3:tdd", "$t3:tdd"]) {
+        const tdd = yield* plugin.load({ name });
+        assert.equal(tdd.name, "t3:tdd");
+        assert.equal(tdd.directory, `${directory}/skills/tdd`);
+        assert.notMatch(tdd.content, /^---/);
+        assert.include(tdd.content, "<user-skill-additions>\nUse fixtures.\n");
+      }
+      const tests = yield* plugin.load({ name: "tdd", path: "./tests.md" });
+      assert.match(tests.content, /^# Good and Bad Tests/);
+
+      const unknown = yield* Effect.flip(plugin.load({ name: "t3:nope" }));
+      assert.include(unknown.message, "t3:tdd");
+      const missingFile = yield* Effect.flip(
+        plugin.load({ name: "tdd", path: "../grilling/SKILL.md" }),
+      );
+      assert.include(missingFile.message, "tests.md");
+
+      const listed = yield* plugin.providerSkills;
+      assert.deepInclude(listed.find((skill) => skill.name === "t3:to-spec") ?? {}, {
+        path: `${directory}/skills/to-spec/SKILL.md`,
+        userInvocationOnly: true,
+      });
+    }),
+  );
 });

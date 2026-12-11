@@ -43,6 +43,9 @@ const MANIFEST_PATH = ".claude-plugin/plugin.json";
 
 export const skillFilePath = (skillName: string) => `skills/${skillName}/SKILL.md`;
 
+export const stripSkillFrontmatter = (content: string) =>
+  content.replace(FRONTMATTER_PATTERN, "").trim();
+
 // Untraced: one call per plugin file, under the load span.
 const listFiles = Effect.fnUntraced(function* (
   root: string,

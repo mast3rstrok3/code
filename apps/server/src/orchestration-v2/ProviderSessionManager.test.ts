@@ -2433,6 +2433,7 @@ it.effect(
             "pull-requests",
             "issues",
             "app-review",
+            "skills",
           ]),
         );
 
@@ -2542,7 +2543,7 @@ it.effect(
         const resolved = yield* registry.resolve(token!);
         assert.deepEqual(
           resolved?.capabilities,
-          new Set(["orchestration", "worktree", "pull-requests", "issues", "app-review"]),
+          new Set(["orchestration", "worktree", "pull-requests", "issues", "app-review", "skills"]),
         );
 
         yield* manager.close(providerSessionId);

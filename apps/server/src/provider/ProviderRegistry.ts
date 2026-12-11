@@ -35,6 +35,7 @@ import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderL
 import * as ModelManifest from "./ModelManifest.ts";
 import { applyProviderCompatibility } from "./providerCompatibility.ts";
 import * as ServerConfig from "../config.ts";
+import * as SkillsPlugin from "../skills/SkillsPlugin.ts";
 import { refreshPathFromLoginShell, refreshWindowsPath } from "../os-jank.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
@@ -440,6 +441,19 @@ const haveProvidersChanged = (
   nextProviders: ReadonlyArray<ServerProvider>,
 ): boolean => !Equal.equals(previousProviders, nextProviders);
 
+/**
+ * Adds T3's bundled skills to a provider's list. Claude finds them in its plugin; every other
+ * agent loads them through T3's MCP `skill` tool, so the composer offers them everywhere.
+ */
+function withBundledSkills<Skill extends { readonly name: string }>(
+  skills: ReadonlyArray<Skill>,
+  bundled: ReadonlyArray<Skill>,
+): ReadonlyArray<Skill> {
+  const listed = new Set(skills.map((skill) => skill.name));
+  const missing = bundled.filter((skill) => !listed.has(skill.name));
+  return missing.length === 0 ? skills : [...skills, ...missing];
+}
+
 const correlateSnapshotWithSource = (
   source: ProviderSnapshotSource,
   snapshot: ServerProvider,
@@ -486,6 +500,10 @@ export const layer = Layer.effect(
     const config = yield* ServerConfig.ServerConfig;
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
+    const bundledSkills = Option.match(yield* Effect.serviceOption(SkillsPlugin.SkillsPlugin), {
+      onNone: () => Effect.succeed<ReadonlyArray<ServerProvider["skills"][number]>>([]),
+      onSome: (plugin) => plugin.providerSkills,
+    });
 
     const changesPubSub = yield* Effect.acquireRelease(
       PubSub.unbounded<ReadonlyArray<ServerProvider>>(),
@@ -636,6 +654,7 @@ export const layer = Layer.effect(
       },
     ) {
       const manifest = yield* manifestService.current;
+      const bundled = yield* bundledSkills;
       const nextProvidersWithUpdateState = yield* Effect.forEach(
         nextProviders,
         applyProviderUpdateState,
@@ -664,7 +683,10 @@ export const layer = Layer.effect(
 
           const providers = orderProviderSnapshots(
             [...mergedProviders.values()].map((provider) =>
-              classifyCompatibility(provider, manifest),
+              classifyCompatibility(
+                { ...provider, skills: withBundledSkills(provider.skills, bundled) },
+                manifest,
+              ),
             ),
           );
           const providersToPersist = providers.filter((provider) =>
@@ -1319,6 +1341,7 @@ export const layer = Layer.effect(
         return providers;
       }
       const token = yield* Deferred.make<void>();
+      const bundled = yield* bundledSkills;
       // A machine refresh can change this cwd's snapshot, so the scan publishes against the result.
       const refreshMachineSnapshot = input.fresh
         ? (instance.invalidateCaches ?? Effect.void).pipe(
@@ -1357,6 +1380,7 @@ export const layer = Layer.effect(
                   }
                   const scanned = upsertProviderWorkspaceSnapshot(candidate, input.cwd, {
                     ...scopedSnapshot,
+                    skills: withBundledSkills(scopedSnapshot.skills, bundled),
                     checkedAt: scannedAt,
                     // Without driver command discovery, retain previous commands after failed health checks and retry.
                     slashCommandsPending:
