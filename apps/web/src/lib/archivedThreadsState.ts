@@ -2,12 +2,18 @@ import { AsyncResult, Atom } from "effect/reactivity";
 import { DEFAULT_WORKSPACE_USER_ID } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import {
+  presentThreadShell,
+  scopeProject,
+  type EnvironmentProject,
+  type EnvironmentThreadShell,
+} from "@t3tools/client-runtime/state/shell";
+import {
   type ArchivedSnapshotEntry,
   createArchivedThreadSnapshotsAtomFamily,
   makeArchivedThreadsEnvironmentKey,
   requiredThreadTagsAtom,
 } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId, ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts";
 
 import { orchestrationEnvironment } from "../state/orchestration";
 import { serverEnvironment } from "../state/server";
@@ -50,6 +56,41 @@ const archivedSnapshotsAtom = createArchivedThreadSnapshotsAtomFamily({
 
 export function refreshArchivedThreadsForEnvironment(environmentId: EnvironmentId): void {
   appAtomRegistry.refresh(archivedSnapshotAtom(environmentId));
+}
+
+function readArchivedSnapshot(environmentId: EnvironmentId) {
+  return AsyncResult.getOrElse(
+    appAtomRegistry.get(archivedSnapshotAtom(environmentId)),
+    () => null,
+  );
+}
+
+export function readArchivedThreadShell(target: ScopedThreadRef): EnvironmentThreadShell | null {
+  const snapshot = readArchivedSnapshot(target.environmentId);
+  const thread = snapshot?.threads.find((entry) => entry.id === target.threadId);
+  return thread ? presentThreadShell(target.environmentId, thread) : null;
+}
+
+export function readArchivedThreadShells(
+  environmentId: EnvironmentId,
+): ReadonlyArray<EnvironmentThreadShell> {
+  const snapshot = readArchivedSnapshot(environmentId);
+  return snapshot
+    ? snapshot.threads.map((thread) => presentThreadShell(environmentId, thread))
+    : [];
+}
+
+export function readArchivedProject(ref: ScopedProjectRef): EnvironmentProject | null {
+  const snapshot = readArchivedSnapshot(ref.environmentId);
+  const project = snapshot?.projects.find((entry) => entry.id === ref.projectId);
+  return project ? scopeProject(ref.environmentId, project) : null;
+}
+
+export function readArchivedProjects(
+  environmentId: EnvironmentId,
+): ReadonlyArray<EnvironmentProject> {
+  const snapshot = readArchivedSnapshot(environmentId);
+  return snapshot ? snapshot.projects.map((project) => scopeProject(environmentId, project)) : [];
 }
 
 export function useArchivedThreadSnapshots(environmentIds: ReadonlyArray<EnvironmentId>): {
