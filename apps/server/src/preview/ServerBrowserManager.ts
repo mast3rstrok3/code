@@ -1,7 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Server-hosted Chromium needs Node crypto and filesystem paths.
 // oxlint-disable effecttsgo/global-date -- CDP callbacks run outside Effect's clock service.
 // oxlint-disable effecttsgo/global-timers -- ffmpeg teardown timers run in CDP/child-process callbacks outside Effect.
-// oxlint-disable effecttsgo/prefer-schema-over-json -- JSON byte sizing guards untrusted automation results.
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
