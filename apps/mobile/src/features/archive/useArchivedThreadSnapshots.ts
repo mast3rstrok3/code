@@ -5,7 +5,7 @@ import {
   makeArchivedThreadsEnvironmentKey,
   requiredThreadTagsAtom,
 } from "@t3tools/client-runtime/state/threads";
-import { DEFAULT_WORKSPACE_USER_VIEW, type EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts";
 import { isOwnedByWorkspaceUserView } from "@t3tools/shared/workspaceUsers";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMemo } from "react";
@@ -20,7 +20,7 @@ import { workspaceUserViewAtom } from "../../state/workspace-users";
 function archivedSourceAtom(environmentId: EnvironmentId) {
   return orchestrationEnvironment.archivedShellSnapshot({
     environmentId,
-    input: { userView: DEFAULT_WORKSPACE_USER_VIEW },
+    input: {},
   });
 }
 

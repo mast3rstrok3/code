@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Resolving rrweb's UMD build needs Node module resolution and its sibling path.
+// oxlint-disable effecttsgo/node-builtin-import -- Resolving rrweb's UMD build needs Node module resolution and its sibling path.
 /**
  * rrweb records DOM events instead of pixels, so a review needs no video encoder, but
  * canvas and WebGL replay blank. Injection is lazy: preview tabs are the general in-app

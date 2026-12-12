@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Vite dev-server hardening runs in Node during local serving.
+// oxlint-disable effecttsgo/node-builtin-import -- Vite dev-server hardening runs in Node during local serving.
 import * as NodeFS from "node:fs";
 import * as NodeNet from "node:net";
 import * as NodePath from "node:path";
