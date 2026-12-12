@@ -33,6 +33,8 @@ The **integration branch** is the branch checked out in your worktree. Everythin
 
 A **cycle** is one review and one round of fixes. Each review loop below runs at most five cycles and ends early on a clean review. Whatever is still open after the fifth cycle goes in the pull request body.
 
+The **full check** is the command the repository requires before a pull request, such as `pnpm check dev`. It is slow, so one run covers every ticket: the merger makes it in step 6. Everyone else runs **focused tests**, the test files their change reaches. Say so in every brief, because the repository's own instructions may ask each subagent for the full check.
+
 ## 1. Grill
 
 Start the **planner** with the user's brief verbatim. It follows `grill-with-docs/SKILL.md`, with the answerer in the user's seat: it returns each grilling round as its final report.
@@ -81,28 +83,29 @@ The **frontier** is every open ticket whose blockers have all reported. Work it 
 
 - creates its ticket branch from its base, merging any further blockers' branches in with [resolving-merge-conflicts.md](resolving-merge-conflicts.md);
 - loads the `t3:tdd` skill to build the ticket, its end-to-end tests included, taking the seams its ticket and the spec name as confirmed;
+- proves the ticket with its focused tests and leaves the full check to the merger;
 - commits on its ticket branch only, and reports the branch and the commit.
 
 Done when every ticket's implementer has reported.
 
 ## 6. Merge
 
-Start the **merger** on your worktree with the ticket branches. It merges them into the integration branch in ticket order, blockers first, resolves conflicts with [resolving-merge-conflicts.md](resolving-merge-conflicts.md), reruns the affected tests, and removes the implementer worktrees.
+Start the **merger** on your worktree with the ticket branches. It merges them into the integration branch in ticket order, blockers first, resolves conflicts with [resolving-merge-conflicts.md](resolving-merge-conflicts.md), and removes the implementer worktrees. Once every branch is in, it runs the full check on the integration branch, pushing first when the check needs the commit on the remote. It fixes what fails and repeats the check until it passes.
 
-Done when every ticket branch is merged, the affected tests pass on the integration branch, and every implementer worktree is removed.
+Done when every ticket branch is merged, the full check passes on the integration branch, every implementer worktree is removed, and the merger reports the commit the check passed on.
 
 ## 7. App Review
 
 Start the **app reviewer** on your worktree. It loads the `t3:app-review` skill and runs the end-to-end tests this run added, along each ticket's user flows, recorded as DOM replays in an App Review for this thread.
 
-Send each failure it reports to a fresh implementer, branched off the integration branch tip, and have a fresh merger merge the fix. Then continue the app reviewer to review again.
+Send each failure it reports to a fresh implementer, branched off the integration branch tip, and have a fresh merger merge the fix and run its focused tests. Then continue the app reviewer to review again.
 
 Done when the App Review passes on the integration branch tip, or after five cycles.
 
 ## 8. Code review and pull request
 
-Start the **code reviewer** on your worktree. It loads the `t3:code-review` skill against the integration branch's base, with the spec's path, and works both axes itself, Standards then Spec, in place of the skill's two sub-agents. It fixes every finding it confirms, reruns the affected tests, and reviews again.
+Start the **code reviewer** on your worktree. It loads the `t3:code-review` skill against the integration branch's base, with the spec's path, and works both axes itself, Standards then Spec, in place of the skill's two sub-agents. It fixes every finding it confirms, runs the focused tests, and reviews again.
 
-Done reviewing when a review confirms no findings, or after five cycles. It then loads the `t3:pr` skill to write the body and opens the pull request into `dev` (into the default branch when the repository has no `dev`), linking the spec, the tickets, and the App Review.
+Done reviewing when a review confirms no findings, or after five cycles. It then loads the `t3:pr` skill to write the body and opens the pull request into `dev` (into the default branch when the repository has no `dev`), linking the spec, the tickets, and the App Review. The body names the commit the full check passed on, and says when later commits have had focused tests only.
 
-Done when the pull request is open. Report its URL, the spec, the App Review, and anything left open to the user.
+Done when the pull request is open. Report its URL, the spec, the App Review, the commit the full check passed on, and anything left open to the user.
