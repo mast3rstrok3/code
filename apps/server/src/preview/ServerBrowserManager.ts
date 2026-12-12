@@ -1,7 +1,6 @@
-// @effect-diagnostics nodeBuiltinImport:off - Server-hosted Chromium needs Node crypto and filesystem paths.
-// @effect-diagnostics globalDate:off - CDP callbacks run outside Effect's clock service.
-// @effect-diagnostics globalTimers:off - ffmpeg teardown timers run in CDP/child-process callbacks outside Effect.
-// @effect-diagnostics preferSchemaOverJson:off - JSON byte sizing guards untrusted automation results.
+// oxlint-disable effecttsgo/node-builtin-import -- Server-hosted Chromium needs Node crypto and filesystem paths.
+// oxlint-disable effecttsgo/global-date -- CDP callbacks run outside Effect's clock service.
+// oxlint-disable effecttsgo/global-timers -- ffmpeg teardown timers run in CDP/child-process callbacks outside Effect.
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
@@ -1505,7 +1504,7 @@ function* serverBrowserManagerMake(adapter: ServerBrowserManagerAdapter) {
       try: () => tab.page.evaluate(`(${input.expression})`),
       catch: browserError,
     });
-    // @effect-diagnostics-next-line globalJsonInEffect:off - page.evaluate already returned a serialized value.
+    // oxlint-disable-next-line effecttsgo/global-json-in-effect -- page.evaluate already returned a serialized value.
     const bytes = Buffer.byteLength(JSON.stringify(value ?? null), "utf8");
     if (bytes > MAX_EVALUATION_BYTES) {
       return yield* new PreviewBrowserUnavailableError({

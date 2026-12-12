@@ -1,16 +1,16 @@
 # Skills
 
-T3 Code gives every Claude session a set of bundled skills: Matt Pocock's engineering and productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills), plus T3 Code's own `workflow`, `app-review`, and `hill-climb` skills. They arrive as a Claude Code plugin named `t3`, so each skill's name starts with `t3:`.
+T3 Code gives every agent a set of bundled skills, whatever its provider: Matt Pocock's engineering and productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills), plus T3 Code's own `workflow`, `app-review`, and `hill-climb` skills. Each skill's name starts with `t3:`.
 
 ## Run a skill
 
-Type `/t3:<name>` or mention `$t3:<name>` in the composer, for example `/t3:tdd` or `$t3:diagnosing-bugs`. Claude also starts a skill on its own when a task matches the skill's description. Skills that Settings → Skills marks **Runs only when you invoke it**, such as `to-spec`, `grill-with-docs`, `workflow`, and `hill-climb`, start only when you type them.
+Mention `$t3:<name>` in the composer, for example `$t3:tdd` or `$t3:diagnosing-bugs`; Claude also takes `/t3:<name>`. Agents also start a skill on their own when a task matches the skill's description. Skills that Settings → Skills marks **Runs only when you invoke it**, such as `to-spec`, `grill-with-docs`, `workflow`, and `hill-climb`, start only when you type them.
 
 Many engineering skills publish specs and tickets to an issue tracker. Run `/t3:setup-matt-pocock-skills` once in a repository to choose one. Without a tracker, they write Markdown under `.scratch/` in the project.
 
 ## Take a feature from brief to pull request
 
-`/t3:workflow <brief>` makes the thread a conductor. It starts subagents that grill the plan, write a spec and tickets, review the tickets, build each ticket test-first in its own worktree, run an App Review of the end-to-end tests, then review the code and open a pull request. The conductor answers the planning questions itself from the brief and the codebase, and asks you only for decisions it cannot make.
+`/t3:workflow <brief>` makes the thread a conductor that relays between subagents. A planner grills the plan with the grill-with-docs skill, while a second subagent answers its questions from the brief and the codebase. The run asks you nothing unless your brief names decisions you want to make yourself; to be grilled yourself, run `$t3:grill-with-docs` instead. The planner then writes the spec and the tickets, and a reviewer checks that the tickets cover the spec, nothing more or less. Implementers build the tickets test-first, each in its own worktree and on its own branch, stacked on the branches of the tickets it depends on, and a merger brings every branch together. To save time, implementers run only the tests their ticket reaches; the merger runs your repository's full check once, on the combined result. Finally an App Review runs the new end-to-end tests and a code review checks the diff, each for up to five rounds of fixes, and the code reviewer opens a pull request into `dev`.
 
 ## Raise a score round by round
 
@@ -18,10 +18,10 @@ Many engineering skills publish specs and tickets to an issue tracker. Run `/t3:
 
 ## Read and extend skills
 
-Settings → Skills shows each skill's full instructions, and Settings → Docs shows the supporting files the skills read. Under **Your default additions**, add your own instructions to a skill, such as project conventions or testing rules. Additions belong to the environment and reach Claude sessions started after you save.
+Settings → Skills shows each skill's full instructions, and Settings → Docs shows the supporting files the skills read. Under **Your default additions**, add your own instructions to a skill, such as project conventions or testing rules. Additions belong to the environment. Claude gets them in sessions started after you save; other agents get them the next time they load the skill.
 
 ## Providers
 
-Only Claude sessions receive the bundled skills. Other providers list the skills they find in their own skill folders.
+Claude loads the skills as a plugin. Every other provider loads them through T3 Code's `skill` tool. The composer lists the `t3:` skills next to the skills each provider finds in its own skill folders.
 
 Matt Pocock's skills are MIT licensed; the license ships with the plugin.

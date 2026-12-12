@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- The in-process SDK needs a launch hook before its CommonJS shell tools load.
+// oxlint-disable effecttsgo/node-builtin-import -- The in-process SDK needs a launch hook before its CommonJS shell tools load.
 import * as NodeAsyncHooks from "node:async_hooks";
 import * as NodeModule from "node:module";
 import type * as NodeChildProcess from "node:child_process";

@@ -99,6 +99,8 @@ const upstreamIds = new Map([
   [181, 131],
   [182, 132],
   [183, 133],
+  [184, 134],
+  [185, 135],
 ]);
 const previewEntries = migrationEntries
   .filter(([id]) => id <= 43 || upstreamIds.has(id))
@@ -229,6 +231,8 @@ describe("V2 preview upgrade", () => {
         [131, "WorkflowRunResultPreviews"],
         [132, "DropCommandReceiptSequenceIndex"],
         [133, "StripStoredToolOutputImageBytes"],
+        [134, "RefreshLinkLabelSearchText"],
+        [135, "ScheduledTaskGateScript"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
       assert.deepStrictEqual(yield* sql`SELECT * FROM orchestration_v2_legacy_imports`, imports);

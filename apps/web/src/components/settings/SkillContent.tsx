@@ -50,7 +50,8 @@ function EnvironmentSkillContent(props: { skill: BundledSkill; environmentId: En
       <section className="space-y-2 border-t border-border/60 pt-3">
         <h3 className="text-xs font-semibold">Your default additions</h3>
         <p className="text-xs text-muted-foreground">
-          Appended to this skill for Claude sessions started after you save.
+          Appended to this skill. Claude gets it in sessions started after you save; other agents
+          get it the next time they load the skill.
         </p>
         <Textarea
           aria-label="Default skill additions"

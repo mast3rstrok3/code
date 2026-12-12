@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Native Kubernetes provisioning writes a kubectl manifest file.
+// oxlint-disable effecttsgo/node-builtin-import -- Native Kubernetes provisioning writes a kubectl manifest file.
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";

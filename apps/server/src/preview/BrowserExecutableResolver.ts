@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Browser discovery intentionally probes PATH and executable bits.
+// oxlint-disable effecttsgo/node-builtin-import -- Browser discovery intentionally probes PATH and executable bits.
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
@@ -338,18 +338,16 @@ export const resolvePreviewBrowserStatus = (
     return Effect.succeed(readyPreviewBrowserStatus(input.mode));
   }
   return resolveBrowserExecutable(input, adapter).pipe(
-    Effect.flatMap((resolution) =>
+    Effect.zipWith(
       resolveFfmpegAvailability(
         {
           previewFfmpegExecutablePath: input.previewFfmpegExecutablePath,
           envPath: input.envPath,
         },
         adapter,
-      ).pipe(
-        Effect.map((recordingAvailable) =>
-          readyPreviewBrowserStatus(input.mode, resolution.source, recordingAvailable),
-        ),
       ),
+      (resolution, recordingAvailable) =>
+        readyPreviewBrowserStatus(input.mode, resolution.source, recordingAvailable),
     ),
     Effect.catch((error) =>
       Effect.succeed(unavailablePreviewBrowserStatus(input.mode, error.message)),

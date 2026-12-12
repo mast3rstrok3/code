@@ -72,6 +72,7 @@ import {
   APP_STACK_STATUS_FILTERS,
   appStackBulkDeleteConfirmation,
   appStackBulkDeleteFailureMessage,
+  deleteAppStacks,
   appStackBundleApps,
   appStackBundleMemberDescription,
   appStackMatchesStatusFilter,
@@ -1050,12 +1051,7 @@ export function AppStackPanel(props: AppStackPanelProps) {
     setIsBulkDeleting(true);
     setActionError(null);
     try {
-      const results = await Promise.all(
-        selectedStacks.map(async (stack) => ({ stack, message: await executeDelete(stack) })),
-      );
-      const failures = results.flatMap((result) =>
-        result.message === null ? [] : [{ stack: result.stack, message: result.message }],
-      );
+      const failures = await deleteAppStacks(selectedStacks, executeDelete);
       const failedIds = new Set(failures.map(({ stack }) => stack.id));
       const succeededIds = new Set(
         selectedStacks.filter((stack) => !failedIds.has(stack.id)).map((stack) => stack.id),

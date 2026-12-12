@@ -7,6 +7,8 @@ disable-model-invocation: true
 
 You are the **conductor** of a hill climb. Each **round**, three judges score the running app against a frozen rubric, builders fix the gaps the judges name, and a replayer checks every fix ever made, so the climb never gives back ground it won. You own the loop directory, the integration branch, and every decision. Subagents judge, build, and replay.
 
+Start every subagent in a fresh context window, with your harness's subagent tool or T3's `delegate_task`; `isolation: "worktree"` gives one its own worktree. An agent loads a skill named `t3:<name>` with Claude Code's Skill tool, or with T3's `skill` tool on any other harness.
+
 The **integration branch** is the branch checked out in your worktree. The **stack** is the running app the judges score, serving that branch's HEAD.
 
 ## The loop directory
@@ -59,7 +61,7 @@ Done when the user has approved `rubric.md` and an agent with no other context c
 
 ## 2. Judge
 
-Start three judge subagents at once with the Agent tool, each in a fresh context, as judges a, b, and c. Each gets the path to `judge-brief.md` and its output path `rN/judge-<x>.md`, and nothing else, so its score is independent of the other judges and of earlier rounds. A judge scores every criterion and lists each deduction with its points and repro steps.
+Start three judge subagents at once, as judges a, b, and c. Each gets the path to `judge-brief.md` and its output path `rN/judge-<x>.md`, and nothing else, so its score is independent of the other judges and of earlier rounds. A judge scores every criterion and lists each deduction with its points and repro steps.
 
 The round's score is the mean of the three. Done when all three files exist and every deduction carries repro steps. Send a judge back for any deduction that lacks them.
 
@@ -67,7 +69,7 @@ The round's score is the mean of the three. Done when all three files exist and 
 
 Merge the judges' deductions into `rN/gaps.md`, one item per distinct problem, with its repro steps and the judges who named it. Rank by how many judges named it, then by points deducted. Two kinds of item rank above all others: a regression that still failed in the last replay, and, when the score fell below the last round's, every deduction that is new since that round, because the last integration caused it.
 
-Check each item against `decisions.md` and mark the ones it already settles "kept by decision". An item that needs the owner's call, such as a trade-off, a scope question, or a fix that breaks something the user wants, goes to the user with AskUserQuestion. Record the answer in `decisions.md` with its reason.
+Check each item against `decisions.md` and mark the ones it already settles "kept by decision". An item that needs the owner's call, such as a trade-off, a scope question, or a fix that breaks something the user wants, goes to the user as a question. Record the answer in `decisions.md` with its reason.
 
 Done when every deduction maps to an item and every item is ranked or kept by decision.
 
@@ -77,7 +79,7 @@ Take ranked items from the top and group them into **areas**. Each area owns a s
 
 Write one brief per area, `rN/<area>.md`: its items with their repro steps, the files it owns, and the files it may read but leaves unchanged.
 
-Start one builder subagent per brief, in the background with `isolation: "worktree"`. Each builder resets onto the integration branch tip, calls the Skill tool with `t3:tdd` to turn every repro step into a failing test before it fixes it, and reports which items it fixed.
+Start one builder subagent per brief, in the background, each in its own worktree. Each builder resets onto the integration branch tip, loads the `t3:tdd` skill to turn every repro step into a failing test before it fixes it, and reports which items it fixed.
 
 Done when every builder has reported.
 

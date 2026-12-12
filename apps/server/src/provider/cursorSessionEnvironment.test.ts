@@ -1,4 +1,3 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Exercise the SDK's shell launch boundary with real child processes.
 import * as NodeModule from "node:module";
 import { describe, expect, it } from "vite-plus/test";
 import { WORKSPACE_USER_PATH_PREFIX } from "../workspaceUserCredentials.ts";

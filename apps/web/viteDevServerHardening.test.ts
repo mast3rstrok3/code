@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Tests exercise Vite dev-server filesystem middleware.
+// oxlint-disable effecttsgo/node-builtin-import -- Tests exercise Vite dev-server filesystem middleware.
 import * as NodeFS from "node:fs";
 import type * as NodeHttp from "node:http";
 import * as NodeOS from "node:os";

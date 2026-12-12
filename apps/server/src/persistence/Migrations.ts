@@ -138,6 +138,8 @@ import Migration0180 from "./Migrations/130_CleanMessageSearchIndex.ts";
 import Migration0181 from "./Migrations/131_WorkflowRunResultPreviews.ts";
 import Migration0182 from "./Migrations/132_DropCommandReceiptSequenceIndex.ts";
 import Migration0183 from "./Migrations/133_StripStoredToolOutputImageBytes.ts";
+import Migration0184 from "./Migrations/134_RefreshLinkLabelSearchText.ts";
+import Migration0185 from "./Migrations/135_ScheduledTaskGateScript.ts";
 
 import Migration0091 from "./Migrations/048_ProjectionThreadBranchPullRequest.ts";
 import Migration0092 from "./Migrations/049_ProjectionThreadsActiveOrderKey.ts";
@@ -394,6 +396,9 @@ export const migrationEntries = [
   [181, "WorkflowRunResultPreviews", Migration0181],
   [182, "DropCommandReceiptSequenceIndex", Migration0182],
   [183, "StripStoredToolOutputImageBytes", Migration0183],
+  // Upstream 134 and 135 overlap the fork's existing migration ledger.
+  [184, "RefreshLinkLabelSearchText", Migration0184],
+  [185, "ScheduledTaskGateScript", Migration0185],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);

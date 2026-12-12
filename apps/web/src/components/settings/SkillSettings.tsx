@@ -113,7 +113,7 @@ export function SkillSettings({ focusedSkillId }: { focusedSkillId: string | und
     <SettingsPageContainer>
       <PageIntro
         title="Skills"
-        description="Skills T3 Code ships to every Claude session. Run one with /t3:<name> or a $t3:<name> mention."
+        description="Skills T3 Code ships to every agent, whatever its provider. Run one with /t3:<name> or a $t3:<name> mention."
       />
       <CatalogBoundary state={state} noun="Skills" />
       {state.status === "loaded" ? (

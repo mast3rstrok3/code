@@ -1,5 +1,5 @@
 import { describe } from "vite-plus/test";
-// @effect-diagnostics nodeBuiltinImport:off - bundle worktree tests build real git checkouts on disk.
+// oxlint-disable effecttsgo/node-builtin-import -- bundle worktree tests build real git checkouts on disk.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -834,6 +834,25 @@ it.effect("reports all-mode as unsupported for remote all-stack log reads", () =
 
     assert.include(error.message, "not supported");
     assert.deepEqual(requests, []);
+  }).pipe(Effect.provide(layer));
+});
+
+it.effect("treats a stack the controller no longer has as deleted", () => {
+  const requests: Array<HttpClientRequest.HttpClientRequest> = [];
+  const layer = makeLayer({
+    bearerToken: "backend-token",
+    requests,
+    response: (request) =>
+      request.url.endsWith("/gone")
+        ? Response.json({ detail: "Stack not found" }, { status: 404 })
+        : new Response("Internal Server Error", { status: 500 }),
+  });
+
+  return Effect.gen(function* () {
+    const manager = yield* AppStackManager;
+    assert.deepEqual(yield* manager.delete({ stackId: "gone" }), { deleted: true });
+    const error = yield* manager.delete({ stackId: "broken" }).pipe(Effect.flip);
+    assert.equal(error.status, 500);
   }).pipe(Effect.provide(layer));
 });
 
