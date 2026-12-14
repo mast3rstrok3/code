@@ -2,6 +2,7 @@ import {
   WorkspaceUserEnvironment,
   withWorkspaceUserEnvironment,
 } from "../../workspaceUserCredentials.ts";
+import { mergeWorkspaceEnvironment } from "@t3tools/provider-core/server/workspaceUserEnvironment";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
@@ -755,9 +756,7 @@ export const AntigravityDriver: ProviderDriver<
       );
       const { executable, spawn, profileMcpNames } = yield* prepareSpawn(
         runtimeInput.cwd,
-        threadEnvironment === undefined
-          ? ownerEnvironment
-          : { ...ownerEnvironment, ...threadEnvironment },
+        mergeWorkspaceEnvironment(ownerEnvironment, threadEnvironment),
         profileMcpLogFile,
       );
       const runtime = yield* makeAntigravityAcpRuntime({

@@ -1,4 +1,5 @@
 import {
+  WORKSPACE_USER_PATH_PREFIX,
   WorkspaceUserEnvironment,
   withWorkspaceUserEnvironment,
 } from "@t3tools/provider-core/server/workspaceUserEnvironment";
@@ -2734,6 +2735,20 @@ function shouldPersistToolUpdate(
   return persist;
 }
 
+export function acpRuntimeProcessEnvironment(
+  mcpEnvironment: NodeJS.ProcessEnv | undefined,
+  ownerEnvironment: NodeJS.ProcessEnv,
+  fallbackPath: string | undefined,
+): NodeJS.ProcessEnv {
+  const base =
+    ownerEnvironment[WORKSPACE_USER_PATH_PREFIX] &&
+    mcpEnvironment?.PATH === undefined &&
+    fallbackPath !== undefined
+      ? { PATH: fallbackPath, ...mcpEnvironment }
+      : (mcpEnvironment ?? {});
+  return withWorkspaceUserEnvironment(base, ownerEnvironment);
+}
+
 export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
   options: AcpAdapterV2Options,
 ) {
@@ -2903,7 +2918,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             : yield* makeAcpClientTerminals({
                 defaultCwd: input.runtimePolicy.cwd ?? process.cwd(),
                 environment: withWorkspaceUserEnvironment(
-                  options.clientTerminals.environment ?? {},
+                  options.clientTerminals.environment ?? hostEnvironment,
                   ownerEnvironment,
                 ),
                 shellCommands: options.clientTerminals.shellCommands,
@@ -3932,9 +3947,10 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             mcpServers: mcpContext.servers,
             acpMcpServers: mcpContext.acpServers,
             httpMcpServers: mcpContext.httpServers,
-            processEnvironment: withWorkspaceUserEnvironment(
-              mcpContext.processEnvironment ?? {},
+            processEnvironment: acpRuntimeProcessEnvironment(
+              mcpContext.processEnvironment,
               ownerEnvironment,
+              options.clientTerminals?.environment?.PATH ?? hostEnvironment.PATH,
             ),
             ...(resumeSessionId === undefined ? {} : { resumeSessionId }),
             interruptPromptOnCancel: flavor.interruptPromptOnCancel ?? false,
