@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Migrator from "effect/sql/Migrator";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { migrationEntries } from "./Migrations.ts";
+import { type MigrationEntry, migrationEntries } from "./Migrations.ts";
 import { reconcileV2PreviewMigration } from "./reconcileV2PreviewMigration.ts";
 
 // Published upstream previews use upstream IDs. Fork ledger upgrades have their own migration tests.
@@ -101,10 +101,43 @@ const upstreamIds = new Map([
   [183, 133],
   [184, 134],
   [185, 135],
+  [186, 136],
+  [187, 137],
+  [188, 138],
+  [189, 139],
+  [190, 140],
+  [191, 141],
+  [192, 142],
+  [193, 143],
+  [194, 144],
+  [195, 145],
+  [196, 146],
+  [197, 147],
+  [198, 148],
+  [199, 149],
+  [200, 150],
+  [201, 151],
+  [202, 152],
+  [203, 153],
+  [204, 154],
+  [205, 155],
+  [206, 156],
+  [207, 157],
+  [208, 158],
+  [209, 159],
+  [210, 160],
+  [211, 161],
+  [212, 162],
+  [213, 163],
+  [214, 164],
+  [215, 165],
+  [216, 166],
+  [217, 167],
+  [218, 168],
 ]);
 const previewEntries = migrationEntries
   .filter(([id]) => id <= 43 || upstreamIds.has(id))
-  .map(([id, name, migration]) => [upstreamIds.get(id) ?? id, name, migration] as const)
+  .map(([id, name, load]) => [upstreamIds.get(id) ?? id, name, load] as const)
   .sort(([left], [right]) => left - right);
 const migrationManifest = previewEntries.map(([id, name]) => [id, name] as const);
 const runMigrations = Effect.fn("runPreviewMigrations")(function* ({
@@ -115,12 +148,10 @@ const runMigrations = Effect.fn("runPreviewMigrations")(function* ({
       ? yield* reconcileV2PreviewMigration()
       : [];
   const executed = yield* Migrator.make({})({
-    loader: Migrator.fromRecord(
-      Object.fromEntries(
-        previewEntries
-          .filter(([id]) => toMigrationInclusive === undefined || id <= toMigrationInclusive)
-          .map(([id, name, migration]) => [`${id}_${name}`, migration]),
-      ),
+    loader: Effect.succeed(
+      previewEntries
+        .filter(([id]) => toMigrationInclusive === undefined || id <= toMigrationInclusive)
+        .map(([id, name, load]: MigrationEntry) => [id, name, Effect.promise(load)] as const),
     ),
   });
   return [...reconciled, ...executed];
@@ -233,6 +264,39 @@ describe("V2 preview upgrade", () => {
         [133, "StripStoredToolOutputImageBytes"],
         [134, "RefreshLinkLabelSearchText"],
         [135, "ScheduledTaskGateScript"],
+        [136, "DropUnusedNodeAndTurnItemIndexes"],
+        [137, "EffectClaimIndex"],
+        [138, "ActiveShellIndexDelegatedFrom"],
+        [139, "TurnItemFoldPlanningIndexes"],
+        [140, "LimitRecoveryWakeIndex"],
+        [141, "PendingHandoffIndex"],
+        [142, "ThreadWorktreeLookupIndex"],
+        [143, "IssueThreadIndex"],
+        [144, "ScheduledTaskSendMode"],
+        [145, "SubagentResultTransferIndex"],
+        [146, "EffectOutboxPruneIndex"],
+        [147, "WorkflowStepThreadIndex"],
+        [148, "HomeWidgets"],
+        [149, "HomeWidgetInlineWorkOutput"],
+        [150, "ActiveThreadGroupIndex"],
+        [151, "WebhookTaskDueIndex"],
+        [152, "GuestShareLookupIndex"],
+        [153, "RunUpdatedEventIndex"],
+        [154, "WorkflowRunsByWorkflowIndex"],
+        [155, "WorkflowExpiryIndexes"],
+        [156, "WorkflowRunningStepIndex"],
+        [157, "FreshContextRunIndex"],
+        [158, "WorkflowRunsParentWaitIndex"],
+        [159, "LiveRunForkIndex"],
+        [160, "ProjectSettledThreadsIndex"],
+        [161, "TimelineHistoryReadIndexes"],
+        [162, "LegacyCommandReceiptsIndex"],
+        [163, "ThreadMessageCjkSearch"],
+        [164, "ProviderThreadNativeIdIndex"],
+        [165, "ProviderTurnUsageIndex"],
+        [166, "PendingMergeBackTransferIndex"],
+        [167, "RemoteDelegatedTaskIndex"],
+        [168, "TurnPlanningIndexes"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
       assert.deepStrictEqual(yield* sql`SELECT * FROM orchestration_v2_legacy_imports`, imports);

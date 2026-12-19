@@ -20,6 +20,7 @@ import {
   type DraftThreadState,
   useComposerDraftStore,
 } from "../composerDraftStore";
+import { hasPendingKeys } from "../components/chat/pendingKeys";
 import { newDraftId, newThreadId } from "../lib/utils";
 import { orderItemsByPreferredIds } from "../components/Sidebar.logic";
 import {
@@ -56,8 +57,7 @@ import { resolveThreadRouteTarget } from "../threadRoutes";
 import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore";
 import { getClientSettings, useClientSettings } from "./useSettings";
 import { toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
-import { msg, part, plural } from "gt-react";
+import { getMessages, msg, part, plural } from "gt-react";
 import { getLocalStorageItem, useLocalStorage } from "./useLocalStorage";
 import * as Schema from "effect/Schema";
 import { useAtomValue } from "@effect/atom-react";
@@ -157,10 +157,12 @@ export function createNewThreadHandler(router: AnyRouter) {
       setModelSelection,
       setPrompt,
     } = useComposerDraftStore.getState();
+    const hasContent = (id: DraftId) =>
+      hasPendingKeys(id) || composerDraftHasUserContent(getComposerDraft(id));
     // Never over text the user wrote: a draft can gain some while this awaits.
     const seedPrompt = (draftId: DraftId) => {
       if (options?.prompt === undefined) return;
-      if (composerDraftHasUserContent(getComposerDraft(draftId))) return;
+      if (hasContent(draftId)) return;
       setPrompt(draftId, options.prompt);
     };
     const currentRouteTarget = getCurrentRouteTarget();
@@ -215,19 +217,21 @@ export function createNewThreadHandler(router: AnyRouter) {
         const remainingCount =
           (remainingDraft?.files.length ?? 0) + (remainingDraft?.images.length ?? 0);
         if (remainingCount > 0) {
-          toastManager.add({
-            type: "warning",
-            title: m(
-              msg`${plural(
-                { count: remainingCount },
-                {
-                  one: part`${{ count: remainingCount }} attachment stayed in the original draft`,
-                  other: part`${{ count: remainingCount }} attachments stayed in the original draft`,
-                },
-              )}`,
-            ),
-            description: m(msg("Return to the original draft or attach the files again.")),
-          });
+          void getMessages().then((m) =>
+            toastManager.add({
+              type: "warning",
+              title: m(
+                msg`${plural(
+                  { count: remainingCount },
+                  {
+                    one: part`${{ count: remainingCount }} attachment stayed in the original draft`,
+                    other: part`${{ count: remainingCount }} attachments stayed in the original draft`,
+                  },
+                )}`,
+              ),
+              description: m(msg("Return to the original draft or attach the files again.")),
+            }),
+          );
         }
       }
     };
@@ -353,8 +357,7 @@ export function createNewThreadHandler(router: AnyRouter) {
       markPromotedDraftThreadByRef(storedDraftThreadRef);
     }
     const emptyStoredDraftThread =
-      reusableStoredDraftThread &&
-      !composerDraftHasUserContent(getComposerDraft(reusableStoredDraftThread.draftId))
+      reusableStoredDraftThread && !hasContent(reusableStoredDraftThread.draftId)
         ? reusableStoredDraftThread
         : null;
     const latestActiveDraftThread: DraftThreadState | null = currentRouteTarget
@@ -451,7 +454,7 @@ export function createNewThreadHandler(router: AnyRouter) {
       // An open group draft stays that group's draft; an ordinary draft does not become one.
       latestActiveDraftThread.group?.id === group?.id &&
       latestActiveDraftThread.promotedTo == null &&
-      !composerDraftHasUserContent(getComposerDraft(currentRouteTarget.draftId))
+      !hasContent(currentRouteTarget.draftId)
     ) {
       if (
         hasBranchOption ||
