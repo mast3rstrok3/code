@@ -42,10 +42,14 @@ const withFakeSystemd = <A, E>(
     oomPolicy = true,
     leftovers = false,
     liveOwner = false,
+    runtimeDir = "/run/user/1",
+    onRead,
   }: {
     readonly oomPolicy?: boolean;
     readonly leftovers?: boolean;
     readonly liveOwner?: boolean;
+    readonly runtimeDir?: string;
+    readonly onRead?: (path: string) => void;
   } = {},
 ) =>
   Effect.gen(function* () {
@@ -100,14 +104,16 @@ const withFakeSystemd = <A, E>(
       Effect.provideService(HostProcess.TotalMemoryBytes, () => memory.total),
       Effect.provideService(HostProcess.Environment, {
         PATH: bin,
-        XDG_RUNTIME_DIR: "/run/user/1",
+        XDG_RUNTIME_DIR: runtimeDir,
       }),
       Effect.provideService(FileSystem.FileSystem, {
         ...fileSystem,
-        readFileString: (path, encoding) =>
-          path === "/proc/meminfo"
+        readFileString: (path, encoding) => {
+          onRead?.(path);
+          return path === "/proc/meminfo"
             ? Effect.sync(() => `MemTotal:       16384 kB\nSwapTotal:      ${memory.swapKb} kB\n`)
-            : fileSystem.readFileString(path.replace("/sys/fs/cgroup", cgroupRoot), encoding),
+            : fileSystem.readFileString(path.replace("/sys/fs/cgroup", cgroupRoot), encoding);
+        },
         readDirectory: (path, options) =>
           fileSystem.readDirectory(path.replace("/sys/fs/cgroup", cgroupRoot), options),
         writeFileString: (path, data, options) =>
@@ -183,6 +189,20 @@ const launchCodex = (
   );
 
 describe("AgentScope service", () => {
+  it.effect("guards the server's own memory limit only when agents have no scopes", () =>
+    Effect.gen(function* () {
+      const guardReads = (runtimeDir: string) => {
+        const reads: Array<string> = [];
+        return withFakeSystemd(() => Effect.yieldNow, {
+          runtimeDir,
+          onRead: (path) => void reads.push(path),
+        }).pipe(Effect.map(() => reads.filter((path) => path === "/proc/self/cgroup").length));
+      };
+      assert.strictEqual(yield* guardReads(""), 1);
+      assert.strictEqual(yield* guardReads("/run/user/1"), 0);
+    }),
+  );
+
   it.effect("labels a thread from its newest scope until its next session clears it", () =>
     withFakeSystemd(({ scope, units }) =>
       Effect.gen(function* () {
