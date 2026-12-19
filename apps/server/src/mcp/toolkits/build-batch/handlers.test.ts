@@ -111,12 +111,15 @@ function harness(
   return { layer, calls, call };
 }
 
-const at = (iso: string) => TestClock.setTime(Date.parse(iso));
+/** Starts the clock at `iso` before the server does, so its periodic work has no decades to catch up on. */
+const startingAt =
+  (iso: string) =>
+  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+    TestClock.setTime(Date.parse(iso)).pipe(Effect.andThen(effect));
 
 it.effect("start writes one merge patch with the end in whole seconds and the thread", () => {
   const test = harness();
   return Effect.gen(function* () {
-    yield* at("2026-10-14T14:43:10.700Z");
     const result = yield* test.call("build_batch_start", { app: "rudi", hours: 1.5 });
     expect(result.isError).not.toBe(true);
     const until = Math.floor(Date.parse("2026-10-14T14:43:10.700Z") / 1000 + 1.5 * 3600);
@@ -161,7 +164,7 @@ it.effect("start writes one merge patch with the end in whole seconds and the th
         }),
       },
     });
-  }).pipe(Effect.provide(test.layer));
+  }).pipe(Effect.provide(test.layer), startingAt("2026-10-14T14:43:10.700Z"));
 });
 
 it.effect("start rejects hours outside 0 to 12, unknown branches and app names", () => {
@@ -194,7 +197,6 @@ it.effect("finish removes an open batch and reports the next 10-minute poll", ()
     data: { "rudi.dev": JSON.stringify({ reason: "batch", until: 1_791_999_999 }) },
   });
   return Effect.gen(function* () {
-    yield* at("2026-10-14T14:43:10Z");
     const finished = yield* test.call("build_batch_finish", { app: "rudi" });
     expect(finished.structuredContent).toEqual({
       key: "rudi.dev",
@@ -204,7 +206,7 @@ it.effect("finish removes an open batch and reports the next 10-minute poll", ()
     expect(test.calls.map((call) => call.args[2])).toEqual(["get", "patch"]);
     expect(test.calls[1]?.stdin).toBe(JSON.stringify({ data: { "rudi.dev": null } }));
 
-    yield* at("2026-10-14T14:50:00Z");
+    yield* TestClock.setTime(Date.parse("2026-10-14T14:50:00Z"));
     const onBoundary = yield* test.call("build_batch_finish", { app: "chat", branch: "main" });
     expect(onBoundary.structuredContent).toEqual({
       key: "chat.main",
@@ -213,7 +215,7 @@ it.effect("finish removes an open batch and reports the next 10-minute poll", ()
     });
     // No batch was open, so nothing is patched.
     expect(test.calls.map((call) => call.args[2])).toEqual(["get", "patch", "get"]);
-  }).pipe(Effect.provide(test.layer));
+  }).pipe(Effect.provide(test.layer), startingAt("2026-10-14T14:43:10Z"));
 });
 
 it.effect("list returns batches sorted by key and marks those past their end", () => {
@@ -225,7 +227,6 @@ it.effect("list returns batches sorted by key and marks those past their end", (
     },
   });
   return Effect.gen(function* () {
-    yield* at("2026-10-14T14:43:10Z");
     const listed = yield* test.call("build_batch_list");
     expect(listed.isError).not.toBe(true);
     expect(listed.structuredContent).toEqual({
@@ -240,7 +241,7 @@ it.effect("list returns batches sorted by key and marks those past their end", (
         stdin: undefined,
       },
     ]);
-  }).pipe(Effect.provide(test.layer));
+  }).pipe(Effect.provide(test.layer), startingAt("2026-10-14T14:43:10Z"));
 });
 
 it.effect("every tool fails without kubectl while the setting is off", () => {
