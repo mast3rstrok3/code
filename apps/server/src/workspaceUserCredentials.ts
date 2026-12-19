@@ -17,7 +17,7 @@ export {
 
 export class WorkspaceUserCredentialsError extends Schema.TaggedError<WorkspaceUserCredentialsError>()(
   "WorkspaceUserCredentialsError",
-  { message: Schema.String },
+  { message: Schema.String, cause: Schema.optional(Schema.Defect()) },
 ) {}
 
 const GithubIdentity = Schema.Struct({
@@ -35,11 +35,8 @@ const GithubAccount = Schema.Struct({
 const decodeGithubAccount = Schema.decodeUnknownEffect(GithubAccount);
 
 /**
- * Checks an owner token before it is saved, so a mistyped owner or a dead token
- * fails in Settings instead of as a 403 inside a thread. A fine-grained token
- * reaches only its creator's repositories and those of organizations, so one
- * saved for a different personal account is refused. Organization access
- * cannot be read from the API and is left to GitHub at push time.
+ * Refuses a token saved for another personal account: a fine-grained token reaches only
+ * its creator's and organizations' repositories. The API cannot show organization access.
  */
 export const verifyGithubOwnerToken = Effect.fn("verifyGithubOwnerToken")(function* (
   input: GithubOwnerTokenVerificationInput,
@@ -104,7 +101,7 @@ export const verifyGithubOwnerToken = Effect.fn("verifyGithubOwnerToken")(functi
  * every token, so any of them yields the right commit identity; `covers` says
  * whether it is expected to grant access to that owner's repositories.
  */
-function selectWorkspaceUserGithubToken(
+export function selectWorkspaceUserGithubToken(
   user: WorkspaceUser,
   repositoryOwner: string | null | undefined,
 ): { readonly token: string; readonly owner?: string; readonly covers: boolean } | undefined {
@@ -192,9 +189,10 @@ export const resolveWorkspaceUserCredentials = Effect.fn("resolveWorkspaceUserCr
     );
     const account = yield* decodeGithubIdentity(identity).pipe(
       Effect.mapError(
-        () =>
+        (cause) =>
           new WorkspaceUserCredentialsError({
             message: "GitHub returned an invalid user identity.",
+            cause,
           }),
       ),
     );
@@ -247,11 +245,8 @@ const SHELL_OWNER_TOKEN = [
 ];
 
 /**
- * Git credential helper for github.com. With `useHttpPath` set, git sends the
- * repository path, so the first path segment names the owner; ssh remotes are
- * rewritten to https first and arrive the same way. Answers with that owner's
- * token, or GH_TOKEN when the user saved none for it. Tokens stay in the
- * environment; the helper only reads them.
+ * Needs `useHttpPath`, so git sends the repository path whose first segment names the owner.
+ * Answers with that owner's token, or GH_TOKEN when none is saved for it.
  */
 const GITHUB_CREDENTIAL_HELPER = [
   "!f() {",

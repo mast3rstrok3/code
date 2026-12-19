@@ -3,7 +3,12 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { migrationEntries, runMigrations } from "../Migrations.ts";
+import {
+  BUILD_MIGRATION_HEAD,
+  migrationEntries,
+  migrationManifest,
+  runMigrations,
+} from "../Migrations.ts";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 
 const layer = it.layer(Layer.mergeAll(NodeSqliteClient.layer({ filename: ":memory:" })));
@@ -13,7 +18,9 @@ layer("055_OrchestrationV2", (it) => {
     Effect.sync(() => {
       assert.deepStrictEqual(
         migrationEntries.map(([id]) => id),
-        Array.from({ length: 111 }, (_, index) => index + 1).filter((id) => id !== 52),
+        Array.from({ length: BUILD_MIGRATION_HEAD }, (_, index) => index + 1).filter(
+          (id) => id !== 52,
+        ),
       );
     }),
   );
@@ -24,36 +31,18 @@ layer("055_OrchestrationV2", (it) => {
       yield* runMigrations({ toMigrationInclusive: 101 });
 
       const executed = yield* runMigrations();
-      assert.deepStrictEqual(executed, [
-        [102, "OrchestrationV2"],
-        [103, "RemoveRedundantProjectionIndexes"],
-        [104, "ScheduledTaskWebhooks"],
-        [105, "WebhookRelayDeliveries"],
-        [106, "WorkflowEventHistory"],
-        [107, "McpAppModelContext"],
-        [108, "RetireQuickWorkflowPresets"],
-        [109, "ThreadSnapshotWindowIndexes"],
-        [110, "PullRequestReviewGuides"],
-        [111, "ThreadFailureLookupIndex"],
-      ]);
+      const expected = migrationManifest.filter(([id]) => id >= 102);
+      assert.deepStrictEqual(executed, expected);
       assert.deepStrictEqual(yield* runMigrations(), []);
 
       const ledger = yield* sql<{ readonly migration_id: number; readonly name: string }>`
         SELECT migration_id, name FROM effect_sql_migrations
         WHERE migration_id >= 102 ORDER BY migration_id
       `;
-      assert.deepStrictEqual(ledger, [
-        { migration_id: 102, name: "OrchestrationV2" },
-        { migration_id: 103, name: "RemoveRedundantProjectionIndexes" },
-        { migration_id: 104, name: "ScheduledTaskWebhooks" },
-        { migration_id: 105, name: "WebhookRelayDeliveries" },
-        { migration_id: 106, name: "WorkflowEventHistory" },
-        { migration_id: 107, name: "McpAppModelContext" },
-        { migration_id: 108, name: "RetireQuickWorkflowPresets" },
-        { migration_id: 109, name: "ThreadSnapshotWindowIndexes" },
-        { migration_id: 110, name: "PullRequestReviewGuides" },
-        { migration_id: 111, name: "ThreadFailureLookupIndex" },
-      ]);
+      assert.deepStrictEqual(
+        ledger,
+        expected.map(([migration_id, name]) => ({ migration_id, name })),
+      );
 
       const tables = yield* sql<{ readonly name: string }>`
         SELECT name

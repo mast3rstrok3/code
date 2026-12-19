@@ -109,6 +109,13 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 - **Test data:** Always copy in (never symlink) and refresh `statev2.sqlite`, not `state.sqlite`. Bring `secrets` / `settings.json` only if the flow under test needs them.
 - **Extra checkouts:** Put `git worktree add` next to this worktree, not in `/tmp`, and remove it when done.
 
+## Merging upstream
+
+- Fork migration ids differ from upstream's. Append upstream's new migrations after the fork's last id in `Migrations.ts`, and translate every upstream id you bring in: `LONG_MIGRATION_IDS`, the prefetch ids, and `toMigrationInclusive` in upstream's migration tests. Extend the id map in `reconcileV2PreviewMigration.test.ts`.
+- When both sides changed a test file, check whether a test only the fork has was deleted upstream (`git log upstream/main -S'<title>' -- <file>`). Earlier merges brought some back; drop those.
+- A thread owner's GitHub token wins over any other login. Where upstream adds credentials to an agent's environment, apply `withWorkspaceUserEnvironment` last.
+- Compare failing tests with a clean `dev` checkout on the Node version in `package.json` before blaming the merge. Older Node versions fail on newer APIs.
+
 ## Verifying
 
 - Before you push, run `vp run check:changed`. **Do not run repo-wide checks** (`vp run -r test`) unless asked—CI owns the full suite.
