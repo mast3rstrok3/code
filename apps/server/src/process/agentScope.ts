@@ -20,6 +20,7 @@ import * as Semaphore from "effect/Semaphore";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
+import * as AgentMemoryGuard from "./agentMemoryGuard.ts";
 import * as ProviderProcesses from "./providerProcesses.ts";
 import { type WindowsKillJob, windowsKillJob } from "./windowsJob.ts";
 
@@ -319,7 +320,13 @@ export const make = Effect.gen(function* () {
 
   // Layer acquisition is the startup barrier: recovery must not terminalize or
   // continue old runs while a previous server's providers can still execute.
-  yield* systemd;
+  // Without scopes nothing bounds one agent's memory inside the server's own cgroup.
+  if ((yield* systemd) === undefined) {
+    yield* AgentMemoryGuard.run.pipe(
+      Effect.provideService(FileSystem.FileSystem, fileSystem),
+      Effect.forkIn(layerScope),
+    );
+  }
 
   // `shared` scopes serve other threads too: tracked only for OOM diagnosis on old systemd.
   const scopeByThread = new Map<string, { unit: string; oomKilled: boolean; shared: boolean }>();
