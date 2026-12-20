@@ -71,7 +71,11 @@ type Rows = {
 const renderers: ListRenderers<Rows> = {
   controls: () => <ControlsRow />,
   summary: ({ item }) => <CenteredText text={item.data.text} />,
-  error: ({ item }) => <AppStackNotice tone="danger" message={item.data.message} />,
+  error: ({ item }) => (
+    <View layout={{ paddingTop: 12 }}>
+      <AppStackNotice tone="danger" message={item.data.message} />
+    </View>
+  ),
   loading: () => <AppStackSpinner />,
   message: ({ item }) => <CenteredText text={item.data.text} />,
   service: ({ item }) => <ServiceRow {...item.data} />,
