@@ -55,10 +55,15 @@ when the stack is protected.
 
 On mobile, open **App Stack** from a thread's Git sheet. While the thread's stack is running,
 starting, or failing, a stack button also appears above the composer. The sheet shows the stack's
-status, services and preview links, and start, stop, restart, protect and delete controls, plus
-per-service pod logs and a list of every stack in the environment. Mobile always starts the dev
-variant in the worktree's default bundle; use web or desktop to pick bundle apps, leave services
-out, or start a prod stack.
+status, variant, services and preview links, copies the test users' password, and has start, stop,
+restart, protect and delete controls plus the pods and their logs. When the worktree also runs the
+other variant, the sheet links to it.
+
+**Start App Stack** starts the dev variant in the worktree's default bundle. Choose **Customize…**,
+or **New stack** in the sheet or the list, to pick another worktree, the prod variant, bundle apps,
+services to leave out, or a namespace, or to create the bundle's missing worktrees without starting
+anything. **All App Stacks** lists every stack in the environment, filtered by status, and deletes
+several at once.
 
 When a thread settles, T3 Code stops its unprotected dev and prod stacks to free resources.
 This includes automatic settlement after a pull request merges or closes. Stacks stay running

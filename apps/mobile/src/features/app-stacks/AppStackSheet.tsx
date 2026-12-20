@@ -1,4 +1,5 @@
-import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
+import { StackActions, useIsFocused, useNavigation } from "@react-navigation/native";
+import type { StaticScreenProps } from "@react-navigation/native";
 import { displayStackName } from "@t3tools/client-runtime/app-stack-logs";
 import {
   appStackLifecycle,
@@ -14,12 +15,19 @@ import {
   previewUrlForService,
   primaryPreviewForStack,
 } from "@t3tools/client-runtime/app-stack-panel";
-import { type AppStack, EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { appStackVariantForComposePath } from "@t3tools/shared/appStack";
-import { useCallback } from "react";
+import { appStackStartDraft, resolveAppStackStart } from "@t3tools/client-runtime/app-stack-start";
+import {
+  type AppStack,
+  type AppStackAutoCreateInput,
+  EnvironmentId,
+  ThreadId,
+} from "@t3tools/contracts";
+import { useGT, useMessages } from "gt-react-native";
+import { useState } from "react";
 import { Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import * as Dialog from "../../components/ui/Dialog";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
@@ -29,102 +37,88 @@ import { ListRow } from "../../components/ui/ListRow";
 import { ListSection } from "../../components/ui/ListSection";
 import { ListToggleRow } from "../../components/ui/ListToggleRow";
 import { Notice } from "../../components/ui/Notice";
+import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { cn } from "../../lib/cn";
 import { appStackEnvironment } from "../../state/appStacks";
 import { useEnvironmentQuery } from "../../state/query";
 import { useThreadSelection } from "../../state/use-thread-selection";
+import { AppStackNotices } from "./AppStackNotices";
 import { AppStackSheetFrame } from "./AppStackSheetFrame";
-import { APP_STACK_TONE_DOT_CLASS } from "./appStackPresentation";
-import { type AppStackActions, useAppStackActions } from "./useAppStackActions";
-import {
-  threadAppStackPath,
-  useAppStackBackend,
-  useAppStackForWorktree,
-  useAppStackRefresh,
-} from "./useAppStackQueries";
+import { AppStackVariantBadge } from "./AppStackVariantBadge";
+import { APP_STACK_TONE_DOT_CLASS, appStackVariant } from "./appStackPresentation";
+import { type AppStackActions, NEW_STACK_KEY, useAppStackActions } from "./useAppStackActions";
+import { useAppStackBundlePlan, useAppStackRefresh, useAppStacks } from "./useAppStackQueries";
 
 type AppStackSheetParams = {
   readonly environmentId: string;
   readonly threadId: string;
-  /** Set when opened from the stack list; otherwise the sheet shows the thread's stack. */
+  /** Set when opened for one stack; otherwise the sheet shows the thread's stack. */
   readonly stackId?: string;
+  /** What the start that opened this sheet answered. */
+  readonly noticeMessage?: string;
+  readonly noticeUrl?: string;
 };
 
 export function AppStackSheet({ route }: StaticScreenProps<AppStackSheetParams>) {
+  const gt = useGT();
   const navigation = useNavigation();
+  const focused = useIsFocused();
   const insets = useSafeAreaInsets();
+  const { noticeMessage, noticeUrl } = route.params;
   const environmentId = EnvironmentId.make(route.params.environmentId);
   const threadId = ThreadId.make(route.params.threadId);
+  const threadRoute = {
+    environmentId: route.params.environmentId,
+    threadId: route.params.threadId,
+  };
   const stackId = route.params.stackId ?? null;
-  const { selectedThread, selectedThreadProject, selectedEnvironmentRuntime } =
-    useThreadSelection();
-  const worktreePath =
-    stackId === null
-      ? threadAppStackPath({
-          worktreePath: selectedThread?.worktreePath,
-          workspaceRoot: selectedThreadProject?.workspaceRoot,
-        })
-      : null;
-  const backend = useAppStackBackend(environmentId);
-  const lookup = useAppStackForWorktree({ environmentId, worktreePath, enabled: backend.enabled });
+  const { selectedThread } = useThreadSelection();
+  const { backend, lookup, list, stacks, threadPath, threadStack, threadStacks, ...queries } =
+    useAppStacks(environmentId);
   const byId = useEnvironmentQuery(
     backend.enabled && stackId !== null
       ? appStackEnvironment.get({ environmentId, input: { stackId } })
       : null,
   );
-  const stack = stackId === null ? (lookup.data?.stack ?? null) : byId.data;
-  // The list carries the bundle siblings and a platform record's members.
-  const list = useEnvironmentQuery(
-    backend.enabled && stack !== null && (stack.bundleId != null || stack.platform === true)
-      ? appStackEnvironment.list({ environmentId, input: {} })
-      : null,
-  );
-  const plan = useEnvironmentQuery(
-    backend.enabled && stackId === null && worktreePath !== null && lookup.isSuccess && !stack
-      ? appStackEnvironment.bundlePlan({
-          environmentId,
-          input: { worktreePath, gitBranch: selectedThread?.branch ?? null, variant: "dev" },
-        })
-      : null,
-  );
-  const refreshBackend = backend.refresh;
-  const refreshLookup = lookup.refresh;
+  const stack = stackId === null ? threadStack : byId.data;
+  const plan = useAppStackBundlePlan({
+    environmentId,
+    worktreePath: stackId === null && lookup.isSuccess && stack === null ? threadPath : null,
+    branch: selectedThread?.branch ?? null,
+    variant: "dev",
+    enabled: backend.enabled,
+  });
   const refreshById = byId.refresh;
-  const refreshList = list.refresh;
-  const refresh = useCallback(() => {
-    refreshBackend();
-    refreshLookup();
+  useAppStackRefresh(
+    refreshById,
+    focused && byId.data !== null && isTransitioningAppStackStatus(byId.data.status),
+  );
+  const refresh = () => {
+    queries.refresh();
     refreshById();
-    refreshList();
-  }, [refreshBackend, refreshById, refreshList, refreshLookup]);
-  useAppStackRefresh(refresh, stack !== null && isTransitioningAppStackStatus(stack.status));
+  };
   const actions = useAppStackActions({
     environmentId,
     threadId,
-    branch: selectedThread?.branch ?? null,
-    serverBrowser:
-      selectedEnvironmentRuntime?.serverConfig?.environment.capabilities.serverBrowser === true,
+    initialNotice:
+      noticeMessage === undefined ? null : { message: noticeMessage, url: noticeUrl ?? null },
     onChanged: refresh,
   });
-  const openLogs = (target: AppStack) =>
-    navigation.navigate("ThreadAppStackLogs", {
-      environmentId: route.params.environmentId,
-      threadId: route.params.threadId,
-      stackId: target.id,
-    });
-  const openList = () =>
+  const openStack = (target: AppStack) =>
     navigation.dispatch(
-      StackActions.push("ThreadAppStacks", {
-        environmentId: route.params.environmentId,
-        threadId: route.params.threadId,
-      }),
+      StackActions.push("ThreadAppStack", { ...threadRoute, stackId: target.id }),
     );
+  const openList = () => navigation.dispatch(StackActions.push("ThreadAppStacks", threadRoute));
+  const openNew = () => navigation.navigate("ThreadAppStackNew", threadRoute);
 
   const queryError = backend.error ?? (stackId === null ? lookup.error : byId.error);
   const loading =
-    (backend.isPending && backend.data === null) ||
-    (backend.enabled &&
-      (stackId === null ? lookup.isPending && lookup.data === null : byId.isPending && !stack));
+    stack === null &&
+    ((backend.isPending && backend.data === null) ||
+      (backend.enabled &&
+        (stackId === null
+          ? (lookup.isPending && lookup.data === null) || (list.isPending && list.data === null)
+          : byId.isPending)));
 
   const body = (() => {
     if (loading) {
@@ -138,8 +132,8 @@ export function AppStackSheet({ route }: StaticScreenProps<AppStackSheetParams>)
       return (
         <EmptyState
           variant="plain"
-          title="App Stacks are off"
-          detail="This environment has no App Stack controller configured."
+          title={gt`App Stacks are off`}
+          detail={gt`This environment has no App Stack controller configured.`}
         />
       );
     }
@@ -148,25 +142,40 @@ export function AppStackSheet({ route }: StaticScreenProps<AppStackSheetParams>)
     }
     if (stack === null) {
       return (
-        <NewStackState
-          worktreePath={worktreePath}
-          pending={worktreePath !== null && actions.pending.has(`create:${worktreePath}`)}
-          canManage={actions.canManage}
-          onStart={() => {
-            if (worktreePath !== null) void actions.startNew(worktreePath, plan.data);
-          }}
+        <NoStackState
+          worktreePath={threadPath}
+          create={
+            threadPath === null || plan.isLoading
+              ? null
+              : resolveAppStackStart(
+                  appStackStartDraft(threadPath),
+                  plan.data,
+                  selectedThread?.branch ?? null,
+                ).create
+          }
+          actions={actions}
+          onCustomize={openNew}
           onOpenList={openList}
         />
       );
     }
     return (
       <StackDetail
+        key={stack.id}
         stack={stack}
-        listedStacks={list.data?.stacks ?? []}
+        listedStacks={stacks}
         isCurrent={stackId === null}
+        // The worktree's other variant, such as its prod stack next to the dev one.
+        otherStacks={
+          stackId === null ? threadStacks.filter((candidate) => candidate.id !== stack.id) : []
+        }
         actions={actions}
-        onOpenLogs={openLogs}
+        onOpenStack={openStack}
+        onOpenLogs={() =>
+          navigation.navigate("ThreadAppStackLogs", { ...threadRoute, stackId: stack.id })
+        }
         onOpenList={openList}
+        onOpenNew={openNew}
         onDeleted={() => {
           if (stackId !== null) navigation.goBack();
         }}
@@ -177,11 +186,12 @@ export function AppStackSheet({ route }: StaticScreenProps<AppStackSheetParams>)
   return (
     <AppStackSheetFrame
       screenId="thread-app-stack-sheet-native"
+      // oxlint-disable-next-line t3code/no-untranslated-copy -- App Stack is a product name and stays English
       title={stack ? displayStackName(stack) : "App Stack"}
       actions={[
         {
           id: "refresh",
-          accessibilityLabel: "Refresh App Stack",
+          accessibilityLabel: gt`Refresh App Stack`,
           icon: "arrow.clockwise",
           onPress: refresh,
         },
@@ -198,69 +208,77 @@ export function AppStackSheet({ route }: StaticScreenProps<AppStackSheetParams>)
           gap: Platform.OS === "android" ? 8 : 14,
         }}
       >
-        {actions.error ? (
-          <Notice
-            tone="danger"
-            icon="exclamationmark.triangle"
-            message={actions.error}
-            onDismiss={actions.dismissError}
-          />
-        ) : null}
-        {actions.notice ? (
-          <Notice
-            icon="info.circle"
-            message={actions.notice.message}
-            onDismiss={actions.dismissNotice}
-          />
-        ) : null}
+        <AppStackNotices actions={actions} />
         {body}
       </ScrollView>
     </AppStackSheetFrame>
   );
 }
 
-function NewStackState(props: {
+function NoStackState(props: {
   readonly worktreePath: string | null;
-  readonly pending: boolean;
-  readonly canManage: boolean;
-  readonly onStart: () => void;
+  /** Null until the worktree's bundle plan is known. */
+  readonly create: AppStackAutoCreateInput | null;
+  readonly actions: AppStackActions;
+  readonly onCustomize: () => void;
   readonly onOpenList: () => void;
 }) {
+  const gt = useGT();
+  const { worktreePath, create, actions } = props;
   return (
     <>
       <EmptyState
         variant="plain"
-        title="No App Stack"
+        title={gt`No App Stack`}
         detail={
-          props.worktreePath === null
-            ? "This thread has no worktree to deploy."
-            : `Nothing is deployed for ${props.worktreePath}.`
+          worktreePath === null
+            ? gt`This thread has no worktree to deploy.`
+            : gt`Nothing is deployed for ${{ worktreePath }}.`
         }
         action={
-          props.worktreePath === null ? undefined : (
-            <Button
-              tone="primary"
-              icon="play"
-              label="Start App Stack"
-              loading={props.pending}
-              disabled={!props.canManage}
-              accessibilityHint={
-                props.canManage ? undefined : "This connection cannot manage App Stacks."
-              }
-              onPress={props.onStart}
-            />
+          worktreePath === null ? undefined : (
+            <View className="items-center gap-2">
+              <Button
+                tone="primary"
+                icon="play"
+                label={gt`Start App Stack`}
+                loading={actions.pending.has(NEW_STACK_KEY)}
+                disabled={!actions.canManage || create === null}
+                accessibilityHint={actions.manageHint}
+                onPress={() => {
+                  if (create !== null) void actions.startNew(create);
+                }}
+              />
+              <Button
+                tone="text"
+                icon="slider.horizontal.3"
+                label={gt`Customize…`}
+                disabled={!actions.canManage || actions.pending.has(NEW_STACK_KEY)}
+                accessibilityHint={
+                  actions.manageHint ?? gt`Choose the variant, apps, services and namespace`
+                }
+                onPress={props.onCustomize}
+              />
+            </View>
           )
         }
       />
-      <ListSection>
-        <ListRow
-          icon="server.rack"
-          label="All App Stacks"
-          description="Every stack in this environment"
-          onPress={props.onOpenList}
-        />
+      <ListSection footer={worktreePath === null ? undefined : actions.manageHint}>
+        <AllStacksRow onPress={props.onOpenList} />
       </ListSection>
     </>
+  );
+}
+
+function AllStacksRow(props: { readonly onPress: () => void }) {
+  const gt = useGT();
+  return (
+    <ListRow
+      icon="server.rack"
+      label={gt`All App Stacks`}
+      description={gt`Every stack in this environment`}
+      onPress={props.onPress}
+    />
   );
 }
 
@@ -268,11 +286,16 @@ function StackDetail(props: {
   readonly stack: AppStack;
   readonly listedStacks: ReadonlyArray<AppStack>;
   readonly isCurrent: boolean;
+  readonly otherStacks: ReadonlyArray<AppStack>;
   readonly actions: AppStackActions;
-  readonly onOpenLogs: (stack: AppStack) => void;
+  readonly onOpenStack: (stack: AppStack) => void;
+  readonly onOpenLogs: () => void;
   readonly onOpenList: () => void;
+  readonly onOpenNew: () => void;
   readonly onDeleted: () => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const { stack, actions } = props;
   const pending = actions.pending.get(stack.id);
   const busy = pending !== undefined || !actions.canManage;
@@ -280,30 +303,34 @@ function StackDetail(props: {
   const preview = primaryPreviewForStack(stack);
   const isPlatform = stack.platform === true;
   const bundleApps = appStackBundleApps(stack, props.listedStacks);
-  const variant = stack.variant ?? appStackVariantForComposePath(stack.composePath);
   const summary = [
     [stack.repoName, stack.branchName].filter(Boolean).join(" · ") || null,
-    isPlatform ? "Platform" : (stack.namespace ?? "Namespace pending"),
-    bundleApps ? `Bundle ${bundleApps.join(" + ")}` : null,
-    variant === "prod" ? "Production build" : null,
+    isPlatform
+      ? gt({ context: "App Stack of a platform worktree" })`Platform`
+      : (stack.namespace ?? gt`Namespace pending`),
+    bundleApps ? gt`Bundle ${{ apps: bundleApps.join(" + ") }}` : null,
   ]
     .filter(Boolean)
     .join("\n");
-  const tone = appStackTone(stack.status);
-  const manageHint = actions.canManage ? undefined : "This connection cannot manage App Stacks.";
 
   return (
     <>
       <ListSection>
         <View className="gap-1.5 px-4 py-3">
-          <View className="flex-row items-center gap-2">
-            <View className={cn("size-2 rounded-full", APP_STACK_TONE_DOT_CLASS[tone])} />
+          <View className="flex-row flex-wrap items-center gap-2">
+            <View
+              className={cn(
+                "size-2 rounded-full",
+                APP_STACK_TONE_DOT_CLASS[appStackTone(stack.status)],
+              )}
+            />
             <Text textRole="body" className="font-t3-medium text-foreground">
-              {appStackStatusLabel(stack.status)}
+              {appStackStatusLabel(stack.status, m)}
             </Text>
+            <AppStackVariantBadge variant={appStackVariant(stack)} />
             {isProtectedAppStack(stack) ? (
               <Text textRole="footnote" className="text-foreground-muted">
-                · Protected
+                {appStackProtectionAction(stack, m).label}
               </Text>
             ) : null}
           </View>
@@ -319,19 +346,24 @@ function StackDetail(props: {
         <Notice tone="danger" icon="exclamationmark.triangle" message={stack.lastError} />
       ) : null}
 
-      {preview ? (
-        <ListSection title="Preview">
-          <ListRow
-            icon="globe"
-            label={`Open ${preview.serviceName}`}
-            description={preview.url}
-            onPress={() => void actions.openUrl(preview.url)}
-          />
-          <ListRow
-            icon="safari"
-            label="Open in system browser"
-            onPress={() => actions.openExternal(preview.url)}
-          />
+      {preview || stack.testPassword ? (
+        <ListSection title={gt({ context: "noun, a running app" })`Preview`}>
+          {preview ? (
+            <>
+              <ListRow
+                icon="globe"
+                label={gt`Open ${{ serviceName: preview.serviceName }}`}
+                description={preview.url}
+                onPress={() => void actions.openUrl(preview.url)}
+              />
+              <ListRow
+                icon="safari"
+                label={gt`Open in system browser`}
+                onPress={() => void actions.openExternal(preview.url)}
+              />
+            </>
+          ) : null}
+          {stack.testPassword ? <TestPasswordRow password={stack.testPassword} /> : null}
         </ListSection>
       ) : null}
 
@@ -344,13 +376,13 @@ function StackDetail(props: {
         <StackServices stack={stack} onOpenUrl={(url) => void actions.openUrl(url)} />
       )}
 
-      <ListSection title="Manage" footer={manageHint}>
+      <ListSection title={gt`Manage`} footer={actions.manageHint}>
         {lifecycle.start !== null ? (
           <ListActionRow
             icon="play"
-            label="Start"
+            label={gt({ context: "verb, starts an App Stack" })`Start`}
             description={
-              lifecycle.start === "restart" ? "Starts the whole bundle again" : undefined
+              lifecycle.start === "restart" ? gt`Starts the whole bundle again` : undefined
             }
             loading={pending === "start"}
             disabled={busy}
@@ -359,7 +391,7 @@ function StackDetail(props: {
         ) : (
           <ListActionRow
             icon="arrow.clockwise"
-            label="Restart"
+            label={gt({ context: "verb, restarts an App Stack" })`Restart`}
             loading={pending === "restart"}
             disabled={busy}
             onPress={() => actions.restart(stack)}
@@ -368,7 +400,7 @@ function StackDetail(props: {
         {lifecycle.canStop ? (
           <ListActionRow
             icon="stop.fill"
-            label="Stop"
+            label={gt({ context: "verb, stops an App Stack" })`Stop`}
             loading={pending === "stop"}
             disabled={busy}
             onPress={() => actions.confirmStop(stack)}
@@ -376,8 +408,8 @@ function StackDetail(props: {
         ) : null}
         <ListToggleRow
           icon="exclamationmark.shield"
-          label="Protected"
-          description="Shed last under memory pressure"
+          label={gt({ context: "App Stack setting" })`Protected`}
+          description={gt`Shed last under memory pressure`}
           value={isProtectedAppStack(stack)}
           disabled={busy}
           onValueChange={(next) => {
@@ -388,34 +420,59 @@ function StackDetail(props: {
         {isPlatform ? null : (
           <ListRow
             icon="doc.text"
-            label="Logs"
-            description="Pod logs by service"
-            onPress={() => props.onOpenLogs(stack)}
+            label={gt`Pods and logs`}
+            description={gt`Status, restarts and logs by service`}
+            onPress={props.onOpenLogs}
           />
         )}
         <ListActionRow
           icon="trash"
           tone="danger"
-          label="Delete"
-          description="Removes the Kubernetes namespace"
+          label={gt({ context: "verb, deletes an App Stack" })`Delete`}
+          description={gt`Removes the Kubernetes namespace`}
           loading={pending === "delete"}
           disabled={busy}
           onPress={() => actions.confirmDelete(stack, props.onDeleted)}
         />
       </ListSection>
 
+      {props.otherStacks.length > 0 ? (
+        <ListSection title={gt`Also on this worktree`}>
+          {props.otherStacks.map((other) => (
+            <ListRow
+              key={other.id}
+              leading={
+                <View
+                  className={cn(
+                    "size-2 rounded-full",
+                    APP_STACK_TONE_DOT_CLASS[appStackTone(other.status)],
+                  )}
+                />
+              }
+              label={appStackVariant(other) === "prod" ? gt`Prod stack` : gt`Dev stack`}
+              description={[appStackStatusLabel(other.status, m), other.namespace]
+                .filter(Boolean)
+                .join(" · ")}
+              onPress={() => props.onOpenStack(other)}
+            />
+          ))}
+        </ListSection>
+      ) : null}
+
       {props.isCurrent ? (
         <ListSection>
+          <AllStacksRow onPress={props.onOpenList} />
           <ListRow
-            icon="server.rack"
-            label="All App Stacks"
-            description="Every stack in this environment"
-            onPress={props.onOpenList}
+            icon="plus"
+            label={gt`New stack`}
+            description={gt`Another worktree or variant`}
+            disabled={!actions.canManage}
+            onPress={props.onOpenNew}
           />
         </ListSection>
       ) : null}
 
-      <ListSection title="Worktree">
+      <ListSection title={gt`Worktree`}>
         <Text selectable textRole="footnote" className="p-4 text-foreground-muted">
           {stack.worktreePath}
         </Text>
@@ -424,16 +481,36 @@ function StackDetail(props: {
   );
 }
 
+/** Copies the password of the stack's seeded test users without showing it. */
+function TestPasswordRow(props: { readonly password: string }) {
+  const gt = useGT();
+  const [copied, setCopied] = useState(false);
+  return (
+    <ListActionRow
+      icon={copied ? "checkmark" : "doc.on.doc"}
+      label={copied ? gt`Test password copied` : gt`Copy test password`}
+      description={gt`For this stack's seeded test users, unique to this stack`}
+      onPress={() =>
+        void tryCopyTextWithHaptic(props.password, { target: "test password" }).then((ok) => {
+          setCopied(ok);
+          if (!ok) Dialog.alert(gt`Could not copy`, gt`Try again.`);
+        })
+      }
+    />
+  );
+}
+
 function StackServices(props: {
   readonly stack: AppStack;
   readonly onOpenUrl: (url: string) => void;
 }) {
+  const gt = useGT();
   const services = props.stack.services ?? [];
   return (
-    <ListSection title="Services">
+    <ListSection title={gt`Services`}>
       {services.length === 0 ? (
         <Text textRole="footnote" className="p-4 text-foreground-muted">
-          No services reported.
+          {gt`No services reported.`}
         </Text>
       ) : (
         services.map((service) => {
@@ -458,7 +535,7 @@ function StackServices(props: {
             <ListRow
               key={service.name}
               label={service.name}
-              description={description}
+              description={service.error ? `${description}\n${service.error}` : description}
               detail={url.replace(/^https?:\/\//u, "")}
               onPress={() => props.onOpenUrl(url)}
             />
@@ -473,17 +550,22 @@ function PlatformApps(props: {
   readonly members: ReadonlyArray<AppStack>;
   readonly onOpenUrl: (url: string) => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   return (
-    <ListSection title="Apps">
+    <ListSection title={gt`Apps`}>
       {props.members.length === 0 ? (
         <Text textRole="footnote" className="p-4 text-foreground-muted">
-          No apps reported.
+          {gt`No apps reported.`}
         </Text>
       ) : (
         props.members.map((member) => {
           const preview = primaryPreviewForStack(member);
           const label = member.app ?? member.id;
-          const description = `${appStackStatusLabel(member.status)} · ${member.namespace ?? "namespace pending"}`;
+          const description = [
+            appStackStatusLabel(member.status, m),
+            member.namespace ?? gt`Namespace pending`,
+          ].join(" · ");
           return preview === null ? (
             <View key={member.id} className="gap-1 px-4 py-3">
               <Text textRole="body" className="text-foreground">
