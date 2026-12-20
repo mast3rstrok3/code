@@ -11288,6 +11288,44 @@
   "25d449961765212f": "Falha ao ler as permissões de notificação.",
   "e2609c7786505d7f": "Falha ao solicitar as permissões de notificação.",
   "6a23e2b2e563f467": "Alertas de agentes",
+  "20a67a2ae5d35ef0": "Não foi possível abrir",
+  "6d0960c60a8b8a90": "Não foi possível abrir o link.",
+  "7312e1971df74f8b": "Testes de ponta a ponta",
+  "bd28d017032ec6e0": "Este comando não gravou nenhum teste.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " teste gravado"], "other": [["count"], " testes gravados"] }
+    ]
+  ],
+  "3f73b48511e55c39": ["Reproduzir a gravação de ", ["test"]],
+  "6e3adc70f6c3c1c9": "Veredito",
+  "388e7f6b4d6b43b3": [
+    [
+      "verdict",
+      "select",
+      {
+        "failed": "Veredito: reprovado",
+        "other": "Veredito: pendente",
+        "passed": "Veredito: aprovado"
+      }
+    ]
+  ],
+  "acc49937d741f501": "O documento da revisão está pendente.",
+  "fbcc40cf723ae6f8": "Verificações",
+  "5e52096e3f6b9c35": "Nenhuma verificação registrada.",
+  "cadb212d8da8226c": "Constatações",
+  "adea295579b40a8a": "Nenhuma constatação registrada.",
+  "691f24b100de0a4f": ["Evidências: ", ["evidence"]],
+  "0ad620a0896427ae": "Perguntas",
+  "55386518d785f65e": "Nada.",
+  "14d9708c9aa5e023": "Próximos passos",
+  "0c43bcfe77fdcb90": "Abre o replay do executor de testes no navegador",
+  "0da9519a8485f42d": "Reproduzir replay",
+  "b17154422fa11636": "Abrir replay na web",
+  "0ab8f7020466374f": "Gravação",
+  "69ec1271f1d3fabd": "Reproduzir gravação",
   "8483b7ab8af1d10a": "Opções de threads arquivadas",
   "28c0be74dd5fad3b": "Atualizar threads arquivadas",
   "ef5fd3138f95f318": "Não foi possível carregar todos os arquivos",
@@ -14632,11 +14670,46 @@
   "8c252fef3ee5ff52": "github tokens",
   "f57b3e7a1081e6c5": "token owner",
   "6651b2e4b8133cbd": "rename user",
-  "426d0de14880e947": ["Open App Review, ", ["label"]],
-  "c5a1e02fc01225e7": "Opens the App Review's cycles, results, and controls",
   "ecbf13bcf2619fd4": ["Wizard ", ["name"]],
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
+  "0565e4a30156d0b1": "Gravação em andamento…",
+  "8b11be524a8fc974": "A gravação falhou.",
+  "ea3dc0a459644650": "Nenhuma gravação ainda.",
+  "bf24c565e431fa47": "Capturas de tela",
+  "70c951c735c672ad": "Nenhuma captura de tela.",
+  "54cf19b644e551c8": ["Ampliar captura de tela ", ["label"]],
+  "15166c1be00d83be": "Indisponível",
+  "b5b6520b459dd3e9": "Carregando a revisão…",
+  "3add44fc035b57e7": "Esta revisão não está mais disponível.",
+  "be754bee48feb3c7": "Fechar replay",
+  "8ecd158522c507f7": "Este ambiente ainda não reproduz gravações no celular",
+  "09cce5185412a70d": "O servidor usa uma versão mais antiga do T3 Code. Atualize-o ou reproduza esta gravação na web ou no desktop.",
+  "62db0b87c6f987e0": "Não foi possível carregar esta gravação",
+  "1978b6e65e7b9e03": "Verifique a conexão com este ambiente e tente novamente.",
+  "dac378ca254efa27": "Carregando gravação",
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "ef46884a8580add9": "Carregando App Reviews…",
+  "def1176b2830a267": "Nenhuma App Review ainda",
+  "df0d19be4801be67": "O agente executa os testes de ponta a ponta, experimenta o app no navegador e registra aqui o que vê.",
+  "f9b7ca3934924b9c": "Pedir uma App Review ao agente",
+  "86c262218598e263": ["App Review ", ["number"]],
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " execução de testes"], "other": [["count"], " execuções de testes"] }
+    ]
+  ],
+  "12f9e892474bc0df": "Bloqueada",
+  "d58ec8d40403e916": "Não aplicável",
+  "fd0a7c2b18ce228b": "Não iniciado",
+  "e4650cd0055f1837": "Gravando",
+  "a2a0891a1ea4d995": "Salva",
+  "5e5dc8e38c4f5ca8": "Bloqueador",
+  "7e56db4b6d2c9d31": "Grave",
+  "3dad3497afcf06d8": "Leve",
+  "3d4254848d754189": "Observação",
   "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
 }

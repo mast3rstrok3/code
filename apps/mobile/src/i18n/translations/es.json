@@ -11307,6 +11307,44 @@
   "25d449961765212f": "No se pudieron leer los permisos de notificaciones.",
   "e2609c7786505d7f": "No se pudieron solicitar los permisos de notificaciones.",
   "6a23e2b2e563f467": "Alertas de agentes",
+  "20a67a2ae5d35ef0": "No se puede abrir",
+  "6d0960c60a8b8a90": "No se pudo abrir el enlace.",
+  "7312e1971df74f8b": "Pruebas de extremo a extremo",
+  "bd28d017032ec6e0": "Este comando no grabó ninguna prueba.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " prueba grabada"], "other": [["count"], " pruebas grabadas"] }
+    ]
+  ],
+  "3f73b48511e55c39": ["Reproducir la grabación de ", ["test"]],
+  "6e3adc70f6c3c1c9": "Veredicto",
+  "388e7f6b4d6b43b3": [
+    [
+      "verdict",
+      "select",
+      {
+        "failed": "Veredicto: fallido",
+        "other": "Veredicto: pendiente",
+        "passed": "Veredicto: aprobado"
+      }
+    ]
+  ],
+  "acc49937d741f501": "El documento de la revisión está pendiente.",
+  "fbcc40cf723ae6f8": "Comprobaciones",
+  "5e52096e3f6b9c35": "No hay comprobaciones registradas.",
+  "cadb212d8da8226c": "Hallazgos",
+  "adea295579b40a8a": "No hay hallazgos registrados.",
+  "691f24b100de0a4f": ["Evidencia: ", ["evidence"]],
+  "0ad620a0896427ae": "Preguntas",
+  "55386518d785f65e": "Ninguna.",
+  "14d9708c9aa5e023": "Próximos pasos",
+  "0c43bcfe77fdcb90": "Abre la repetición del ejecutor de pruebas en el navegador",
+  "0da9519a8485f42d": "Reproducir repetición",
+  "b17154422fa11636": "Abrir repetición web",
+  "0ab8f7020466374f": "Grabación",
+  "69ec1271f1d3fabd": "Reproducir grabación",
   "8483b7ab8af1d10a": "Opciones de hilos archivados",
   "28c0be74dd5fad3b": "Actualizar hilos archivados",
   "ef5fd3138f95f318": "No se pudieron cargar todos los archivados",
@@ -14655,11 +14693,49 @@
   "8c252fef3ee5ff52": "github tokens",
   "f57b3e7a1081e6c5": "token owner",
   "6651b2e4b8133cbd": "rename user",
-  "426d0de14880e947": ["Open App Review, ", ["label"]],
-  "c5a1e02fc01225e7": "Opens the App Review's cycles, results, and controls",
   "ecbf13bcf2619fd4": ["Wizard ", ["name"]],
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
+  "0565e4a30156d0b1": "Grabación en curso…",
+  "8b11be524a8fc974": "La grabación falló.",
+  "ea3dc0a459644650": "Aún no hay ninguna grabación.",
+  "bf24c565e431fa47": "Capturas de pantalla",
+  "70c951c735c672ad": "No hay capturas de pantalla.",
+  "54cf19b644e551c8": ["Ampliar captura de pantalla ", ["label"]],
+  "15166c1be00d83be": "No disponible",
+  "b5b6520b459dd3e9": "Cargando la revisión…",
+  "3add44fc035b57e7": "Esta revisión ya no está disponible.",
+  "be754bee48feb3c7": "Cerrar repetición",
+  "8ecd158522c507f7": "Este entorno aún no puede reproducir grabaciones en el móvil",
+  "09cce5185412a70d": "Su servidor ejecuta una versión anterior de T3 Code. Actualízalo o reproduce esta grabación en la web o en el escritorio.",
+  "62db0b87c6f987e0": "No se pudo cargar esta grabación",
+  "1978b6e65e7b9e03": "Comprueba la conexión con este entorno y vuelve a intentarlo.",
+  "dac378ca254efa27": "Cargando grabación",
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "ef46884a8580add9": "Cargando App Reviews…",
+  "def1176b2830a267": "Aún no hay ninguna App Review",
+  "df0d19be4801be67": "El agente ejecuta las pruebas de extremo a extremo, prueba la app en el navegador y registra aquí lo que ve.",
+  "f9b7ca3934924b9c": "Pedir una App Review al agente",
+  "86c262218598e263": ["App Review ", ["number"]],
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ejecución de pruebas"],
+        "other": [["count"], " ejecuciones de pruebas"]
+      }
+    ]
+  ],
+  "12f9e892474bc0df": "Bloqueada",
+  "d58ec8d40403e916": "No aplicable",
+  "fd0a7c2b18ce228b": "Sin iniciar",
+  "e4650cd0055f1837": "Grabando",
+  "a2a0891a1ea4d995": "Guardada",
+  "5e5dc8e38c4f5ca8": "Bloqueante",
+  "7e56db4b6d2c9d31": "Grave",
+  "3dad3497afcf06d8": "Leve",
+  "3d4254848d754189": "Nota",
   "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
 }

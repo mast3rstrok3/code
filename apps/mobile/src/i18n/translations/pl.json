@@ -12321,6 +12321,49 @@
   "25d449961765212f": "Nie udało się odczytać uprawnień do powiadomień.",
   "e2609c7786505d7f": "Nie udało się poprosić o uprawnienia do powiadomień.",
   "6a23e2b2e563f467": "Alerty agentów",
+  "20a67a2ae5d35ef0": "Nie można otworzyć",
+  "6d0960c60a8b8a90": "Nie udało się otworzyć linku.",
+  "7312e1971df74f8b": "Testy end-to-end",
+  "bd28d017032ec6e0": "To polecenie nie nagrało żadnych testów.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " nagrany test"],
+        "few": [["count"], " nagrane testy"],
+        "many": [["count"], " nagranych testów"],
+        "other": [["count"], " nagranego testu"]
+      }
+    ]
+  ],
+  "3f73b48511e55c39": ["Odtwórz nagranie testu ", ["test"]],
+  "6e3adc70f6c3c1c9": "Werdykt",
+  "388e7f6b4d6b43b3": [
+    [
+      "verdict",
+      "select",
+      {
+        "failed": "Werdykt: negatywny",
+        "other": "Werdykt: oczekuje",
+        "passed": "Werdykt: pozytywny"
+      }
+    ]
+  ],
+  "acc49937d741f501": "Dokument przeglądu jeszcze nie powstał.",
+  "fbcc40cf723ae6f8": "Kontrole",
+  "5e52096e3f6b9c35": "Brak zapisanych kontroli.",
+  "cadb212d8da8226c": "Ustalenia",
+  "adea295579b40a8a": "Brak zapisanych ustaleń.",
+  "691f24b100de0a4f": ["Dowody: ", ["evidence"]],
+  "0ad620a0896427ae": "Pytania",
+  "55386518d785f65e": "Brak.",
+  "14d9708c9aa5e023": "Następne kroki",
+  "0c43bcfe77fdcb90": "Otwiera powtórkę z narzędzia testowego w przeglądarce",
+  "0da9519a8485f42d": "Odtwórz powtórkę",
+  "b17154422fa11636": "Otwórz powtórkę w przeglądarce",
+  "0ab8f7020466374f": "Nagranie",
+  "69ec1271f1d3fabd": "Odtwórz nagranie",
   "8483b7ab8af1d10a": "Opcje zarchiwizowanego wątku",
   "28c0be74dd5fad3b": "Odśwież zarchiwizowane wątki",
   "ef5fd3138f95f318": "Nie udało się wczytać wszystkich archiwów",
@@ -15805,11 +15848,51 @@
   "8c252fef3ee5ff52": "github tokens",
   "f57b3e7a1081e6c5": "token owner",
   "6651b2e4b8133cbd": "rename user",
-  "426d0de14880e947": ["Open App Review, ", ["label"]],
-  "c5a1e02fc01225e7": "Opens the App Review's cycles, results, and controls",
   "ecbf13bcf2619fd4": ["Wizard ", ["name"]],
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
+  "0565e4a30156d0b1": "Trwa nagrywanie…",
+  "8b11be524a8fc974": "Nagrywanie nie powiodło się.",
+  "ea3dc0a459644650": "Nie ma jeszcze nagrania.",
+  "bf24c565e431fa47": "Zrzuty ekranu",
+  "70c951c735c672ad": "Brak zrzutów ekranu.",
+  "54cf19b644e551c8": ["Powiększ zrzut ekranu ", ["label"]],
+  "15166c1be00d83be": "Niedostępne",
+  "b5b6520b459dd3e9": "Wczytywanie przeglądu…",
+  "3add44fc035b57e7": "Ten przegląd nie jest już dostępny.",
+  "be754bee48feb3c7": "Zamknij powtórkę",
+  "8ecd158522c507f7": "To środowisko nie odtwarza jeszcze nagrań na urządzeniach mobilnych",
+  "09cce5185412a70d": "Na serwerze działa starsza wersja T3 Code. Zaktualizuj ją albo odtwórz to nagranie w przeglądarce lub aplikacji na komputerze.",
+  "62db0b87c6f987e0": "Nie udało się wczytać nagrania",
+  "1978b6e65e7b9e03": "Sprawdź połączenie z tym środowiskiem i spróbuj ponownie.",
+  "dac378ca254efa27": "Wczytywanie nagrania",
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "ef46884a8580add9": "Wczytywanie App Reviews…",
+  "def1176b2830a267": "Nie ma jeszcze App Review",
+  "df0d19be4801be67": "Agent uruchamia testy end-to-end, sprawdza aplikację w przeglądarce i zapisuje tutaj, co widzi.",
+  "f9b7ca3934924b9c": "Poproś agenta o App Review",
+  "86c262218598e263": ["App Review ", ["number"]],
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " przebieg testów"],
+        "few": [["count"], " przebiegi testów"],
+        "many": [["count"], " przebiegów testów"],
+        "other": [["count"], " przebiegu testów"]
+      }
+    ]
+  ],
+  "12f9e892474bc0df": "Zablokowana",
+  "d58ec8d40403e916": "Nie dotyczy",
+  "fd0a7c2b18ce228b": "Nie rozpoczęto",
+  "e4650cd0055f1837": "Nagrywanie",
+  "a2a0891a1ea4d995": "Zapisano",
+  "5e5dc8e38c4f5ca8": "Blokujące",
+  "7e56db4b6d2c9d31": "Poważne",
+  "3dad3497afcf06d8": "Drobne",
+  "3d4254848d754189": "Uwaga",
   "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
 }
