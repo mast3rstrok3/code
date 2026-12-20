@@ -238,27 +238,31 @@ function NoStackState(props: {
         action={
           worktreePath === null ? undefined : (
             <View className="items-center gap-2">
-              <Button
-                tone="primary"
-                icon="play"
-                label={gt`Start App Stack`}
-                loading={actions.pending.has(NEW_STACK_KEY)}
-                disabled={!actions.canManage || create === null}
-                accessibilityHint={actions.manageHint}
-                onPress={() => {
-                  if (create !== null) void actions.startNew(create);
-                }}
-              />
-              <Button
-                tone="text"
-                icon="slider.horizontal.3"
-                label={gt`Customize…`}
-                disabled={!actions.canManage || actions.pending.has(NEW_STACK_KEY)}
-                accessibilityHint={
-                  actions.manageHint ?? gt`Choose the variant, apps, services and namespace`
-                }
-                onPress={props.onCustomize}
-              />
+              <View>
+                <Button
+                  tone="primary"
+                  icon="play"
+                  label={gt`Start App Stack`}
+                  loading={actions.pending.has(NEW_STACK_KEY)}
+                  disabled={!actions.canManage || create === null}
+                  accessibilityHint={actions.manageHint}
+                  onPress={() => {
+                    if (create !== null) void actions.startNew(create);
+                  }}
+                />
+              </View>
+              <View>
+                <Button
+                  tone="text"
+                  icon="slider.horizontal.3"
+                  label={gt`Customize…`}
+                  disabled={!actions.canManage || actions.pending.has(NEW_STACK_KEY)}
+                  accessibilityHint={
+                    actions.manageHint ?? gt`Choose the variant, apps, services and namespace`
+                  }
+                  onPress={props.onCustomize}
+                />
+              </View>
             </View>
           )
         }

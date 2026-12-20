@@ -53,7 +53,7 @@ needed. Starting reuses an existing stack or resumes a stopped one. Stopping kee
 the namespace, while deleting removes it. Explicit stop, restart, and delete actions apply even
 when the stack is protected.
 
-On mobile, open **App Stack** from a thread's Git sheet. While the thread's stack is running,
+On mobile, open **App Stack** from a thread's menu or its Git sheet. While the thread's stack is running,
 starting, or failing, a stack button also appears above the composer. The sheet shows the stack's
 status, variant, services and preview links, copies the test users' password, and has start, stop,
 restart, protect and delete controls plus the pods and their logs. When the worktree also runs the
