@@ -244,6 +244,10 @@
   "4254e3d054697333": ["Próxima redefinição ", ["time"]],
   "d476966d0432c477": ["Redefinição ", ["time"]],
   "d4111b58decfa721": "Horário de redefinição indisponível",
+  "a7be8c0b99ff5c1c": "Este servidor não consegue reproduzir gravações aqui",
+  "80d4f4b8ec862929": "Reproduza no app web ou no desktop, ou atualize o T3 Code no servidor.",
+  "b17154422fa11636": "Abrir replay web",
+  "6ddac84f6ffa3f31": "Não foi possível carregar a gravação",
   "7f259835c8818a22": "Digite uma URL",
   "f2c28d57ce1b0bae": "Picture-in-picture não está disponível",
   "3e2baa73d40b4fe6": "Não foi possível abrir este endereço",
@@ -299,6 +303,26 @@
     ". Inicie o servidor lá e tente novamente."
   ],
   "54aa046892677e0e": "Tentar novamente",
+  "3add44fc035b57e7": "Esta revisão não está mais disponível.",
+  "cd7d7d4c6c4863e1": "Não foi possível carregar as App Reviews",
+  "ef46884a8580add9": "Carregando App Reviews…",
+  "0c183cf2b6a4f205": "Veredito",
+  "62a933d54d22b1db": ["Veredito: ", ["verdict"]],
+  "acc49937d741f501": "O documento da revisão está pendente.",
+  "7312e1971df74f8b": "Testes de ponta a ponta",
+  "bd28d017032ec6e0": "Este comando não gravou nenhum teste.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " teste gravado"], "other": [["count"], " testes gravados"] }
+    ]
+  ],
+  "1deb25de4ea1a4d6": "Gravação",
+  "0565e4a30156d0b1": "Gravação em andamento…",
+  "8b11be524a8fc974": "A gravação falhou.",
+  "ea3dc0a459644650": "Nenhuma gravação feita ainda.",
+  "69ec1271f1d3fabd": "Reproduzir gravação",
   "c6e1fb334b55c06c": "A página está pedindo arquivos.",
   "30591f7cc1362b53": "A página está pedindo um arquivo.",
   "91eb878d25ed1496": "Escolher arquivos para uma página ainda não está disponível neste app.",
@@ -448,6 +472,8 @@
   "bbd1f0ff713dfe01": "Desbloquear",
   "e415d3fa370ee1ca": "Abrir no navegador",
   "67e986f069cdaa44": "Abrir no Safari",
+  "d135cdc8b8b3ed3e": "Capturas de tela",
+  "70c951c735c672ad": "Nenhuma captura de tela.",
   "6a46665bf291e113": "Compartilhar",
   "aaa8d2ef5b9ce1ab": "Salvar vídeo",
   "e5d6452f7cc33d19": "Salvar imagem",
@@ -553,6 +579,26 @@
   ],
   "d39f4427827563b3": "Carregar mais",
   "e97a2d246812a23c": "Imagem indisponível",
+  "cbfb97222b285d2f": "Verificações",
+  "5e52096e3f6b9c35": "Nenhuma verificação registrada.",
+  "3c55a6c7ad481917": "Constatações",
+  "adea295579b40a8a": "Nenhuma constatação registrada.",
+  "9a4493a067ec2db4": ["Evidências: ", ["ids"]],
+  "aaf921b5d3a6a1bc": "Perguntas",
+  "b0bd487407ef7cfe": "Próximos passos",
+  "2fa5d7c2a85dc328": "Nada",
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " execução de testes"], "other": [["count"], " execuções de testes"] }
+    ]
+  ],
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "86c262218598e263": ["App Review ", ["number"]],
+  "def1176b2830a267": "Ainda não há App Review",
+  "df0d19be4801be67": "O agente executa os testes de ponta a ponta, testa o app no navegador e registra aqui o que vê.",
+  "f9b7ca3934924b9c": "Pedir uma App Review ao agente",
   "4349281c5fbbf97e": "Não foi possível salvar a reação",
   "d87189f4efe88d9a": "Tente novamente em instantes.",
   "4a0fe16bbac8d9cf": "Adicionar uma reação",
@@ -8057,6 +8103,12 @@
   "8f87dd57633cf866": "Precisa de aprovação",
   "775c4a4f12684201": "Precisa da sua resposta",
   "7648cd8201317d85": "Falhou",
+  "e7d2ac21311a8fbd": "Bloqueada",
+  "d58ec8d40403e916": "Não aplicável",
+  "0cbed848c62ecb4a": "Bloqueante",
+  "5f02abeb1fedd7a6": "Grave",
+  "3e2a61d7269921c1": "Leve",
+  "2ef72c21a7e23a4c": "Observação",
   "e906eb9a8052b2c2": "Protegido",
   "9c52068e9de94e44": ["Parar de proteger ", ["stackName"], " contra encerramento automático"],
   "a4a3640d88b0fda8": "Proteger",
@@ -14638,5 +14690,5 @@
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
-  "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
+  "f738b9b4423e0975": "Os testes de ponta a ponta e as verificações no navegador feitos pelo agente"
 }

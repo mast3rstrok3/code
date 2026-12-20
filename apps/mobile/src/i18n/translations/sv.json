@@ -244,6 +244,10 @@
   "4254e3d054697333": ["Nästa återställning ", ["time"]],
   "d476966d0432c477": ["Återställning ", ["time"]],
   "d4111b58decfa721": "Återställningstiden är inte tillgänglig",
+  "a7be8c0b99ff5c1c": "Den här servern kan inte spela upp inspelningar här",
+  "80d4f4b8ec862929": "Spela upp den i webb- eller skrivbordsappen, eller uppdatera T3 Code på servern.",
+  "b17154422fa11636": "Öppna webbuppspelning",
+  "6ddac84f6ffa3f31": "Kunde inte läsa in inspelningen",
   "7f259835c8818a22": "Ange en URL",
   "f2c28d57ce1b0bae": "Bild-i-bild är inte tillgängligt",
   "3e2baa73d40b4fe6": "Kunde inte öppna den här adressen",
@@ -302,6 +306,26 @@
     ". Starta servern där och försök sedan igen."
   ],
   "54aa046892677e0e": "Försök igen",
+  "3add44fc035b57e7": "Den här granskningen är inte längre tillgänglig.",
+  "cd7d7d4c6c4863e1": "Kunde inte läsa in App Reviews",
+  "ef46884a8580add9": "Läser in App Reviews…",
+  "0c183cf2b6a4f205": "Utlåtande",
+  "62a933d54d22b1db": ["Utlåtande: ", ["verdict"]],
+  "acc49937d741f501": "Granskningsdokumentet är inte klart än.",
+  "7312e1971df74f8b": "End-to-end-tester",
+  "bd28d017032ec6e0": "Det här kommandot spelade inte in några tester.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " inspelat test"], "other": [["count"], " inspelade tester"] }
+    ]
+  ],
+  "1deb25de4ea1a4d6": "Inspelning",
+  "0565e4a30156d0b1": "Inspelning pågår…",
+  "8b11be524a8fc974": "Inspelningen misslyckades.",
+  "ea3dc0a459644650": "Ingen inspelning har gjorts än.",
+  "69ec1271f1d3fabd": "Spela upp inspelning",
   "c6e1fb334b55c06c": "Sidan ber om filer.",
   "30591f7cc1362b53": "Sidan ber om en fil.",
   "91eb878d25ed1496": "Att välja filer för en sida är inte tillgängligt i den här appen än.",
@@ -451,6 +475,8 @@
   "bbd1f0ff713dfe01": "Lås upp",
   "e415d3fa370ee1ca": "Öppna i webbläsaren",
   "67e986f069cdaa44": "Öppna i Safari",
+  "d135cdc8b8b3ed3e": "Skärmbilder",
+  "70c951c735c672ad": "Inga skärmbilder togs.",
   "6a46665bf291e113": "Dela",
   "aaa8d2ef5b9ce1ab": "Spara video",
   "e5d6452f7cc33d19": "Spara bild",
@@ -556,6 +582,26 @@
   ],
   "d39f4427827563b3": "Läs in fler",
   "e97a2d246812a23c": "Bilden är inte tillgänglig",
+  "cbfb97222b285d2f": "Kontroller",
+  "5e52096e3f6b9c35": "Inga kontroller registrerade.",
+  "3c55a6c7ad481917": "Fynd",
+  "adea295579b40a8a": "Inga fynd registrerade.",
+  "9a4493a067ec2db4": ["Underlag: ", ["ids"]],
+  "aaf921b5d3a6a1bc": "Frågor",
+  "b0bd487407ef7cfe": "Nästa steg",
+  "2fa5d7c2a85dc328": "Inga",
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " testkörning"], "other": [["count"], " testkörningar"] }
+    ]
+  ],
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "86c262218598e263": ["App Review ", ["number"]],
+  "def1176b2830a267": "Ingen App Review än",
+  "df0d19be4801be67": "Agenten kör end-to-end-testerna, provar appen i webbläsaren och dokumenterar här vad den ser.",
+  "f9b7ca3934924b9c": "Be agenten om en App Review",
   "4349281c5fbbf97e": "Kunde inte spara reaktionen",
   "d87189f4efe88d9a": "Försök igen om en stund.",
   "4a0fe16bbac8d9cf": "Lägg till en reaktion",
@@ -7990,6 +8036,12 @@
   "8f87dd57633cf866": "Behöver godkännande",
   "775c4a4f12684201": "Behöver din input",
   "7648cd8201317d85": "Misslyckades",
+  "e7d2ac21311a8fbd": "Blockerad",
+  "d58ec8d40403e916": "Ej tillämpligt",
+  "0cbed848c62ecb4a": "Blockerande",
+  "5f02abeb1fedd7a6": "Allvarlig",
+  "3e2a61d7269921c1": "Mindre",
+  "2ef72c21a7e23a4c": "Notering",
   "e906eb9a8052b2c2": "Skyddad",
   "9c52068e9de94e44": ["Sluta skydda ", ["stackName"], " mot automatisk avstängning"],
   "a4a3640d88b0fda8": "Skydda",
@@ -14512,5 +14564,5 @@
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
-  "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
+  "f738b9b4423e0975": "Agentens end-to-end-tester och webbläsarkontroller"
 }

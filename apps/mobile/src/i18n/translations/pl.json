@@ -256,6 +256,10 @@
   "4254e3d054697333": ["Następny reset ", ["time"]],
   "d476966d0432c477": ["Reset ", ["time"]],
   "d4111b58decfa721": "Czas resetu niedostępny",
+  "a7be8c0b99ff5c1c": "Ten serwer nie może tutaj odtwarzać nagrań",
+  "80d4f4b8ec862929": "Odtwórz je w aplikacji webowej lub desktopowej albo zaktualizuj T3 Code na serwerze.",
+  "b17154422fa11636": "Otwórz odtworzenie w sieci",
+  "6ddac84f6ffa3f31": "Nie udało się wczytać nagrania",
   "7f259835c8818a22": "Wpisz adres URL",
   "f2c28d57ce1b0bae": "Obraz w obrazie jest niedostępny",
   "3e2baa73d40b4fe6": "Nie udało się otworzyć tego adresu",
@@ -311,6 +315,31 @@
     ". Uruchom tam serwer, a następnie spróbuj ponownie."
   ],
   "54aa046892677e0e": "Spróbuj ponownie",
+  "3add44fc035b57e7": "Ta recenzja nie jest już dostępna.",
+  "cd7d7d4c6c4863e1": "Nie udało się wczytać App Reviews",
+  "ef46884a8580add9": "Wczytywanie App Reviews…",
+  "0c183cf2b6a4f205": "Werdykt",
+  "62a933d54d22b1db": ["Werdykt: ", ["verdict"]],
+  "acc49937d741f501": "Dokument recenzji jeszcze nie powstał.",
+  "7312e1971df74f8b": "Testy end-to-end",
+  "bd28d017032ec6e0": "To polecenie nie nagrało żadnych testów.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " nagrany test"],
+        "few": [["count"], " nagrane testy"],
+        "many": [["count"], " nagranych testów"],
+        "other": [["count"], " nagranego testu"]
+      }
+    ]
+  ],
+  "1deb25de4ea1a4d6": "Nagranie",
+  "0565e4a30156d0b1": "Trwa nagrywanie…",
+  "8b11be524a8fc974": "Nagrywanie nie powiodło się.",
+  "ea3dc0a459644650": "Nie ma jeszcze nagrania.",
+  "69ec1271f1d3fabd": "Odtwórz nagranie",
   "c6e1fb334b55c06c": "Strona prosi o pliki.",
   "30591f7cc1362b53": "Strona prosi o plik.",
   "91eb878d25ed1496": "Choosing files for a page is not available in this app yet.",
@@ -466,6 +495,8 @@
   "bbd1f0ff713dfe01": "Odblokuj",
   "e415d3fa370ee1ca": "Otwórz w przeglądarce",
   "67e986f069cdaa44": "Otwórz w Safari",
+  "d135cdc8b8b3ed3e": "Zrzuty ekranu",
+  "70c951c735c672ad": "Brak zrzutów ekranu.",
   "6a46665bf291e113": "Udostępnij",
   "aaa8d2ef5b9ce1ab": "Zapisz film",
   "e5d6452f7cc33d19": "Zapisz obraz",
@@ -581,6 +612,31 @@
   ],
   "d39f4427827563b3": "Wczytaj więcej",
   "e97a2d246812a23c": "Obraz niedostępny",
+  "cbfb97222b285d2f": "Sprawdzenia",
+  "5e52096e3f6b9c35": "Nie zapisano żadnych sprawdzeń.",
+  "3c55a6c7ad481917": "Ustalenia",
+  "adea295579b40a8a": "Nie zapisano żadnych ustaleń.",
+  "9a4493a067ec2db4": ["Dowody: ", ["ids"]],
+  "aaf921b5d3a6a1bc": "Pytania",
+  "b0bd487407ef7cfe": "Następne kroki",
+  "2fa5d7c2a85dc328": "Brak",
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " uruchomienie testów"],
+        "few": [["count"], " uruchomienia testów"],
+        "many": [["count"], " uruchomień testów"],
+        "other": [["count"], " uruchomienia testów"]
+      }
+    ]
+  ],
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "86c262218598e263": ["App Review ", ["number"]],
+  "def1176b2830a267": "Nie ma jeszcze App Review",
+  "df0d19be4801be67": "Agent uruchamia testy end-to-end, wypróbowuje aplikację w przeglądarce i zapisuje tutaj, co widzi.",
+  "f9b7ca3934924b9c": "Poproś agenta o App Review",
   "4349281c5fbbf97e": "Nie udało się zapisać reakcji",
   "d87189f4efe88d9a": "Spróbuj ponownie za chwilę.",
   "4a0fe16bbac8d9cf": "Dodaj reakcję",
@@ -8801,6 +8857,12 @@
   "8f87dd57633cf866": "Wymaga zatwierdzenia",
   "775c4a4f12684201": "Wymaga Twojego wkładu",
   "7648cd8201317d85": "Nieudane",
+  "e7d2ac21311a8fbd": "Zablokowane",
+  "d58ec8d40403e916": "Nie dotyczy",
+  "0cbed848c62ecb4a": "Blokujące",
+  "5f02abeb1fedd7a6": "Poważne",
+  "3e2a61d7269921c1": "Drobne",
+  "2ef72c21a7e23a4c": "Uwaga",
   "e906eb9a8052b2c2": "Chroniony",
   "9c52068e9de94e44": ["Przestań chronić ", ["stackName"], " przed automatycznym zatrzymaniem"],
   "a4a3640d88b0fda8": "Chroń",
@@ -15811,5 +15873,5 @@
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
-  "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
+  "f738b9b4423e0975": "Testy end-to-end i sprawdzenia w przeglądarce wykonane przez agenta"
 }

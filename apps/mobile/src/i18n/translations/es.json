@@ -244,6 +244,10 @@
   "4254e3d054697333": ["Próximo restablecimiento ", ["time"]],
   "d476966d0432c477": ["Restablecimiento ", ["time"]],
   "d4111b58decfa721": "Hora de restablecimiento no disponible",
+  "a7be8c0b99ff5c1c": "Este servidor no puede reproducir grabaciones aquí",
+  "80d4f4b8ec862929": "Reprodúcela en la app web o de escritorio, o actualiza T3 Code en el servidor.",
+  "b17154422fa11636": "Abrir la repetición web",
+  "6ddac84f6ffa3f31": "No se pudo cargar la grabación",
   "7f259835c8818a22": "Introduce una URL",
   "f2c28d57ce1b0bae": "Imagen en imagen no está disponible",
   "3e2baa73d40b4fe6": "No se pudo abrir esta dirección",
@@ -299,6 +303,26 @@
     ". Inicia el servidor allí y vuelve a intentarlo."
   ],
   "54aa046892677e0e": "Volver a intentar",
+  "3add44fc035b57e7": "Esta revisión ya no está disponible.",
+  "cd7d7d4c6c4863e1": "No se pudieron cargar las App Reviews",
+  "ef46884a8580add9": "Cargando App Reviews…",
+  "0c183cf2b6a4f205": "Veredicto",
+  "62a933d54d22b1db": ["Veredicto: ", ["verdict"]],
+  "acc49937d741f501": "El documento de la revisión está pendiente.",
+  "7312e1971df74f8b": "Pruebas de extremo a extremo",
+  "bd28d017032ec6e0": "Este comando no grabó ninguna prueba.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " prueba grabada"], "other": [["count"], " pruebas grabadas"] }
+    ]
+  ],
+  "1deb25de4ea1a4d6": "Grabación",
+  "0565e4a30156d0b1": "Grabación en curso…",
+  "8b11be524a8fc974": "La grabación falló.",
+  "ea3dc0a459644650": "Aún no hay ninguna grabación.",
+  "69ec1271f1d3fabd": "Reproducir grabación",
   "c6e1fb334b55c06c": "La página pide archivos.",
   "30591f7cc1362b53": "La página pide un archivo.",
   "91eb878d25ed1496": "Elegir archivos para una página aún no está disponible en esta app.",
@@ -448,6 +472,8 @@
   "bbd1f0ff713dfe01": "Desbloquear",
   "e415d3fa370ee1ca": "Abrir en el navegador",
   "67e986f069cdaa44": "Abrir en Safari",
+  "d135cdc8b8b3ed3e": "Capturas de pantalla",
+  "70c951c735c672ad": "No hay capturas de pantalla.",
   "6a46665bf291e113": "Compartir",
   "aaa8d2ef5b9ce1ab": "Guardar vídeo",
   "e5d6452f7cc33d19": "Guardar imagen",
@@ -553,6 +579,29 @@
   ],
   "d39f4427827563b3": "Cargar más",
   "e97a2d246812a23c": "Imagen no disponible",
+  "cbfb97222b285d2f": "Comprobaciones",
+  "5e52096e3f6b9c35": "No se registró ninguna comprobación.",
+  "3c55a6c7ad481917": "Hallazgos",
+  "adea295579b40a8a": "No se registró ningún hallazgo.",
+  "9a4493a067ec2db4": ["Evidencias: ", ["ids"]],
+  "aaf921b5d3a6a1bc": "Preguntas",
+  "b0bd487407ef7cfe": "Próximos pasos",
+  "2fa5d7c2a85dc328": "Nada",
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ejecución de pruebas"],
+        "other": [["count"], " ejecuciones de pruebas"]
+      }
+    ]
+  ],
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "86c262218598e263": ["App Review ", ["number"]],
+  "def1176b2830a267": "Aún no hay App Review",
+  "df0d19be4801be67": "El agente ejecuta las pruebas de extremo a extremo, prueba la app en el navegador y registra aquí lo que ve.",
+  "f9b7ca3934924b9c": "Pedir una App Review al agente",
   "4349281c5fbbf97e": "No se pudo guardar la reacción",
   "d87189f4efe88d9a": "Inténtalo de nuevo en un momento.",
   "4a0fe16bbac8d9cf": "Añadir una reacción",
@@ -8057,6 +8106,12 @@
   "8f87dd57633cf866": "Necesita aprobación",
   "775c4a4f12684201": "Necesita tu respuesta",
   "7648cd8201317d85": "Falló",
+  "e7d2ac21311a8fbd": "Bloqueada",
+  "d58ec8d40403e916": "No aplicable",
+  "0cbed848c62ecb4a": "Bloqueante",
+  "5f02abeb1fedd7a6": "Grave",
+  "3e2a61d7269921c1": "Leve",
+  "2ef72c21a7e23a4c": "Nota",
   "e906eb9a8052b2c2": "Protegido",
   "9c52068e9de94e44": ["Dejar de proteger ", ["stackName"], " frente al cierre automático"],
   "a4a3640d88b0fda8": "Proteger",
@@ -14661,5 +14716,5 @@
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
-  "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
+  "f738b9b4423e0975": "Las pruebas de extremo a extremo y las comprobaciones en el navegador del agente"
 }

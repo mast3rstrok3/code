@@ -248,6 +248,10 @@
   "4254e3d054697333": ["Prochaine réinitialisation ", ["time"]],
   "d476966d0432c477": ["Réinitialisation ", ["time"]],
   "d4111b58decfa721": "Heure de réinitialisation indisponible",
+  "a7be8c0b99ff5c1c": "Ce serveur ne peut pas lire les enregistrements ici",
+  "80d4f4b8ec862929": "Lisez-le dans l’application web ou de bureau, ou mettez T3 Code à jour sur le serveur.",
+  "b17154422fa11636": "Ouvrir la relecture web",
+  "6ddac84f6ffa3f31": "Impossible de charger l’enregistrement",
   "7f259835c8818a22": "Saisissez une URL",
   "f2c28d57ce1b0bae": "Le mode image dans l’image n’est pas disponible",
   "3e2baa73d40b4fe6": "Impossible d’ouvrir cette adresse",
@@ -306,6 +310,26 @@
     ". Démarre le serveur là-bas, puis réessaie."
   ],
   "54aa046892677e0e": "Réessayer",
+  "3add44fc035b57e7": "Cette revue n’est plus disponible.",
+  "cd7d7d4c6c4863e1": "Impossible de charger les App Reviews",
+  "ef46884a8580add9": "Chargement des App Reviews…",
+  "0c183cf2b6a4f205": "Verdict",
+  "62a933d54d22b1db": ["Verdict : ", ["verdict"]],
+  "acc49937d741f501": "Le document de la revue est en attente.",
+  "7312e1971df74f8b": "Tests de bout en bout",
+  "bd28d017032ec6e0": "Cette commande n’a enregistré aucun test.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " test enregistré"], "other": [["count"], " tests enregistrés"] }
+    ]
+  ],
+  "1deb25de4ea1a4d6": "Enregistrement",
+  "0565e4a30156d0b1": "Enregistrement en cours…",
+  "8b11be524a8fc974": "Échec de l’enregistrement.",
+  "ea3dc0a459644650": "Aucun enregistrement pour l’instant.",
+  "69ec1271f1d3fabd": "Lire l’enregistrement",
   "c6e1fb334b55c06c": "La page demande des fichiers.",
   "30591f7cc1362b53": "La page demande un fichier.",
   "91eb878d25ed1496": "Le choix de fichiers pour une page n’est pas encore disponible dans cette app.",
@@ -455,6 +479,8 @@
   "bbd1f0ff713dfe01": "Déverrouiller",
   "e415d3fa370ee1ca": "Ouvrir dans le navigateur",
   "67e986f069cdaa44": "Ouvrir dans Safari",
+  "d135cdc8b8b3ed3e": "Captures d’écran",
+  "70c951c735c672ad": "Aucune capture d’écran.",
   "6a46665bf291e113": "Partager",
   "aaa8d2ef5b9ce1ab": "Enregistrer la vidéo",
   "e5d6452f7cc33d19": "Enregistrer l’image",
@@ -560,6 +586,26 @@
   ],
   "d39f4427827563b3": "Charger plus",
   "e97a2d246812a23c": "Image indisponible",
+  "cbfb97222b285d2f": "Vérifications",
+  "5e52096e3f6b9c35": "Aucune vérification enregistrée.",
+  "3c55a6c7ad481917": "Constats",
+  "adea295579b40a8a": "Aucun constat enregistré.",
+  "9a4493a067ec2db4": ["Preuves : ", ["ids"]],
+  "aaf921b5d3a6a1bc": "Questions",
+  "b0bd487407ef7cfe": "Étapes suivantes",
+  "2fa5d7c2a85dc328": "Aucune",
+  "7bffbaaa8c6666b1": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " exécution de tests"], "other": [["count"], " exécutions de tests"] }
+    ]
+  ],
+  "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
+  "86c262218598e263": ["App Review ", ["number"]],
+  "def1176b2830a267": "Pas encore d’App Review",
+  "df0d19be4801be67": "L’agent exécute les tests de bout en bout, essaie l’application dans le navigateur et consigne ici ce qu’il voit.",
+  "f9b7ca3934924b9c": "Demander une App Review à l’agent",
   "4349281c5fbbf97e": "Impossible d’enregistrer la réaction",
   "d87189f4efe88d9a": "Réessayez dans un instant.",
   "4a0fe16bbac8d9cf": "Ajouter une réaction",
@@ -8104,6 +8150,12 @@
   "8f87dd57633cf866": "Approbation requise",
   "775c4a4f12684201": "Attend votre réponse",
   "7648cd8201317d85": "Échec",
+  "e7d2ac21311a8fbd": "Bloquée",
+  "d58ec8d40403e916": "Sans objet",
+  "0cbed848c62ecb4a": "Bloquant",
+  "5f02abeb1fedd7a6": "Majeur",
+  "3e2a61d7269921c1": "Mineur",
+  "2ef72c21a7e23a4c": "Remarque",
   "e906eb9a8052b2c2": "Protégée",
   "9c52068e9de94e44": ["Ne plus protéger ", ["stackName"], " de l'arrêt automatique"],
   "a4a3640d88b0fda8": "Protéger",
@@ -14713,5 +14765,5 @@
   "5fb95a2bd8a66ed7": "App Stack",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
-  "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
+  "f738b9b4423e0975": "Les tests de bout en bout et les vérifications dans le navigateur de l’agent"
 }
