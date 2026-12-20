@@ -59,7 +59,12 @@ type AppStackSheetParams = {
   readonly noticeUrl?: string;
 };
 
-export function AppStackSheet({ route }: StaticScreenProps<AppStackSheetParams>) {
+export function AppStackSheet(props: StaticScreenProps<AppStackSheetParams>) {
+  // The New stack form returns here with the stack it started, so a new id starts afresh.
+  return <AppStackSheetContent key={props.route.params.stackId ?? "thread"} {...props} />;
+}
+
+function AppStackSheetContent({ route }: StaticScreenProps<AppStackSheetParams>) {
   const gt = useGT();
   const navigation = useNavigation();
   const focused = useIsFocused();

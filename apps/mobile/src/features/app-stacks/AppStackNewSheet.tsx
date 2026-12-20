@@ -79,14 +79,18 @@ export function AppStackNewSheet({
     const started = await actions.startNew(create);
     // A reserved branch has no stack to show, so its notice and link stay on the form.
     if (started === null || started.stack === null || !navigation.isFocused()) return;
+    const params = {
+      environmentId: routeEnvironmentId,
+      threadId: routeThreadId,
+      stackId: started.stack.id,
+      noticeMessage: started.notice?.message,
+      noticeUrl: started.notice?.url ?? undefined,
+    };
+    const state = navigation.getState();
     navigation.dispatch(
-      StackActions.replace("ThreadAppStack", {
-        environmentId: routeEnvironmentId,
-        threadId: routeThreadId,
-        stackId: started.stack.id,
-        noticeMessage: started.notice?.message,
-        noticeUrl: started.notice?.url ?? undefined,
-      }),
+      state?.routes[state.index - 1]?.name === "ThreadAppStack"
+        ? StackActions.popTo("ThreadAppStack", params)
+        : StackActions.replace("ThreadAppStack", params),
     );
   };
 
