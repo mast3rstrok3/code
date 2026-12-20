@@ -75,8 +75,6 @@ export function FloatingWorkingControl(props: {
   readonly onOpenAgents: () => void;
   readonly queuedCount: number;
   readonly onOpenQueue: () => void;
-  /** Present on threads an App Review started; opens the App Review sheet. */
-  readonly appReview?: { readonly label: string; readonly onPress: () => void } | null;
   readonly lift?: SharedValue<number>;
 }) {
   const gt = useGT();
@@ -96,9 +94,6 @@ export function FloatingWorkingControl(props: {
         ? [props.status.action]
         : [];
   const [agentsWidth, setAgentsWidth] = useState(0);
-  const [appReviewWidth, setAppReviewWidth] = useState(0);
-  const appReview = props.appReview ?? null;
-  const hasAppReview = appReview !== null;
   const hasQueue = props.queuedCount > 0;
   const previewCount =
     (props.devicePreview !== null ? 1 : 0) +
@@ -117,7 +112,6 @@ export function FloatingWorkingControl(props: {
       (actions.length > 0 ? actionWidth : 0) -
       (hasQueue ? queueWidth : 0) -
       (hasAgents ? agentsWidth : 0) -
-      (hasAppReview ? appReviewWidth : 0) -
       (hasPreview ? previewWidth : 0),
   );
   const labelWidth = Math.max(
@@ -155,7 +149,7 @@ export function FloatingWorkingControl(props: {
     capsuleWidth.set(first ? width : withTiming(width, CONTROL_TIMING));
   };
   const hasStatus = props.status !== null;
-  const hasCapsule = hasStatus || hasQueue || hasAgents || hasAppReview || hasPreview;
+  const hasCapsule = hasStatus || hasQueue || hasAgents || hasPreview;
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- clears the Reanimated capsule width value and measured width when the status goes away
   useEffect(() => {
     if (!hasStatus) {
@@ -176,7 +170,7 @@ export function FloatingWorkingControl(props: {
     return null;
   }
 
-  const previewCompact = hasStatus || hasAgents || hasAppReview || hasQueue || previewCount > 1;
+  const previewCompact = hasStatus || hasAgents || hasQueue || previewCount > 1;
   const statusInteractive =
     props.status?.kind === "connection" ||
     props.status?.kind === "extension" ||
@@ -188,7 +182,6 @@ export function FloatingWorkingControl(props: {
     actions.length > 0 ||
     hasQueue ||
     hasAgents ||
-    hasAppReview ||
     hasPreview;
   const statusContent =
     props.status !== null ? (
@@ -291,30 +284,6 @@ export function FloatingWorkingControl(props: {
           </Text>
         </Pressable>
       ) : null}
-      {appReview !== null ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={gt`Open App Review, ${{ label: appReview.label }}`}
-          accessibilityHint={gt`Opens the App Review's cycles, results, and controls`}
-          onPress={appReview.onPress}
-          onLayout={(event) => setAppReviewWidth(settleWidth(event.nativeEvent.layout.width))}
-          className="h-11 flex-row items-center gap-1.5 px-3 active:opacity-70"
-        >
-          {hasStatus || hasPreview || hasAgents ? (
-            <View className="absolute left-0 h-4 w-px bg-border" />
-          ) : null}
-          <SymbolView
-            name="checkmark.circle"
-            size={13}
-            tintColorClassName="accent-foreground-muted"
-          />
-          {hasStatus ? null : (
-            <Text className="font-t3-medium text-xs" numberOfLines={1}>
-              {appReview.label}
-            </Text>
-          )}
-        </Pressable>
-      ) : null}
       {hasQueue ? (
         <Pressable
           accessibilityRole="button"
@@ -331,7 +300,7 @@ export function FloatingWorkingControl(props: {
           style={{ maxWidth: Math.min(overlayWidth, windowWidth) * 0.45 }}
           className="h-11 flex-row items-center gap-2 px-3 active:opacity-70"
         >
-          {hasStatus || hasPreview || hasAgents || hasAppReview ? (
+          {hasStatus || hasPreview || hasAgents ? (
             <View className="absolute left-0 h-4 w-px bg-border" />
           ) : null}
           <SymbolView name="list.number" size={13} tintColorClassName="accent-foreground" />
