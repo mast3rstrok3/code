@@ -6,7 +6,7 @@ App Review is the evidence that a change works in the running app. The agent on 
 
 Ask the agent for one, for example "run an App Review of this change". Agents that load T3 Code's skills, such as Claude, follow the bundled `app-review` skill; the empty App Review panel offers a button that puts `$t3:app-review` in the composer. Every agent can use the App Review tools, so any provider can run one.
 
-A thread keeps every review its agent ran, newest first. Open the panel from the thread's right panel or the command palette (**Open App Review**). On mobile, open the thread's Git sheet and choose **App Review**.
+A thread keeps every review its agent ran, newest first. Open the panel from the thread's right panel or the command palette (**Open App Review**). On mobile, choose **App Review** from the thread's menu or its Git sheet.
 
 ## End-to-end tests
 
@@ -43,7 +43,7 @@ Every test can be replayed in the App Review panel: open a command and choose a 
 
 With Playwright for Python this is a context fixture of a few lines: `context.expose_binding(name, handler)` and `context.add_init_script(path=script)`. T3 Code collects the directory when the command exits, whether it passed or failed. Skip the variables and the suite runs as before, without recordings.
 
-The mobile app lists recorded tests; replay them on web or desktop.
+On mobile, a recording opens in a full-screen player. If the server runs an older version of T3 Code, the app asks you to update it or to watch on web or desktop.
 
 ## Browser checks
 

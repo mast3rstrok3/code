@@ -12,6 +12,7 @@ import {
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { iosThreadMenuTitle } from "@t3tools/client-runtime/mobile-thread-title";
+import { appStackStatusLabel } from "@t3tools/client-runtime/app-stack-presentation";
 import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
 import {
   executeAtomQuery,
@@ -145,6 +146,7 @@ import { useThreadTerminalMenu } from "../terminal/useThreadTerminalMenu.ts";
 import { ChildThreadApprovals } from "./ChildThreadApprovals.tsx";
 import { Composer, insertComposerCitation, useComposerQuoteLocked } from "./Composer.tsx";
 import { useThreadContentInsets, useTimelineEmbedWidth } from "./embedWidth.ts";
+import { useThreadAppStackSummary } from "../app-stacks/appStackQueries.ts";
 import { GitOverviewScreen } from "./git/GitOverviewScreen.tsx";
 import { useThreadGitMenu } from "./git/useThreadGitMenu.ts";
 import { useThreadTitleMenu } from "./useThreadTitleMenu.ts";
@@ -690,6 +692,9 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
     );
   };
 
+  const appStack = useThreadAppStackSummary(threadRef, inspectorPreview === undefined);
+  const appStackStatus = appStack.status === null ? null : appStackStatusLabel(appStack.status, m);
+
   const canContinueElsewhere =
     canMoveThreads &&
     shell !== null &&
@@ -741,6 +746,23 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
   // apps/mobile reaches these from its command palette and the thread row; Nitro has no palette.
   const threadMenuItems = [
     ...activityMenuItems,
+    ...(appStack.enabled
+      ? [
+          {
+            id: "thread-app-stack",
+            title: m(msg("App Stack")),
+            icon: "server.rack",
+            ...(appStackStatus === null ? {} : { subtitle: appStackStatus }),
+            onPress: () => navigation.push("ThreadAppStack", threadRef),
+          },
+        ]
+      : []),
+    {
+      id: "thread-app-review",
+      title: m(msg("App Review")),
+      icon: "checkmark.circle",
+      onPress: () => navigation.push("ThreadAppReview", threadRef),
+    },
     ...(hasDevin && editorCwd !== null
       ? [
           {

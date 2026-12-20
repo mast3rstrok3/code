@@ -1,6 +1,7 @@
 import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
 import type { DefaultBranchConfirmableAction } from "@t3tools/client-runtime/state/vcs";
 import type {
+  AppReviewId,
   AssetResource,
   EnvironmentId,
   MessageId,
@@ -151,6 +152,20 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly environmentId: EnvironmentId;
     readonly threadId: ThreadId;
   };
+  /** apps/mobile's AppReviewSheet and one review's document: the thread's App Reviews. */
+  ThreadAppReview: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
+  ThreadAppReviewDocument: {
+    readonly environmentId: EnvironmentId;
+    readonly threadId: ThreadId;
+    readonly reviewId: AppReviewId;
+  };
+  /** An App Review's rrweb recording full screen. */
+  AppReviewReplay: {
+    readonly environmentId: EnvironmentId;
+    readonly title: string;
+    /** `url` is already signed, as a check's replay link is; a resource is signed on opening. */
+    readonly source: { readonly resource: AssetResource } | { readonly url: string };
+  };
   /** An agent's HTML render full screen. */
   HtmlRender: {
     readonly environmentId: EnvironmentId;
@@ -240,6 +255,19 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly environmentId: EnvironmentId;
     readonly threadId: ThreadId;
     readonly confirmAction: DefaultBranchConfirmableAction;
+  };
+  /** The thread's App Stack, or the one a row of the stack list opened. */
+  ThreadAppStack: {
+    readonly environmentId: EnvironmentId;
+    readonly threadId: ThreadId;
+    readonly stackId?: string;
+  };
+  ThreadAppStackNew: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
+  ThreadAppStacks: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
+  ThreadAppStackLogs: {
+    readonly environmentId: EnvironmentId;
+    readonly threadId: ThreadId;
+    readonly stackId: string;
   };
   /** apps/mobile's thread sheets, pushed: this turn's agents, background work, linked PRs, guest link. */
   ThreadAgents: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };

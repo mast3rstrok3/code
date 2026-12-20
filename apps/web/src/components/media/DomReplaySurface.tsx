@@ -1,19 +1,16 @@
 /**
- * DomReplaySurface - plays back an App Review recorded with rrweb.
- *
- * The artifact is a JSON event log, not a video, so there is no `<video>` element
- * to hand the browser. rrweb rebuilds the recorded DOM inside its own iframe and
- * this component owns the surrounding chrome: fetch, scale to fit, play, scrub.
- *
- * `@rrweb/replay` is large and most reviews are never opened, so `AppReviewDocument`
- * loads this module lazily. Import it through `React.lazy`, never directly.
+ * Plays back an App Review recorded with rrweb: a JSON event log that rrweb rebuilds in its own
+ * iframe. `@rrweb/replay` is large, so the app loads this module through `React.lazy`; only the
+ * standalone player page (`domReplayMain.tsx`) imports it directly.
  */
 import { useEffect, useRef, useState } from "react";
+import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 
 // This whole module is lazily imported, so rrweb's styles load lazily with it.
 import "@rrweb/replay/dist/style.css";
 
+import { observeResize } from "~/lib/observeResize";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 
@@ -22,6 +19,9 @@ const META_EVENT_TYPE = 4;
 
 /** How often the scrubber samples the replayer's clock while playing. */
 const CLOCK_SAMPLE_MS = 250;
+
+// React Compiler skips a component that holds a dynamic import.
+const loadReplay = () => import("@rrweb/replay");
 
 interface RecordedViewport {
   readonly width: number;
@@ -65,10 +65,15 @@ export function formatReplayTime(milliseconds: number): string {
 export default function DomReplaySurface({
   url,
   className,
+  fill = false,
 }: {
   readonly url: string;
   readonly className?: string | undefined;
+  /** Fits the recording into the parent's height as well, for a page that is only the player. */
+  readonly fill?: boolean;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const replayerRef = useRef<{
@@ -80,7 +85,7 @@ export default function DomReplaySurface({
     on: (event: string, handler: (payload: unknown) => void) => void;
   } | null>(null);
 
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | Msg | null>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -88,6 +93,7 @@ export default function DomReplaySurface({
   const [viewport, setViewport] = useState<RecordedViewport | null>(null);
   const [scale, setScale] = useState(1);
 
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- rrweb's Replayer is an imperative player that owns the stage node and must be destroyed with it.
   useEffect(() => {
     let disposed = false;
     const stage = stageRef.current;
@@ -95,12 +101,19 @@ export default function DomReplaySurface({
 
     void (async () => {
       try {
-        const [{ Replayer }, response] = await Promise.all([import("@rrweb/replay"), fetch(url)]);
-        if (!response.ok) throw new Error(`Recording request failed (${response.status}).`);
+        const [{ Replayer }, response] = await Promise.all([loadReplay(), fetch(url)]);
+        if (disposed) return;
+        if (!response.ok) {
+          setError(msg`Recording request failed (${{ status: response.status }}).`);
+          return;
+        }
         const events = parseRrwebEventLog(await response.text());
         if (disposed) return;
         // rrweb needs a first full snapshot plus something to apply to it.
-        if (events.length < 2) throw new Error("This recording holds too few events to replay.");
+        if (events.length < 2) {
+          setError(msg("This recording holds too few events to replay."));
+          return;
+        }
 
         const replayer = new Replayer(events as never, { root: stage, speed: 1 });
         replayerRef.current = replayer as unknown as typeof replayerRef.current;
@@ -114,7 +127,7 @@ export default function DomReplaySurface({
         setReady(true);
       } catch (cause) {
         if (disposed) return;
-        setError(cause instanceof Error ? cause.message : "Unable to load this recording.");
+        setError(cause instanceof Error ? cause.message : msg("Unable to load this recording."));
       }
     })();
 
@@ -127,16 +140,17 @@ export default function DomReplaySurface({
 
   // rrweb rebuilds the page at its recorded size, so shrink it into whatever
   // width the review panel actually has rather than letting it overflow.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- follows the host element's laid-out size
   useEffect(() => {
     const host = hostRef.current;
     if (!host || !viewport) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const available = entry?.contentRect.width ?? 0;
-      if (available > 0) setScale(Math.min(1, available / viewport.width));
+    return observeResize(host, ([entry]) => {
+      const { width = 0, height = 0 } = entry?.contentRect ?? {};
+      if (width <= 0 || (fill && height <= 0)) return;
+      const fitHeight = fill ? height / viewport.height : 1;
+      setScale(Math.min(1, width / viewport.width, fitHeight));
     });
-    observer.observe(host);
-    return () => observer.disconnect();
-  }, [viewport]);
+  }, [fill, viewport]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- rrweb's core Replayer emits no time events, so the scrubber samples its clock while it plays.
   useEffect(() => {
@@ -177,26 +191,47 @@ export default function DomReplaySurface({
           className,
         )}
       >
-        {error}
+        {m(error)}
       </div>
     );
   }
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-2", fill && "min-h-0 flex-1", className)}>
       <div
         ref={hostRef}
-        className="overflow-hidden rounded-md border border-border bg-black"
+        className={cn(
+          "overflow-hidden bg-black",
+          fill
+            ? "flex min-h-0 flex-1 items-center justify-center"
+            : "rounded-md border border-border",
+        )}
         style={
-          viewport ? { height: `${Math.round(viewport.height * scale)}px` } : { minHeight: "180px" }
+          fill
+            ? undefined
+            : viewport
+              ? { height: `${Math.round(viewport.height * scale)}px` }
+              : { minHeight: "180px" }
         }
       >
-        <div ref={stageRef} style={{ transform: `scale(${scale})`, transformOrigin: "top left" }} />
+        <div
+          className={cn(fill && "shrink-0 overflow-hidden")}
+          style={
+            fill && viewport
+              ? { width: viewport.width * scale, height: viewport.height * scale }
+              : undefined
+          }
+        >
+          <div
+            ref={stageRef}
+            style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}
+          />
+        </div>
       </div>
       <div className="flex items-center gap-3">
-        <Button size="xs" variant="outline" onClick={toggle} disabled={!ready}>
+        <Button size={fill ? "xl" : "xs"} variant="outline" onClick={toggle} disabled={!ready}>
           {playing ? <PauseIcon className="size-3.5" /> : <PlayIcon className="size-3.5" />}
-          {playing ? "Pause" : "Play"}
+          {playing ? gt`Pause` : gt`Play`}
         </Button>
         <input
           type="range"
@@ -205,8 +240,8 @@ export default function DomReplaySurface({
           value={currentTime}
           disabled={!ready}
           onChange={(event) => seek(Number(event.target.value))}
-          className="h-1 flex-1 accent-primary"
-          aria-label="Recording position"
+          className={cn("min-w-0 flex-1 accent-primary", fill ? "h-11" : "h-1")}
+          aria-label={gt`Recording position`}
         />
         <span className="text-xs tabular-nums text-muted-foreground">
           {formatReplayTime(currentTime)} / {formatReplayTime(totalTime)}

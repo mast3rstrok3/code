@@ -17,28 +17,54 @@ import { parseUrl } from "./url.ts";
 import { videoMimeType } from "./video.ts";
 
 const EPUB_PREVIEW_PATH = "/epub-preview.html";
+const DOM_REPLAY_PATH = "/dom-replay.html";
+
+/** The id the replay page renders into; a server that predates the page serves one without it. */
+export const DOM_REPLAY_ROOT_ID = "t3-dom-replay";
+
+function viewerAsset(params: URLSearchParams, origin: string): string | null {
+  const path = params.get("file");
+  if (!path?.startsWith("/api/assets/")) return null;
+  const asset = parseUrl(path, origin);
+  if (asset?.origin !== origin || !asset.pathname.startsWith("/api/assets/")) return null;
+  return asset.href;
+}
+
+function viewerUrl(page: string, uri: string, params: Readonly<Record<string, string>>) {
+  const asset = parseUrl(uri);
+  if (!asset || (asset.protocol !== "https:" && asset.protocol !== "http:")) return null;
+  if (!asset.pathname.startsWith("/api/assets/") || asset.username || asset.password) return null;
+  const viewer = new URL(page, asset.origin);
+  viewer.hash = new URLSearchParams({
+    file: asset.pathname + asset.search,
+    ...params,
+  }).toString();
+  return viewer.href;
+}
 
 export function epubPreviewRequest(url: URL): { src: string; name: string } | null {
   const params = new URLSearchParams(url.hash.slice(1));
-  const path = params.get("file");
-  if (!path?.startsWith("/api/assets/")) return null;
-  const asset = parseUrl(path, url.origin);
-  if (asset?.origin !== url.origin || !asset.pathname.startsWith("/api/assets/")) return null;
+  const src = viewerAsset(params, url.origin);
+  if (src === null) return null;
   const name = params.get("name")?.slice(0, 300) ?? "";
   const last = name.charCodeAt(name.length - 1);
   return {
-    src: asset.href,
+    src,
     name: (last >= 0xd800 && last <= 0xdbff ? name.slice(0, -1) : name) || "EPUB",
   };
 }
 
 export function epubPreviewUrl(uri: string, name: string) {
-  const asset = parseUrl(uri);
-  if (!asset || (asset.protocol !== "https:" && asset.protocol !== "http:")) return null;
-  if (!asset.pathname.startsWith("/api/assets/") || asset.username || asset.password) return null;
-  const viewer = new URL(EPUB_PREVIEW_PATH, asset.origin);
-  viewer.hash = new URLSearchParams({ file: asset.pathname + asset.search, name }).toString();
-  return viewer.href;
+  return viewerUrl(EPUB_PREVIEW_PATH, uri, { name });
+}
+
+export function domReplayRequest(url: URL): string | null {
+  return viewerAsset(new URLSearchParams(url.hash.slice(1)), url.origin);
+}
+
+/** The server's player for a signed rrweb recording, for clients without a DOM of their own. */
+export function domReplayUrl(uri: string) {
+  return viewerUrl(DOM_REPLAY_PATH, uri, {});
 }
 
 export type FilePreviewKind =

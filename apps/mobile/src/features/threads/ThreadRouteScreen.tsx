@@ -62,7 +62,7 @@ import { useEnvironmentQuery } from "../../state/query";
 import { dismissGitActionResult, useGitActionProgress } from "../../state/use-vcs-action-state";
 import { vcsEnvironment } from "../../state/vcs";
 import { LoadingScreen } from "../../components/LoadingScreen";
-import { Platform, Pressable, View } from "react-native";
+import { Keyboard, Platform, Pressable, View } from "react-native";
 import { HeaderHeightContext } from "@react-navigation/elements";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -139,6 +139,7 @@ import {
   useAdaptiveWorkspaceLayout,
   useWorkspacePaneState,
 } from "../layout/AdaptiveWorkspaceLayout";
+import { useAppStackBackend } from "../app-stacks/useAppStackQueries";
 import { ThreadFileNavigatorPane } from "../files/thread-file-navigator-pane";
 import { InspectorSheetContext } from "../layout/workspace-inspector-sheet";
 import type { InspectorContent } from "../layout/inspector-panes";
@@ -1246,6 +1247,12 @@ function ThreadRouteContent(
       terminalId: targetTerminalId,
     });
   };
+  // Screens over a thread the server does not have yet would never load.
+  const serverThread =
+    selectedThread !== null && (selectedThreadListed || selectedThreadDetail !== null)
+      ? { environmentId: selectedThread.environmentId, threadId: selectedThread.id }
+      : null;
+  const appStacksEnabled = useAppStackBackend(serverThread?.environmentId ?? null).enabled;
   const threadGitControlProps = {
     environmentId: environmentIdRaw ?? "",
     threadId: threadId ?? "",
@@ -1254,6 +1261,20 @@ function ThreadRouteContent(
     onMergeBack:
       mergeBackTargetThreadId !== null && mergeBackRun !== null
         ? () => void handleMergeBack()
+        : undefined,
+    onOpenAppStack:
+      serverThread !== null && appStacksEnabled
+        ? () => {
+            Keyboard.dismiss();
+            navigation.navigate("ThreadAppStack", serverThread);
+          }
+        : undefined,
+    onOpenAppReview:
+      serverThread !== null
+        ? () => {
+            Keyboard.dismiss();
+            navigation.navigate("ThreadAppReview", serverThread);
+          }
         : undefined,
     currentBranch: selectedThread?.branch ?? null,
     tracksRepositories: (selectedThreadProject?.trackedFolders?.length ?? 0) > 0,

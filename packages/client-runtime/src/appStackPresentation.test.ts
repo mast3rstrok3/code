@@ -1,4 +1,4 @@
-import { groupStackPodLogEntriesByService } from "@t3tools/client-runtime/app-stack-logs";
+import { groupStackPodLogEntriesByService } from "./appStackLogs.ts";
 import type { AppStack, AppStackPodLogEntry } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -6,7 +6,7 @@ import {
   appStackLifecycle,
   appStackLogListItems,
   showThreadAppStackChip,
-} from "./appStackPresentation";
+} from "./appStackPresentation.ts";
 
 const makeStack = (input: Partial<AppStack> = {}): AppStack => ({
   id: "hero-dev",

@@ -848,6 +848,14 @@
       "types": "./src/appStackPanel.ts",
       "default": "./src/appStackPanel.ts"
     },
+    "./app-stack-presentation": {
+      "types": "./src/appStackPresentation.ts",
+      "default": "./src/appStackPresentation.ts"
+    },
+    "./app-stack-start": {
+      "types": "./src/appStackStart.ts",
+      "default": "./src/appStackStart.ts"
+    },
     "./app-stack-logs": {
       "types": "./src/appStackLogs.ts",
       "default": "./src/appStackLogs.ts"

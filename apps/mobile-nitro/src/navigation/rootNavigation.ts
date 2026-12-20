@@ -463,6 +463,9 @@ export function openAppLink(link: AppLink): void {
     case "thread-git":
     case "thread-git-commit":
     case "thread-git-branches":
+    case "thread-app-stack":
+    case "thread-app-stacks":
+    case "thread-app-stack-logs":
     case "thread-mcp-app": {
       const thread = threadParams(link.environmentId, link.threadId);
       const ref = { environmentId: thread.environmentId, threadId: thread.threadId };
@@ -500,6 +503,15 @@ export function openAppLink(link: AppLink): void {
             return { name: "GitCommit" as const, params: ref };
           case "thread-git-branches":
             return { name: "GitBranches" as const, params: ref };
+          case "thread-app-stack":
+            return { name: "ThreadAppStack" as const, params: ref };
+          case "thread-app-stacks":
+            return { name: "ThreadAppStacks" as const, params: ref };
+          case "thread-app-stack-logs":
+            return {
+              name: "ThreadAppStackLogs" as const,
+              params: { ...ref, stackId: link.stackId },
+            };
           case "thread-mcp-app":
             return {
               name: "McpApp" as const,
@@ -530,6 +542,8 @@ export function openAppLink(link: AppLink): void {
           isThread(route) &&
           (!("deviceKey" in link) || routeParams(route).deviceKey === link.deviceKey) &&
           (!("terminalId" in link) || routeParams(route).terminalId === link.terminalId) &&
+          (!link.kind.startsWith("thread-app-stack") ||
+            routeParams(route).stackId === ("stackId" in link ? link.stackId : undefined)) &&
           (!("tabId" in link) || routeParams(route).tabId === link.tabId) &&
           (link.kind !== "thread-file" || routeParams(route).path === link.path) &&
           (link.kind !== "thread-mcp-app" || routeParams(route).itemId === link.itemId),

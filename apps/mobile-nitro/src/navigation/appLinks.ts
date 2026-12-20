@@ -56,6 +56,18 @@ export type AppLink =
       readonly environmentId: string;
       readonly threadId: string;
     }
+  | { readonly kind: "thread-app-stack"; readonly environmentId: string; readonly threadId: string }
+  | {
+      readonly kind: "thread-app-stacks";
+      readonly environmentId: string;
+      readonly threadId: string;
+    }
+  | {
+      readonly kind: "thread-app-stack-logs";
+      readonly environmentId: string;
+      readonly threadId: string;
+      readonly stackId: string;
+    }
   | {
       readonly kind: "thread-mcp-app";
       readonly environmentId: string;
@@ -273,6 +285,18 @@ export function parseAppLink(href: string): AppLink | null {
         }
         if (segments[4] === "branches" && segments.length === 5) {
           return { kind: "thread-git-branches", environmentId, threadId };
+        }
+      }
+      if (sub === "app-stack" && segments.length === 4) {
+        return { kind: "thread-app-stack", environmentId, threadId };
+      }
+      if (sub === "app-stacks" && segments.length === 4) {
+        return { kind: "thread-app-stacks", environmentId, threadId };
+      }
+      if (sub === "app-stack" && segments[4] === "logs" && segments.length === 6) {
+        const stackId = decode(segments[5]);
+        if (stackId !== null) {
+          return { kind: "thread-app-stack-logs", environmentId, threadId, stackId };
         }
       }
       if (sub === "apps" && segments.length === 5) {
