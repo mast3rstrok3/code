@@ -4,7 +4,7 @@ import { DOM_REPLAY_ROOT_ID, domReplayUrl } from "@t3tools/shared/filePreview";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Platform, Pressable, StatusBar, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
@@ -32,6 +32,7 @@ export function AppReviewReplayScreen({ route }: StaticScreenProps<AppReviewRepl
   const { title, environmentId, source } = route.params;
   return (
     <View className="flex-1 bg-black">
+      {Platform.OS === "android" ? <StatusBar hidden /> : null}
       <SafeAreaView style={{ flex: 1 }}>
         <View className="flex-row items-center gap-1 pr-4">
           <IconButton
