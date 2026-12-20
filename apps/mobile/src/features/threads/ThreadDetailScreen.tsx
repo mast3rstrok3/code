@@ -594,8 +594,9 @@ function ThreadDetailBody(
     threadId: props.selectedThread.id,
     enabled: serverBrowserEnabled,
   });
+  // A thread the server does not have yet has no App Stack screen to open.
   const threadAppStack = useThreadAppStack({
-    environmentId: props.environmentId,
+    environmentId: props.draftMode || props.pendingCreationMessage ? null : props.environmentId,
     worktreePath: threadAppStackPath({
       worktreePath: props.selectedThread.worktreePath,
       workspaceRoot: props.projectWorkspaceRoot,

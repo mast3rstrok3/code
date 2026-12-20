@@ -1,18 +1,25 @@
 import { LegendList } from "@legendapp/list/react-native";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
+import { displayStackName } from "@t3tools/client-runtime/app-stack-logs";
 import {
-  displayStackName,
-  normalizeStackWorktreePath,
-} from "@t3tools/client-runtime/app-stack-logs";
-import { appStackStatusLabel, appStackTone } from "@t3tools/client-runtime/app-stack-presentation";
+  appStackStatusFilterLabel,
+  appStackStatusLabel,
+  appStackTone,
+} from "@t3tools/client-runtime/app-stack-presentation";
 import {
+  APP_STACK_STATUS_FILTERS,
+  appStackBundleApps,
+  appStackMatchesStatusFilter,
+  appStackProtectionAction,
+  appStackSelectionState,
+  appStackStatusFilterCounts,
+  type AppStackStatusFilter,
   isProtectedAppStack,
-  orderAppStacksForPanel,
   reconcileAppStackIds,
-  shouldPollAppStacks,
 } from "@t3tools/client-runtime/app-stack-panel";
 import { type AppStack, EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { useCallback, useMemo, useState } from "react";
+import { useGT, useMessages } from "gt-react-native";
+import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -21,118 +28,119 @@ import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
+import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { cn } from "../../lib/cn";
-import { appStackEnvironment } from "../../state/appStacks";
-import { useEnvironmentQuery } from "../../state/query";
-import { useThreadSelection } from "../../state/use-thread-selection";
+import { NativeScrollView } from "../../native/NativeScrollViewMarker";
+import { AppStackNotices } from "./AppStackNotices";
 import { AppStackSheetFrame } from "./AppStackSheetFrame";
-import { APP_STACK_TONE_DOT_CLASS } from "./appStackPresentation";
+import { AppStackVariantBadge } from "./AppStackVariantBadge";
+import { APP_STACK_TONE_DOT_CLASS, appStackVariant } from "./appStackPresentation";
 import { useAppStackActions } from "./useAppStackActions";
-import { threadAppStackPath, useAppStackBackend, useAppStackRefresh } from "./useAppStackQueries";
+import { useAppStacks } from "./useAppStackQueries";
 
 export function AppStackListSheet({
   route,
 }: StaticScreenProps<{ readonly environmentId: string; readonly threadId: string }>) {
+  const gt = useGT();
+  const m = useMessages();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const environmentId = EnvironmentId.make(route.params.environmentId);
-  const { selectedThread, selectedThreadProject, selectedEnvironmentRuntime } =
-    useThreadSelection();
-  const currentPath = threadAppStackPath({
-    worktreePath: selectedThread?.worktreePath,
-    workspaceRoot: selectedThreadProject?.workspaceRoot,
-  });
-  const backend = useAppStackBackend(environmentId);
-  const list = useEnvironmentQuery(
-    backend.enabled ? appStackEnvironment.list({ environmentId, input: {} }) : null,
-  );
-  const listedStacks = list.data?.stacks;
-  const stacks = useMemo(
-    () =>
-      orderAppStacksForPanel({
-        currentStack: null,
-        listedStacks: listedStacks ?? [],
-        currentWorktreePath: currentPath ?? "",
-      }),
-    [currentPath, listedStacks],
-  );
-  const refreshList = list.refresh;
-  const refresh = useCallback(() => refreshList(), [refreshList]);
-  useAppStackRefresh(refresh, shouldPollAppStacks(null, stacks));
+  const threadRoute = {
+    environmentId: route.params.environmentId,
+    threadId: route.params.threadId,
+  };
+  const { backend, list, stacks, threadStacks, refresh } = useAppStacks(environmentId);
   const actions = useAppStackActions({
     environmentId,
     threadId: ThreadId.make(route.params.threadId),
-    branch: selectedThread?.branch ?? null,
-    serverBrowser:
-      selectedEnvironmentRuntime?.serverConfig?.environment.capabilities.serverBrowser === true,
     onChanged: refresh,
   });
+  const [filter, setFilter] = useState<AppStackStatusFilter>("all");
   const [selecting, setSelecting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(() => new Set());
-  // A stack another client deleted drops out of the selection.
-  const selection = useMemo(() => reconcileAppStackIds(selectedIds, stacks), [selectedIds, stacks]);
-  const selectedStacks = stacks.filter((stack) => selection.has(stack.id));
+  const counts = appStackStatusFilterCounts(stacks);
+  const visibleStacks = stacks.filter((stack) => appStackMatchesStatusFilter(stack, filter));
+  // A stack another client deleted, or one the filter hides, drops out of the selection.
+  const selection = reconcileAppStackIds(selectedIds, visibleStacks);
+  const selectedStacks = visibleStacks.filter((stack) => selection.has(stack.id));
+  const allSelected = appStackSelectionState(selection, visibleStacks).checked;
   const deleting = selectedStacks.some((stack) => actions.pending.get(stack.id) === "delete");
 
-  const toggleSelected = useCallback((stackId: string) => {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (next.has(stackId)) next.delete(stackId);
-      else next.add(stackId);
-      return next;
-    });
-  }, []);
-  const openStack = useCallback(
-    (stack: AppStack) =>
-      navigation.dispatch(
-        StackActions.push("ThreadAppStack", {
-          environmentId: route.params.environmentId,
-          threadId: route.params.threadId,
-          stackId: stack.id,
-        }),
-      ),
-    [navigation, route.params.environmentId, route.params.threadId],
-  );
-  const rowInputs = useMemo(
-    () => ({ selecting, selection, pending: actions.pending }),
-    [actions.pending, selecting, selection],
-  );
+  const toggleSelected = (stackId: string) => {
+    const next = new Set(selection);
+    if (next.has(stackId)) next.delete(stackId);
+    else next.add(stackId);
+    setSelectedIds(next);
+  };
+  const openStack = (stack: AppStack) =>
+    navigation.dispatch(StackActions.push("ThreadAppStack", { ...threadRoute, stackId: stack.id }));
+  const count = selectedStacks.length;
 
   const header = (
-    <View className="gap-3 px-2 pb-2">
-      {actions.error ? (
-        <Notice
-          tone="danger"
-          icon="exclamationmark.triangle"
-          message={actions.error}
-          onDismiss={actions.dismissError}
-        />
-      ) : null}
+    <View className="gap-3 px-2 pb-3">
+      <AppStackNotices actions={actions} />
       {list.error ? (
         <Notice tone="danger" icon="exclamationmark.triangle" message={list.error} />
       ) : null}
-      {selecting ? (
-        <Button
-          tone="danger"
-          icon="trash"
-          label={
-            selectedStacks.length === 0
-              ? "Select stacks to delete"
-              : `Delete ${selectedStacks.length} ${selectedStacks.length === 1 ? "stack" : "stacks"}`
-          }
-          loading={deleting}
-          disabled={selectedStacks.length === 0 || !actions.canManage}
-          onPress={() =>
-            actions.confirmBulkDelete(selectedStacks, (failed) => {
-              setSelectedIds(failed);
-              if (failed.size === 0) setSelecting(false);
-            })
-          }
+      {stacks.length > 0 ? (
+        <SegmentedControl
+          options={APP_STACK_STATUS_FILTERS.map((value) => ({
+            value,
+            label: `${appStackStatusFilterLabel(value, m)} ${counts[value]}`,
+          }))}
+          selected={filter}
+          onSelect={(next) => {
+            setFilter(next);
+            setSelectedIds(
+              reconcileAppStackIds(
+                selection,
+                stacks.filter((stack) => appStackMatchesStatusFilter(stack, next)),
+              ),
+            );
+          }}
         />
-      ) : stacks.length > 0 ? (
-        <Text textRole="footnote" className="px-2 text-foreground-muted">
-          {stacks.length} {stacks.length === 1 ? "stack" : "stacks"}
-        </Text>
+      ) : null}
+      {selecting ? (
+        <View className="flex-row flex-wrap items-center justify-between gap-2">
+          <Button
+            tone="secondary"
+            icon={allSelected ? "checkmark.circle.fill" : "circle"}
+            label={
+              allSelected
+                ? gt`Deselect all`
+                : gt({ context: "selects every listed App Stack" })`Select all`
+            }
+            disabled={visibleStacks.length === 0 || deleting}
+            onPress={() =>
+              setSelectedIds(
+                allSelected ? new Set() : new Set(visibleStacks.map((stack) => stack.id)),
+              )
+            }
+          />
+          <Button
+            tone="danger"
+            icon="trash"
+            label={
+              count === 0
+                ? gt({ context: "verb, deletes an App Stack" })`Delete`
+                : gt({ context: "verb, deletes the selected App Stacks" })`Delete ${{ count }}`
+            }
+            accessibilityHint={count === 0 ? gt`Select stacks to delete` : undefined}
+            loading={deleting}
+            disabled={
+              count === 0 ||
+              !actions.canManage ||
+              selectedStacks.some((stack) => actions.pending.has(stack.id))
+            }
+            onPress={() =>
+              actions.confirmBulkDelete(selectedStacks, (failed) => {
+                setSelectedIds(failed);
+                if (failed.size === 0) setSelecting(false);
+              })
+            }
+          />
+        </View>
       ) : null}
     </View>
   );
@@ -140,42 +148,56 @@ export function AppStackListSheet({
   return (
     <AppStackSheetFrame
       screenId="thread-app-stacks-sheet-native"
-      title="App Stacks"
-      actions={[
+      title={gt`App Stacks`}
+      actions={
         selecting
-          ? {
-              id: "done",
-              accessibilityLabel: "Finish selecting",
-              icon: "checkmark",
-              onPress: () => {
-                setSelecting(false);
-                setSelectedIds(new Set());
+          ? [
+              {
+                id: "done",
+                accessibilityLabel: gt`Finish selecting`,
+                icon: "checkmark",
+                onPress: () => {
+                  setSelecting(false);
+                  setSelectedIds(new Set());
+                },
               },
-            }
-          : {
-              id: "select",
-              accessibilityLabel: "Select stacks to delete",
-              icon: "checkmark.circle",
-              disabled: stacks.length === 0 || !actions.canManage,
-              onPress: () => setSelecting(true),
-            },
-      ]}
+            ]
+          : [
+              {
+                id: "new",
+                accessibilityLabel: gt`New stack`,
+                icon: "plus",
+                disabled: !backend.enabled || !actions.canManage,
+                onPress: () => navigation.navigate("ThreadAppStackNew", threadRoute),
+              },
+              {
+                id: "select",
+                accessibilityLabel: gt`Select stacks to delete`,
+                icon: "checkmark.circle",
+                disabled: stacks.length === 0 || !actions.canManage,
+                onPress: () => setSelecting(true),
+              },
+            ]
+      }
     >
       <LegendList
-        data={stacks}
+        renderScrollComponent={NativeScrollView}
+        nestedScrollEnabled
+        data={visibleStacks}
         keyExtractor={(stack) => stack.id}
-        extraData={rowInputs}
+        extraData={{ selecting, selection, pending: actions.pending, threadStacks }}
         renderItem={({ item }) => (
           <AppStackListRow
             stack={item}
-            current={normalizeStackWorktreePath(item.worktreePath) === currentPath}
+            bundleApps={appStackBundleApps(item, stacks)}
+            current={threadStacks.some((stack) => stack.id === item.id)}
             selecting={selecting}
             selected={selection.has(item.id)}
             pending={actions.pending.has(item.id)}
             onPress={selecting ? () => toggleSelected(item.id) : () => openStack(item)}
           />
         )}
-        estimatedItemSize={72}
+        estimatedItemSize={88}
         recycleItems
         style={{ flex: 1 }}
         contentInsetAdjustmentBehavior={Platform.OS === "ios" ? "automatic" : "never"}
@@ -193,8 +215,10 @@ export function AppStackListSheet({
           ) : (
             <Text className="pt-6 text-center text-sm text-foreground-muted">
               {backend.data?.enabled === false
-                ? "App Stacks are off in this environment."
-                : "No App Stacks."}
+                ? gt`App Stacks are off in this environment.`
+                : stacks.length > 0
+                  ? gt`No stacks match this filter.`
+                  : gt`No App Stacks.`}
             </Text>
           )
         }
@@ -205,19 +229,28 @@ export function AppStackListSheet({
 
 function AppStackListRow(props: {
   readonly stack: AppStack;
+  readonly bundleApps: ReadonlyArray<string> | null;
   readonly current: boolean;
   readonly selecting: boolean;
   readonly selected: boolean;
   readonly pending: boolean;
   readonly onPress: () => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const { stack } = props;
   const name = displayStackName(stack);
+  const variant = appStackVariant(stack);
+  const status = appStackStatusLabel(stack.status, m);
   const detail = [
-    props.current ? "This thread" : null,
+    status,
+    props.current ? gt`This thread` : null,
+    isProtectedAppStack(stack) ? appStackProtectionAction(stack, m).label : null,
     stack.branchName ?? null,
-    stack.platform === true ? "Platform" : (stack.namespace ?? null),
-    isProtectedAppStack(stack) ? "Protected" : null,
+    props.bundleApps ? gt`Bundle ${{ apps: props.bundleApps.join(" + ") }}` : null,
+    stack.platform === true
+      ? gt({ context: "App Stack of a platform worktree" })`Platform`
+      : (stack.namespace ?? null),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -225,7 +258,8 @@ function AppStackListRow(props: {
     <Pressable
       accessibilityRole={props.selecting ? "checkbox" : "button"}
       accessibilityState={props.selecting ? { checked: props.selected } : { busy: props.pending }}
-      accessibilityLabel={`${name}, ${stack.status}${detail ? `, ${detail}` : ""}`}
+      accessibilityLabel={[name, variant, detail].join(", ")}
+      disabled={props.selecting && props.pending}
       onPress={props.onPress}
       className="mb-2 flex-row items-center gap-3 rounded-2xl bg-grouped-card px-4 py-3 active:opacity-70"
     >
@@ -237,19 +271,21 @@ function AppStackListRow(props: {
         />
       ) : null}
       <View className="min-w-0 flex-1 gap-1">
-        <Text textRole="body" className="text-foreground" numberOfLines={1}>
-          {name}
-        </Text>
-        <View className="flex-row items-center gap-1.5">
+        <View className="flex-row items-center gap-2">
+          <Text textRole="body" className="shrink text-foreground" numberOfLines={1}>
+            {name}
+          </Text>
+          <AppStackVariantBadge variant={variant} />
+        </View>
+        <View className="flex-row items-start gap-1.5">
           <View
             className={cn(
-              "size-1.5 rounded-full",
+              "mt-1.5 size-1.5 rounded-full",
               APP_STACK_TONE_DOT_CLASS[appStackTone(stack.status)],
             )}
           />
-          <Text textRole="footnote" className="shrink text-foreground-muted" numberOfLines={1}>
-            {appStackStatusLabel(stack.status)}
-            {detail ? ` · ${detail}` : ""}
+          <Text textRole="footnote" className="shrink text-foreground-muted" numberOfLines={2}>
+            {detail}
           </Text>
         </View>
       </View>

@@ -13,7 +13,7 @@ import { useMessages, msg, T, useGT } from "gt-react-native";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import * as Haptics from "expo-haptics";
 import { Accelerometer } from "expo-sensors";
-import { Pressable, View } from "react-native";
+import { Platform, Pressable, StatusBar, View } from "react-native";
 import Animated, { FadeIn, FadeOut, ReduceMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -67,12 +67,15 @@ export function DevicePreviewRouteScreen({ route }: DevicePreviewRouteScreenProp
   }, [isBlankLink, onClose]);
   if (isBlankLink) return null;
   return (
-    <DevicePreviewScreen
-      environmentId={EnvironmentId.make(environmentId)}
-      threadId={ThreadId.make(threadId)}
-      initialDeviceKey={route.params.deviceKey}
-      onClose={onClose}
-    />
+    <>
+      {Platform.OS === "android" ? <StatusBar hidden /> : null}
+      <DevicePreviewScreen
+        environmentId={EnvironmentId.make(environmentId)}
+        threadId={ThreadId.make(threadId)}
+        initialDeviceKey={route.params.deviceKey}
+        onClose={onClose}
+      />
+    </>
   );
 }
 

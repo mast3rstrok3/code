@@ -167,7 +167,13 @@ export function immersiveRoute(
       ? { nativeContentInsetHorizontally: false }
       : undefined),
     ...(options.hideSystemBars
-      ? { autoHideHomeIndicator: true, navigationBarHidden: true, statusBarHidden: true }
+      ? {
+          autoHideHomeIndicator: true,
+          navigationBarHidden: true,
+          // On Android this option turns the status bar icons white on every later screen, so
+          // these screens render React Native's StatusBar there instead.
+          ...(Platform.OS === "ios" ? { statusBarHidden: true } : undefined),
+        }
       : undefined),
   } satisfies AppScreenOptions;
 }

@@ -5,6 +5,7 @@ import {
 } from "@t3tools/client-runtime/app-review";
 import type { AppReviewRecord, EnvironmentId, ThreadId } from "@t3tools/contracts";
 import * as Haptics from "expo-haptics";
+import { part, plural, useGT, useMessages } from "gt-react-native";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -24,6 +25,8 @@ type AppReviewSheetTarget = { readonly environmentId: EnvironmentId; readonly th
 
 /** The App Reviews an agent ran on this thread, newest first. */
 export function AppReviewSheet({ route }: StaticScreenProps<AppReviewSheetTarget>) {
+  const gt = useGT();
+  const m = useMessages();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const target = route.params;
@@ -53,8 +56,10 @@ export function AppReviewSheet({ route }: StaticScreenProps<AppReviewSheetTarget
   return (
     <AppStackSheetFrame
       screenId="thread-app-review-sheet-native"
-      title={newestFirst.length > 1 ? `App Reviews · ${String(newestFirst.length)}` : "App Review"}
-      subtitle={newest ? APP_REVIEW_STATUS_LABELS[newest.status] : null}
+      title={
+        newestFirst.length > 1 ? gt`App Reviews · ${{ count: newestFirst.length }}` : gt`App Review`
+      }
+      subtitle={newest ? m(APP_REVIEW_STATUS_LABELS[newest.status]) : null}
     >
       <ScrollView
         className="flex-1"
@@ -68,14 +73,14 @@ export function AppReviewSheet({ route }: StaticScreenProps<AppReviewSheetTarget
         {newest === undefined && reviews.error === null ? (
           <EmptyState
             variant="plain"
-            title={reviews.data === undefined ? "Loading App Reviews…" : "No App Review yet"}
-            detail="The agent runs the end-to-end tests, tries the app in the browser, and records what it sees here."
+            title={reviews.data === undefined ? gt`Loading App Reviews…` : gt`No App Review yet`}
+            detail={gt`The agent runs the end-to-end tests, tries the app in the browser, and records what it sees here.`}
             action={
               reviews.data === undefined ? undefined : (
                 <Button
                   tone="primary"
                   icon="checkmark.circle"
-                  label="Ask the agent for an App Review"
+                  label={gt`Ask the agent for an App Review`}
                   onPress={askAgent}
                 />
               )
@@ -86,7 +91,9 @@ export function AppReviewSheet({ route }: StaticScreenProps<AppReviewSheetTarget
           <ReviewRow
             key={record.id}
             record={record}
-            label={record.document.brief || `App Review ${String(newestFirst.length - index)}`}
+            label={
+              record.document.brief || gt`App Review ${{ number: newestFirst.length - index }}`
+            }
             onPress={() => openDocument(record)}
           />
         ))}
@@ -101,7 +108,9 @@ function ReviewRow(props: {
   readonly onPress: () => void;
 }) {
   const style = appReviewRecordStyle(props.record.status);
-  const statusLabel = APP_REVIEW_STATUS_LABELS[props.record.status];
+  const gt = useGT();
+  const m = useMessages();
+  const statusLabel = m(APP_REVIEW_STATUS_LABELS[props.record.status]);
   const tests = props.record.evidence.tests?.length ?? 0;
   return (
     <Pressable
@@ -116,8 +125,15 @@ function ReviewRow(props: {
           {props.label}
         </Text>
         <Text numberOfLines={1} className={cn("text-xs", style.textClassName)}>
-          {statusLabel}
-          {tests > 0 ? ` · ${String(tests)} test ${tests === 1 ? "run" : "runs"}` : ""}
+          {tests > 0
+            ? `${statusLabel} · ${gt`${plural(
+                { count: tests },
+                {
+                  one: part`${{ count: tests }} test run`,
+                  other: part`${{ count: tests }} test runs`,
+                },
+              )}`}`
+            : statusLabel}
         </Text>
       </View>
       <SymbolView
