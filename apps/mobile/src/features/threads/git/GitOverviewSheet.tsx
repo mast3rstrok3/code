@@ -6,6 +6,7 @@ import {
   getGitActionDisabledReason,
   requiresDefaultBranchConfirmation,
 } from "@t3tools/client-runtime/state/vcs";
+import { appStackStatusLabel } from "@t3tools/client-runtime/app-stack-presentation";
 import type { ThreadRepositorySection } from "@t3tools/client-runtime/state/thread-repositories";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
@@ -54,7 +55,6 @@ import {
   useLinkedPullRequestLines,
 } from "../LinkedPullRequestList";
 import { useLinkedPullRequestActions } from "../useLinkedPullRequestActions";
-import { appStackStatusLabel } from "../../app-stacks/appStackPresentation";
 import { threadAppStackPath, useThreadAppStack } from "../../app-stacks/useAppStackQueries";
 
 type GitOverviewSheetProps = StaticScreenProps<

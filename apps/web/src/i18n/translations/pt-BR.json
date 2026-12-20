@@ -3563,6 +3563,84 @@
   "775c4a4f12684201": "Precisa da sua resposta",
   "0a85b907cb9dc873": "Concluído",
   "7648cd8201317d85": "Falhou",
+  "e906eb9a8052b2c2": "Protegido",
+  "9c52068e9de94e44": ["Parar de proteger ", ["stackName"], " contra encerramento automático"],
+  "a4a3640d88b0fda8": "Proteger",
+  "7e4946e5708a2b67": ["Proteger ", ["stackName"], " contra encerramento automático"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Excluir ", ["count"], " App Stack?"],
+        "other": ["Excluir ", ["count"], " App Stacks?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Isso removerá o namespace do Kubernetes dele.",
+        "other": "Isso removerá os namespaces do Kubernetes deles."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": ["Falha ao excluir ", ["failed"], " de ", ["total"], " App Stack. ", ["details"]],
+        "other": ["Falha ao excluir ", ["failed"], " de ", ["total"], " App Stacks. ", ["details"]]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Worktree criado para o bundle: ", ["paths"]],
+        "other": ["Worktrees criados para o bundle: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "Esta branch é atendida pela implantação permanente; nenhum stack de desenvolvimento foi criado.",
+  "be1a6ccf1dbe0b32": "Já existe um App Stack em execução para este worktree; mostrando o existente.",
+  "39c1185097092bbd": "Todos os apps marcados já têm um worktree nesta branch.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      { "one": ["Worktree criado: ", ["list"]], "other": ["Worktrees criados: ", ["list"]] }
+    ]
+  ],
+  "617b5d43589a085d": "Este worktree",
+  "eec697a4a7801d41": "Cópia de desenvolvimento permanente",
+  "bf141d23577b5cf4": "Worktree nesta branch",
+  "9924e944a7db9c21": [
+    "Novo worktree ",
+    ["path"],
+    " a partir de origin/",
+    ["branch"],
+    " ou, se não existir, origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": [
+    "Novo worktree a partir de origin/",
+    ["branch"],
+    " ou, se não existir, origin/",
+    ["baseBranch"]
+  ],
+  "7a7911f9e50a9243": "Pendente",
+  "5e98844d89b089ff": "Iniciando",
+  "b40e756b18ba03ad": "Em execução",
+  "151cd3986e34ed99": "Parando",
+  "c4fbe02a5d4c08ee": "Parado",
+  "28ac9bb9268e5637": "Erro",
+  "25aed11975d2179e": "Todos",
   "cfc3f175863ddf0f": "Parado",
   "914c456caa0095e0": ["Carregando plugins do ", ["provider"]],
   "51922e4821d3a5fd": ["Iniciando servidores MCP do ", ["provider"]],
@@ -13062,6 +13140,12 @@
   "066001599b487d19": ["Copiar mensagem e abrir ", ["app"]],
   "f4b1dbf0f214c2f8": "Mensagem copiada",
   "1049e069e412a33c": "Não foi possível acessar o T3 Connect.",
+  "e2bf0796f2c0125c": ["Falha ao solicitar a gravação (", ["status"], ")."],
+  "6f8c3f6311d265c4": "Esta gravação tem poucos eventos para ser reproduzida.",
+  "fdd7b009a9328bbe": "Não foi possível carregar esta gravação.",
+  "434e56cd74e98446": "Pausar",
+  "c8f628c10dd40f1c": "Reproduzir",
+  "e10cce0aa5479864": "Posição da gravação",
   "78a3e2dfa09aa9e0": "Esta mídia não está disponível. Tente reabrir a pré-visualização.",
   "8d312dd412580772": "Reconecte-se a este ambiente e tente novamente.",
   "8a46b319e4725444": "Não é possível copiar a imagem. Use uma conexão segura no navegador ou salve a imagem.",
@@ -21601,6 +21685,8 @@
   "615d2fdc0a93bb24": "Despertou",
   "3289313a9cc92802": "Pronta",
   "915c92ecde05b381": "Pendente",
+  "9f6c523d5c8281ea": "Em andamento",
+  "90ccec40604a0e75": "Aprovada",
   "231c9f85d96ddef0": ["Issue ", ["key"], ": ", ["title"], ", ", ["state"]],
   "aa39617918698ec0": [
     [

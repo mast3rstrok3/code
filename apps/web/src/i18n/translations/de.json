@@ -3598,6 +3598,88 @@
   "775c4a4f12684201": "Braucht deine Eingabe",
   "0a85b907cb9dc873": "Fertig",
   "7648cd8201317d85": "Fehlgeschlagen",
+  "e906eb9a8052b2c2": "Geschützt",
+  "9c52068e9de94e44": [["stackName"], " nicht mehr vor automatischem Beenden schützen"],
+  "a4a3640d88b0fda8": "Schützen",
+  "7e4946e5708a2b67": [["stackName"], " vor automatischem Beenden schützen"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " App Stack löschen?"], "other": [["count"], " App Stacks löschen?"] }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Der zugehörige Kubernetes-Namespace wird entfernt.",
+        "other": "Die zugehörigen Kubernetes-Namespaces werden entfernt."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": [
+          ["failed"],
+          " von ",
+          ["total"],
+          " App Stack konnte nicht gelöscht werden. ",
+          ["details"]
+        ],
+        "other": [
+          ["failed"],
+          " von ",
+          ["total"],
+          " App Stacks konnten nicht gelöscht werden. ",
+          ["details"]
+        ]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Worktree für das Bundle erstellt: ", ["paths"]],
+        "other": ["Worktrees für das Bundle erstellt: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "Dieser Branch wird vom dauerhaften Deployment bedient; es wurde kein Dev-Stack erstellt.",
+  "be1a6ccf1dbe0b32": "Für diesen Worktree läuft bereits ein App Stack; der vorhandene wird angezeigt.",
+  "39c1185097092bbd": "Alle ausgewählten Apps haben auf diesem Branch bereits einen Worktree.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      { "one": ["Worktree erstellt: ", ["list"]], "other": ["Worktrees erstellt: ", ["list"]] }
+    ]
+  ],
+  "617b5d43589a085d": "Dieser Worktree",
+  "eec697a4a7801d41": "Dauerhafte Dev-Instanz",
+  "bf141d23577b5cf4": "Worktree auf diesem Branch",
+  "9924e944a7db9c21": [
+    "Neuer Worktree ",
+    ["path"],
+    " von origin/",
+    ["branch"],
+    ", sonst origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": ["Neuer Worktree von origin/", ["branch"], ", sonst origin/", ["baseBranch"]],
+  "7a7911f9e50a9243": "Ausstehend",
+  "5e98844d89b089ff": "Startet",
+  "b40e756b18ba03ad": "Läuft",
+  "151cd3986e34ed99": "Wird gestoppt",
+  "c4fbe02a5d4c08ee": "Gestoppt",
+  "28ac9bb9268e5637": "Fehler",
+  "25aed11975d2179e": "Alle",
   "cfc3f175863ddf0f": "Gestoppt",
   "914c456caa0095e0": [["provider"], "-Plugins werden geladen"],
   "51922e4821d3a5fd": [["provider"], "-MCP-Server werden gestartet"],
@@ -13163,6 +13245,12 @@
   "066001599b487d19": ["Nachricht kopieren und ", ["app"], " öffnen"],
   "f4b1dbf0f214c2f8": "Nachricht kopiert",
   "1049e069e412a33c": "T3 Connect ist nicht erreichbar.",
+  "e2bf0796f2c0125c": ["Die Aufzeichnung konnte nicht abgerufen werden (", ["status"], ")."],
+  "6f8c3f6311d265c4": "Diese Aufzeichnung enthält zu wenige Ereignisse für eine Wiedergabe.",
+  "fdd7b009a9328bbe": "Diese Aufzeichnung kann nicht geladen werden.",
+  "434e56cd74e98446": "Pause",
+  "c8f628c10dd40f1c": "Abspielen",
+  "e10cce0aa5479864": "Position in der Aufzeichnung",
   "78a3e2dfa09aa9e0": "Dieses Medium ist nicht verfügbar. Öffne die Vorschau erneut.",
   "8d312dd412580772": "Verbinde dich erneut mit dieser Umgebung und versuche es noch einmal.",
   "8a46b319e4725444": "Bilder können nicht kopiert werden. Verwende eine sichere Browserverbindung oder speichere das Bild.",
@@ -21665,6 +21753,8 @@
   "615d2fdc0a93bb24": "Aufgeweckt",
   "3289313a9cc92802": "Fertig",
   "915c92ecde05b381": "Ausstehend",
+  "9f6c523d5c8281ea": "In Arbeit",
+  "90ccec40604a0e75": "Bestanden",
   "231c9f85d96ddef0": ["Issue ", ["key"], ": ", ["title"], ", ", ["state"]],
   "aa39617918698ec0": [
     [

@@ -436,7 +436,7 @@
   "537ec701af9e7cd6": "Copiar contenido",
   "25dc9ca4a6b85807": "No se pudo mostrar este archivo",
   "0e209a6a9b297a7d": "Vista previa limitada al primer 1 MB de este archivo.",
-  "434e56cd74e98446": "Pausa",
+  "434e56cd74e98446": "Pausar",
   "da538f16f19de0d3": "Cargando…",
   "c8f628c10dd40f1c": "Reproducir",
   "8d035762fcba998e": "La tabla se limita a las primeras 100 filas y 30 columnas. Código fuente muestra el resto.",
@@ -4518,6 +4518,9 @@
   "4cdb2df34a972b7a": "Lleva el último turno de este hilo a su origen",
   "2a91e070e09c10f2": "Commit, ramas, repositorios",
   "0bd50ddaa62021e1": "Commit, archivos, ramas",
+  "915c92ecde05b381": "Pendiente",
+  "9f6c523d5c8281ea": "En curso",
+  "90ccec40604a0e75": "Aprobada",
   "ee478f4526b4ca8f": "Hilo",
   "e059497cb4d3306a": ["Hilo en ", ["machine"]],
   "921d084f1108785b": "Máquina",
@@ -8054,6 +8057,91 @@
   "8f87dd57633cf866": "Necesita aprobación",
   "775c4a4f12684201": "Necesita tu respuesta",
   "7648cd8201317d85": "Falló",
+  "e906eb9a8052b2c2": "Protegido",
+  "9c52068e9de94e44": ["Dejar de proteger ", ["stackName"], " frente al cierre automático"],
+  "a4a3640d88b0fda8": "Proteger",
+  "7e4946e5708a2b67": ["Proteger ", ["stackName"], " frente al cierre automático"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["¿Eliminar ", ["count"], " App Stack?"],
+        "other": ["¿Eliminar ", ["count"], " App Stacks?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Se eliminará su namespace de Kubernetes.",
+        "other": "Se eliminarán sus namespaces de Kubernetes."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": ["No se pudo eliminar ", ["failed"], " de ", ["total"], " App Stack. ", ["details"]],
+        "other": [
+          "No se pudieron eliminar ",
+          ["failed"],
+          " de ",
+          ["total"],
+          " App Stacks. ",
+          ["details"]
+        ]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Se creó un worktree para el bundle: ", ["paths"]],
+        "other": ["Se crearon worktrees para el bundle: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "El despliegue permanente sirve esta rama; no se creó ningún stack de desarrollo.",
+  "be1a6ccf1dbe0b32": "Ya hay un App Stack en ejecución para este worktree; se muestra el existente.",
+  "39c1185097092bbd": "Todas las apps marcadas ya tienen un worktree en esta rama.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      { "one": ["Se creó un worktree: ", ["list"]], "other": ["Se crearon worktrees: ", ["list"]] }
+    ]
+  ],
+  "617b5d43589a085d": "Este worktree",
+  "eec697a4a7801d41": "Copia de desarrollo permanente",
+  "bf141d23577b5cf4": "Worktree en esta rama",
+  "9924e944a7db9c21": [
+    "Nuevo worktree ",
+    ["path"],
+    " desde origin/",
+    ["branch"],
+    " o, si no existe, origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": [
+    "Nuevo worktree desde origin/",
+    ["branch"],
+    " o, si no existe, origin/",
+    ["baseBranch"]
+  ],
+  "7a7911f9e50a9243": "Pendiente",
+  "5e98844d89b089ff": "Iniciando",
+  "b40e756b18ba03ad": "En ejecución",
+  "151cd3986e34ed99": "Deteniendo",
+  "c4fbe02a5d4c08ee": "Detenido",
+  "28ac9bb9268e5637": "Error",
+  "25aed11975d2179e": "Todos",
   "cfc3f175863ddf0f": "Detenido",
   "914c456caa0095e0": ["Cargando plugins de ", ["provider"]],
   "51922e4821d3a5fd": ["Iniciando servidores MCP de ", ["provider"]],

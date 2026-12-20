@@ -1,6 +1,11 @@
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { displayStackName } from "@t3tools/client-runtime/app-stack-logs";
 import {
+  appStackLifecycle,
+  appStackStatusLabel,
+  appStackTone,
+} from "@t3tools/client-runtime/app-stack-presentation";
+import {
   appStackBundleApps,
   appStackPlatformMembers,
   appStackProtectionAction,
@@ -29,12 +34,7 @@ import { appStackEnvironment } from "../../state/appStacks";
 import { useEnvironmentQuery } from "../../state/query";
 import { useThreadSelection } from "../../state/use-thread-selection";
 import { AppStackSheetFrame } from "./AppStackSheetFrame";
-import {
-  APP_STACK_TONE_DOT_CLASS,
-  appStackLifecycle,
-  appStackStatusLabel,
-  appStackTone,
-} from "./appStackPresentation";
+import { APP_STACK_TONE_DOT_CLASS } from "./appStackPresentation";
 import { type AppStackActions, useAppStackActions } from "./useAppStackActions";
 import {
   threadAppStackPath,

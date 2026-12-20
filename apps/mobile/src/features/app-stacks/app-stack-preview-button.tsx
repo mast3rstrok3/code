@@ -1,10 +1,11 @@
+import { appStackTone } from "@t3tools/client-runtime/app-stack-presentation";
 import type { AppStackStatus } from "@t3tools/contracts";
 import { Pressable, View } from "react-native";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText } from "../../components/ui/AppText";
 import { cn } from "../../lib/cn";
-import { APP_STACK_TONE_DOT_CLASS, appStackTone } from "./appStackPresentation";
+import { APP_STACK_TONE_DOT_CLASS } from "./appStackPresentation";
 
 /** The thread's App Stack in the floating control, beside the device and browser previews. */
 export function AppStackPreviewButton(props: {

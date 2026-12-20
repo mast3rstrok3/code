@@ -4,6 +4,7 @@ import {
   displayStackName,
   normalizeStackWorktreePath,
 } from "@t3tools/client-runtime/app-stack-logs";
+import { appStackStatusLabel, appStackTone } from "@t3tools/client-runtime/app-stack-presentation";
 import {
   isProtectedAppStack,
   orderAppStacksForPanel,
@@ -25,11 +26,7 @@ import { appStackEnvironment } from "../../state/appStacks";
 import { useEnvironmentQuery } from "../../state/query";
 import { useThreadSelection } from "../../state/use-thread-selection";
 import { AppStackSheetFrame } from "./AppStackSheetFrame";
-import {
-  APP_STACK_TONE_DOT_CLASS,
-  appStackStatusLabel,
-  appStackTone,
-} from "./appStackPresentation";
+import { APP_STACK_TONE_DOT_CLASS } from "./appStackPresentation";
 import { useAppStackActions } from "./useAppStackActions";
 import { threadAppStackPath, useAppStackBackend, useAppStackRefresh } from "./useAppStackQueries";
 
