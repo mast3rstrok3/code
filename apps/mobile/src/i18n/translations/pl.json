@@ -256,6 +256,11 @@
   "4254e3d054697333": ["Następny reset ", ["time"]],
   "d476966d0432c477": ["Reset ", ["time"]],
   "d4111b58decfa721": "Czas resetu niedostępny",
+  "21b79bccbc078721": "App Stacki są wyłączone",
+  "c1e395a9b632a680": "W tym środowisku nie skonfigurowano kontrolera App Stack.",
+  "dec3eb9f59951c23": "Brak App Stacków",
+  "deffa72ffa2c9c9e": "Brak stacków o tym statusie",
+  "7d22c06e2f21088b": "Wybierz inny filtr, aby zobaczyć pozostałe.",
   "7f259835c8818a22": "Wpisz adres URL",
   "f2c28d57ce1b0bae": "Obraz w obrazie jest niedostępny",
   "3e2baa73d40b4fe6": "Nie udało się otworzyć tego adresu",
@@ -311,6 +316,18 @@
     ". Uruchom tam serwer, a następnie spróbuj ponownie."
   ],
   "54aa046892677e0e": "Spróbuj ponownie",
+  "27e241e0d992a87f": "Wszystkie App Stacki",
+  "c10221d3cb60d4ae": "Wszystkie stacki w tym środowisku",
+  "763d223d3cd05542": "Brak App Stacka",
+  "ba13f5c8d1923f95": "Ten wątek nie ma worktree do wdrożenia.",
+  "c5b27553289efcf5": ["Nic nie wdrożono dla ", ["path"], "."],
+  "de3acc302f584198": "Wybierz worktree, wariant i aplikacje",
+  "e141d98e38752864": "Przestrzeń nazw oczekuje",
+  "19b29595303016cd": ["Zestaw: ", ["apps"]],
+  "6fdfe1d3a4f5c742": "Podgląd",
+  "e23a337ce7f03a2c": "Otwórz w przeglądarce systemowej",
+  "0381b539240b9aa1": "Kopiuj hasło testowe",
+  "9372670b47fb260d": "Hasło użytkowników testowych tego stacka, unikalne dla niego",
   "c6e1fb334b55c06c": "Strona prosi o pliki.",
   "30591f7cc1362b53": "Strona prosi o plik.",
   "91eb878d25ed1496": "Choosing files for a page is not available in this app yet.",
@@ -481,6 +498,13 @@
   "774325636ca6ed11": "Ten wątek nie ma aktywnej ścieżki obszaru roboczego.",
   "2bf8727fc8b84460": "Otwieranie pliku...",
   "3ca50086601d8df1": "Skopiuj ścieżkę",
+  "50aeb2beaa76bf3d": "Zarządzanie",
+  "614eaab438c06a8d": "Uruchom ponownie",
+  "034fbfba6f22fde7": "Uruchom",
+  "322bca2933135a48": "Uruchamia ponownie cały zestaw",
+  "eeb76af55b1f895f": "Zatrzymaj",
+  "c1c8a288b6171b19": "Usuwany jako ostatni przy braku pamięci",
+  "c0df202019c4e789": "Logi podów według usług",
   "d3fb0919525e849b": "Ten plik zawiera dane binarne i nie można go wyświetlić jako tekstu.",
   "aba618e6a2fb5f83": "Podgląd ograniczony do pierwszego 1 MB obciętego pliku.",
   "2f88c222a37f8bb1": "Stuknij inny wiersz, aby zaznaczyć zakres",
@@ -744,6 +768,7 @@
   "0cf13c0cce4c25bc": "Uśpione",
   "f8d9f7cd7fdae259": "Dokończone",
   "0a85b907cb9dc873": "Dokończone",
+  "df3f89128d638a1f": "Wybierz stacki do usunięcia",
   "e708e26a76b0d6d4": "Przeciągnij, aby zmienić kolejność, przypiąć lub dokończyć. Zmiany zapisują się po upuszczeniu.",
   "d01cbbcbbb3545c6": "Przenieś w górę",
   "020d18c320e5dd3f": "Przenieś w dół",
@@ -1305,6 +1330,19 @@
   "f0bfc2f4382b2a6c": "Usunąć ten szkic?",
   "06e55e9e27679d55": "Twoje pozostałe komentarze przeglądu zostaną zachowane.",
   "dda0b75fc5854fda": "Usuń",
+  "ad7a8f38e16fde7e": "Usuwa przestrzeń nazw Kubernetes",
+  "904aef91558ad094": "Usługi",
+  "f13a22f3315f4551": "Nie zgłoszono żadnych usług.",
+  "b8a59336caa95f66": "Aplikacje",
+  "d7587c76d0e8d802": "Nie zgłoszono żadnych aplikacji.",
+  "c505637f45050dc1": "Otwórz podgląd",
+  "b59db11faa0ed7ac": "Nie można otworzyć podglądu",
+  "1a6187464a287529": "Nie udało się otworzyć adresu URL podglądu.",
+  "ef953e975a2e6258": ["Zatrzymać ", ["stack"], "?"],
+  "2795f924df1211a6": "Jego usługi pozostaną wyłączone, dopóki nie uruchomisz stacka ponownie.",
+  "849c12a8fb8adf38": ["Usunąć ", ["stack"], "?"],
+  "63863e6231c84ac8": "Spowoduje to usunięcie jego przestrzeni nazw Kubernetes.",
+  "c13a61837611d78c": "To połączenie nie może zarządzać App Stackami.",
   "bac7725617e0f96f": "Edytuj komentarz przeglądu",
   "b0c86e4e8675d6f6": "Napisz opinię o tym wierszu…",
   "04455cce34bd64d6": "Zapisane komentarze są prywatne, dopóki nie wyślesz przeglądu.",
@@ -1750,6 +1788,20 @@
   "8a1f9bbe21d7c3c8": "Wstecz",
   "5eb8c8980296dbfb": "Dalej",
   "78b926809086135f": "Usuwanie…",
+  "8564d7131f013fbb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usuń ", ["count"], " stack"],
+        "few": ["Usuń ", ["count"], " stacki"],
+        "many": ["Usuń ", ["count"], " stacków"],
+        "other": ["Usuń ", ["count"], " stacka"]
+      }
+    ]
+  ],
+  "120eb06b162f0b8e": "Ten wątek",
+  "ec64cbde9ac1123b": "Platforma",
   "7d0b5223ec4c79e0": "Połącz ponownie, aby usunąć tę gałąź.",
   "6c9068d271f17f91": [
     "Usunąć ",
@@ -4055,6 +4107,7 @@
       }
     ]
   ],
+  "ddc347a4ac5a940c": ["App Stack: ", ["status"]],
   "46215f972e430c49": "Gość",
   "6852a074969dc277": "Brak rozmowy",
   "6b6c65f2ed1d5b86": "Poproś agenta o zbadanie repo, uruchomienie polecenia lub kontynuowanie aktywnego wątku.",
@@ -8802,6 +8855,85 @@
   "775c4a4f12684201": "Wymaga Twojego wkładu",
   "7648cd8201317d85": "Nieudane",
   "e906eb9a8052b2c2": "Chroniony",
+  "3bf3cf64ebace7ba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " pod"],
+        "few": [["count"], " pody"],
+        "many": [["count"], " podów"],
+        "other": [["count"], " poda"]
+      }
+    ]
+  ],
+  "c1a6e39cb4073356": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " kontener"],
+        "few": [["count"], " kontenery"],
+        "many": [["count"], " kontenerów"],
+        "other": [["count"], " kontenera"]
+      }
+    ]
+  ],
+  "1b07ba15c088adac": [["count"], " z błędami"],
+  "1021289580aa3697": ["Pobrano o ", ["time"]],
+  "d77897f90e1e6026": "Nie zwrócono żadnych wierszy logu.",
+  "fd8bbadad25831eb": "Żadne logi nie pasują do filtra.",
+  "b4a11877daea39ca": "Żaden kontener nie zwrócił logów.",
+  "91ce35d3e4da2cdf": "Filtruj pody, kontenery, wiersze",
+  "389e5459eca88680": "Kopiuj wszystkie logi",
+  "67affc5384643b2f": "Odśwież logi",
+  "64202eae4241a528": "Ukryj puste kontenery",
+  "8aefaf4985108644": "Automatyczne odświeżanie",
+  "b59f8e4bf277c055": "Co 5 sekund, gdy otwarte",
+  "e1abf5fb9ded95b1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " błąd"],
+        "few": [["count"], " błędy"],
+        "many": [["count"], " błędów"],
+        "other": [["count"], " błędu"]
+      }
+    ]
+  ],
+  "6e616e68c48a5b75": "gotowy",
+  "08b09f205cec968f": "niegotowy",
+  "292c787bd00e99a9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " restart"],
+        "few": [["count"], " restarty"],
+        "many": [["count"], " restartów"],
+        "other": [["count"], " restartu"]
+      }
+    ]
+  ],
+  "58cabd3151a51c43": "Aktywny worktree",
+  "13c3fcdd8ddfee43": "Katalog główny obszaru roboczego",
+  "6d5816ac82eb5dca": "Ścieżka worktree",
+  "afd146b55dc69c1d": "Wariant stacka",
+  "b6f34944072b4c3b": "Dev (hot reload)",
+  "3d709a8d29541b5e": "Prod (kompilacja produkcyjna)",
+  "d16dca962da997fd": "Serwery deweloperskie z hot reload na podmontowanym worktree.",
+  "adbbad1b3b9d4e68": "Buduje obraz produkcyjny z tego worktree i uruchamia go bez montowania źródeł. Nic nie uruchamia go za Ciebie; przebuduj go po każdej zmianie.",
+  "4a6d9410b495181c": ["Aplikacje na ", ["branch"]],
+  "3aeccf8798fe9020": "Zaznaczone aplikacje działają ze swoich worktree na tej gałęzi i komunikują się ze sobą. Niezaznaczone pozostają na stałych kopiach deweloperskich. Niezaznaczone usługi się nie uruchamiają.",
+  "12d9c3a3aff8cb74": "Uruchomienie najpierw tworzy brakujące worktree.",
+  "63363c7ad52dae87": "Tworzenie worktree…",
+  "69534163a54e1eb4": "Tylko utwórz worktree",
+  "4653e080295895b2": "Przestrzeń nazw Kubernetes",
+  "1f128ae15f0d9194": "Zaznacz co najmniej jedną aplikację.",
+  "74d54f2e983d5190": "Każda aplikacja otrzymuje własną przestrzeń nazw.",
+  "a0de872ff410bb10": "Uruchamianie App Stacka…",
+  "24b1f487e7034128": "Uruchom App Stack",
   "9c52068e9de94e44": ["Przestań chronić ", ["stackName"], " przed automatycznym zatrzymaniem"],
   "a4a3640d88b0fda8": "Chroń",
   "7e4946e5708a2b67": ["Chroń ", ["stackName"], " przed automatycznym zatrzymaniem"],
@@ -15809,6 +15941,9 @@
   "c5a1e02fc01225e7": "Opens the App Review's cycles, results, and controls",
   "ecbf13bcf2619fd4": ["Wizard ", ["name"]],
   "5fb95a2bd8a66ed7": "App Stack",
+  "a97d5a5255a75491": "Nowy stack",
+  "37c2650be24fb6a2": "App Stacks",
+  "2b6868ec821c31cb": "Logi",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
   "f738b9b4423e0975": "The agent's end-to-end tests and browser checks"
