@@ -241,6 +241,13 @@ export function GitOverviewScreen(props?: { readonly inspector?: GitOverviewInsp
               onPress={() => openFromInspector(() => navigation.push("ThreadAppStack", threadRef))}
             />
           ) : null}
+          <GroupedRow
+            icon="checkmark.circle"
+            title={m(msg("App Review"))}
+            subtitle={m(msg("The agent's end-to-end tests and browser checks"))}
+            chevron
+            onPress={() => openFromInspector(() => navigation.push("ThreadAppReview", threadRef))}
+          />
         </GroupedSection>
         {worktreePath === null ? null : (
           <GroupedSection key="worktree" title={m(msg("Worktree"))}>

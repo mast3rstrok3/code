@@ -746,6 +746,23 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
   // apps/mobile reaches these from its command palette and the thread row; Nitro has no palette.
   const threadMenuItems = [
     ...activityMenuItems,
+    ...(appStack.enabled
+      ? [
+          {
+            id: "thread-app-stack",
+            title: m(msg("App Stack")),
+            icon: "server.rack",
+            ...(appStackStatus === null ? {} : { subtitle: appStackStatus }),
+            onPress: () => navigation.push("ThreadAppStack", threadRef),
+          },
+        ]
+      : []),
+    {
+      id: "thread-app-review",
+      title: m(msg("App Review")),
+      icon: "checkmark.circle",
+      onPress: () => navigation.push("ThreadAppReview", threadRef),
+    },
     ...(hasDevin && editorCwd !== null
       ? [
           {
@@ -778,17 +795,6 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
               msg`${plural({ count: linkedPullRequests }, { other: part`${{ count: linkedPullRequests }} linked` })}`,
             ),
             onPress: () => navigation.push("ThreadPullRequests", threadRef),
-          },
-        ]
-      : []),
-    ...(appStack.enabled
-      ? [
-          {
-            id: "thread-app-stack",
-            title: m(msg("App Stack")),
-            icon: "server.rack",
-            ...(appStackStatus === null ? {} : { subtitle: appStackStatus }),
-            onPress: () => navigation.push("ThreadAppStack", threadRef),
           },
         ]
       : []),

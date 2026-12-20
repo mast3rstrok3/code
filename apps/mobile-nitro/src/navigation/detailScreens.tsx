@@ -1,6 +1,9 @@
 import { msg } from "gt-i18n";
 import { createStackNavigator } from "nitro-ui-navigation";
 
+import { AppReviewReplayScreen } from "../features/app-review/AppReviewReplayScreen.tsx";
+import { ThreadAppReviewDocumentScreen } from "../features/app-review/ThreadAppReviewDocumentScreen.tsx";
+import { ThreadAppReviewScreen } from "../features/app-review/ThreadAppReviewScreen.tsx";
 import { AppStackListScreen } from "../features/app-stacks/AppStackListScreen.tsx";
 import { AppStackLogsScreen } from "../features/app-stacks/AppStackLogsScreen.tsx";
 import { AppStackNewScreen } from "../features/app-stacks/AppStackNewScreen.tsx";
@@ -191,6 +194,21 @@ export function detailScreens(m: MessageResolver) {
         name="ThreadReview"
         component={SideSafeThreadReview}
         options={{ title: m(msg({ context: "screen title, thread code review" })`Review`) }}
+      />
+      <DetailStack.Screen
+        name="ThreadAppReview"
+        component={ThreadAppReviewScreen}
+        options={{ title: m(msg("App Review")) }}
+      />
+      <DetailStack.Screen
+        name="ThreadAppReviewDocument"
+        component={ThreadAppReviewDocumentScreen}
+        options={{ title: m(msg("App Review")) }}
+      />
+      <DetailStack.Screen
+        name="AppReviewReplay"
+        component={AppReviewReplayScreen}
+        options={({ route }) => ({ title: route.params.title })}
       />
       <DetailStack.Screen
         name="HtmlRender"
