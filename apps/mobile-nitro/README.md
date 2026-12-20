@@ -12,7 +12,9 @@ comments; usage (cost, tokens and limits); agent notifications through T3 Connec
 (`t3nitro-dev://` for Debug) to the RN app's paths that have a screen here; and the RN app's Settings
 list, minus pages that need native work (keyboard, language). Layout follows `apps/mobile`, and the
 colors come from its generated theme. App preferences (theme, follow-up, project grouping) live in `preferences.json` in the
-cache directory, since the RN app keeps them outside client-runtime too.
+cache directory, since the RN app keeps them outside client-runtime too. A thread also starts and
+manages its worktree's App Stack, with pod logs and every stack of the environment, where the
+environment has a controller.
 
 Native modules in `Modules/`:
 
