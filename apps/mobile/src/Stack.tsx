@@ -82,6 +82,7 @@ import { AppReviewReplayScreen } from "./features/app-review/AppReviewReplayScre
 import { AppReviewSheet } from "./features/app-review/AppReviewSheet";
 import { AppStackListSheet } from "./features/app-stacks/AppStackListSheet";
 import { AppStackLogsScreen } from "./features/app-stacks/AppStackLogsScreen";
+import { AppStackNewSheet } from "./features/app-stacks/AppStackNewSheet";
 import { AppStackSheet } from "./features/app-stacks/AppStackSheet";
 import { ThreadQueueSheet } from "./features/threads/ThreadQueueControl";
 import {
@@ -922,6 +923,15 @@ const RootStackConfig = createWorkspaceStackNavigator({
       screen: AppStackListSheet,
       linking: `${THREAD_LINKING_PREFIX}/app-stacks`,
       options: { ...sheetRoute({ header: "none", detent: 0.92 }), sheetAllowedDetents: [0.92] },
+    }),
+    ThreadAppStackNew: createNativeStackScreen({
+      screen: AppStackNewSheet,
+      linking: `${THREAD_LINKING_PREFIX}/app-stack/new`,
+      options:
+        // Its text fields need the keyboard, which an Android formSheet cannot host.
+        Platform.OS === "android"
+          ? sheetRoute({ header: "none", detent: 0.92, android: "card" })
+          : { ...sheetRoute({ header: "none", detent: 0.92 }), sheetAllowedDetents: [0.92] },
     }),
     ThreadAppStackLogs: createNativeStackScreen({
       screen: AppStackLogsScreen,

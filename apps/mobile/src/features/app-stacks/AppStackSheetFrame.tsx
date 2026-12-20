@@ -24,7 +24,8 @@ export interface AppStackHeaderAction {
 /**
  * The App Stack sheets share the thread sheets' chrome: a formSheet never
  * renders a stack header on iOS, so the header comes from a nested native
- * stack inside the sheet; Android embeds its sheet header.
+ * stack inside the sheet; Android draws its app bar, which makes room for the status bar on the
+ * routes that are full-screen cards there.
  */
 export function AppStackSheetFrame(props: {
   readonly screenId: string;
@@ -84,7 +85,6 @@ export function AppStackSheetFrame(props: {
     <View collapsable={false} className="flex-1 bg-sheet">
       <NativeStackScreenOptions options={{ sheetCornerRadius: 28 }} />
       <AppBar
-        sheet
         title={props.title}
         subtitle={props.subtitle}
         onBack={() => navigation.goBack()}

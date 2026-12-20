@@ -34,6 +34,7 @@ const LISTED_OVERLAY_ROUTES: ReadonlySet<string> = new Set([
   "ThreadAppReviewDocument",
   "ThreadAppStack",
   "ThreadAppStackLogs",
+  "ThreadAppStackNew",
   "ThreadAppStacks",
   "ThreadBackgroundWork",
   "ThreadGuestShare",
