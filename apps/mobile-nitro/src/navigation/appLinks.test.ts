@@ -112,6 +112,12 @@ describe("parseAppLink", () => {
       environmentId: "env-1",
       threadId: "thread-1",
     });
+    expect(parseAppLink("t3nitro://threads/env-1/thread-1/app-stack/logs/stack-1")).toEqual({
+      kind: "thread-app-stack-logs",
+      environmentId: "env-1",
+      threadId: "thread-1",
+      stackId: "stack-1",
+    });
     expect(parseAppLink("t3nitro://threads/env-1/thread-1/git/branches")).toEqual({
       kind: "thread-git-branches",
       environmentId: "env-1",

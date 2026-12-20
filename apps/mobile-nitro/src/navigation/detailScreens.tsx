@@ -1,6 +1,10 @@
 import { msg } from "gt-i18n";
 import { createStackNavigator } from "nitro-ui-navigation";
 
+import { AppStackListScreen } from "../features/app-stacks/AppStackListScreen.tsx";
+import { AppStackLogsScreen } from "../features/app-stacks/AppStackLogsScreen.tsx";
+import { AppStackNewScreen } from "../features/app-stacks/AppStackNewScreen.tsx";
+import { AppStackScreen } from "../features/app-stacks/AppStackScreen.tsx";
 import { BrowserPreviewScreen } from "../features/browser/BrowserPreviewScreen.tsx";
 import { LocalPreviewScreen } from "../features/browser/LocalPreviewScreen.tsx";
 import { DevicePreviewScreen } from "../features/devices/DevicePreviewScreen.tsx";
@@ -264,6 +268,26 @@ export function detailScreens(m: MessageResolver) {
         name="GitConfirm"
         component={GitConfirmScreen}
         options={{ title: m(msg("Confirm action")) }}
+      />
+      <DetailStack.Screen
+        name="ThreadAppStack"
+        component={AppStackScreen}
+        options={{ title: m(msg("App Stack")) }}
+      />
+      <DetailStack.Screen
+        name="ThreadAppStackNew"
+        component={AppStackNewScreen}
+        options={{ title: m(msg("New Stack")) }}
+      />
+      <DetailStack.Screen
+        name="ThreadAppStacks"
+        component={AppStackListScreen}
+        options={{ title: m(msg("App Stacks")) }}
+      />
+      <DetailStack.Screen
+        name="ThreadAppStackLogs"
+        component={AppStackLogsScreen}
+        options={{ title: m(msg({ context: "App Stack pod logs" })`Logs`) }}
       />
       <DetailStack.Screen
         name="ThreadAgents"

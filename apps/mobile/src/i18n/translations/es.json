@@ -503,6 +503,11 @@
     ]
   ],
   "d4111b58decfa721": "Hora de restablecimiento no disponible",
+  "21b79bccbc078721": "Los App Stacks están desactivados",
+  "c1e395a9b632a680": "Este entorno no tiene configurado ningún controlador de App Stack.",
+  "dec3eb9f59951c23": "No hay App Stacks",
+  "deffa72ffa2c9c9e": "No hay stacks con este estado",
+  "7d22c06e2f21088b": "Elige otro filtro para ver el resto.",
   "7f259835c8818a22": "Introduce una URL",
   "f2c28d57ce1b0bae": "Imagen en imagen no está disponible",
   "3e2baa73d40b4fe6": "No se pudo abrir esta dirección",
@@ -615,6 +620,29 @@
     ". Inicia el servidor allí y vuelve a intentarlo."
   ],
   "54aa046892677e0e": "Volver a intentar",
+  "27e241e0d992a87f": "Todos los App Stacks",
+  "c10221d3cb60d4ae": "Todos los stacks de este entorno",
+  "763d223d3cd05542": "Sin App Stack",
+  "ba13f5c8d1923f95": "Este hilo no tiene ningún worktree que desplegar.",
+  "c5b27553289efcf5": [
+    "No hay nada desplegado para ",
+    [
+      "path"
+    ],
+    "."
+  ],
+  "de3acc302f584198": "Elige el worktree, la variante y las apps",
+  "e141d98e38752864": "Namespace pendiente",
+  "19b29595303016cd": [
+    "Conjunto: ",
+    [
+      "apps"
+    ]
+  ],
+  "6fdfe1d3a4f5c742": "Vista previa",
+  "e23a337ce7f03a2c": "Abrir en el navegador del sistema",
+  "0381b539240b9aa1": "Copiar contraseña de prueba",
+  "9372670b47fb260d": "Contraseña de los usuarios de prueba de este stack, exclusiva de este stack",
   "c6e1fb334b55c06c": "La página pide archivos.",
   "30591f7cc1362b53": "La página pide un archivo.",
   "91eb878d25ed1496": "Elegir archivos para una página aún no está disponible en esta app.",
@@ -862,6 +890,13 @@
   "774325636ca6ed11": "Este hilo no tiene una ruta de espacio de trabajo activa.",
   "2bf8727fc8b84460": "Abriendo archivo...",
   "3ca50086601d8df1": "Copiar ruta",
+  "50aeb2beaa76bf3d": "Administrar",
+  "614eaab438c06a8d": "Reiniciar",
+  "034fbfba6f22fde7": "Iniciar",
+  "322bca2933135a48": "Vuelve a iniciar todo el conjunto",
+  "eeb76af55b1f895f": "Detener",
+  "c1c8a288b6171b19": "Se descarta el último cuando falta memoria",
+  "c0df202019c4e789": "Registros de pods por servicio",
   "d3fb0919525e849b": "Este archivo contiene datos binarios y no se puede mostrar como texto.",
   "aba618e6a2fb5f83": "La vista previa se limita al primer MB de un archivo truncado.",
   "2f88c222a37f8bb1": "Toca otra línea para seleccionar un rango",
@@ -1233,6 +1268,7 @@
   "0cf13c0cce4c25bc": "Pospuestos",
   "f8d9f7cd7fdae259": "Resueltos",
   "0a85b907cb9dc873": "Terminado",
+  "df3f89128d638a1f": "Seleccionar stacks para eliminar",
   "e708e26a76b0d6d4": "Arrastra para reordenar, fijar o resolver. Los cambios se guardan al soltar.",
   "d01cbbcbbb3545c6": "Subir",
   "020d18c320e5dd3f": "Bajar",
@@ -2123,6 +2159,31 @@
   "f0bfc2f4382b2a6c": "¿Eliminar este borrador?",
   "06e55e9e27679d55": "Se conservarán tus demás comentarios de revisión.",
   "dda0b75fc5854fda": "Eliminar",
+  "ad7a8f38e16fde7e": "Elimina el namespace de Kubernetes",
+  "904aef91558ad094": "Servicios",
+  "f13a22f3315f4551": "No se informó de ningún servicio.",
+  "b8a59336caa95f66": "Apps",
+  "d7587c76d0e8d802": "No se informó de ninguna app.",
+  "c505637f45050dc1": "Abrir vista previa",
+  "b59db11faa0ed7ac": "No se puede abrir la vista previa",
+  "1a6187464a287529": "No se pudo abrir la URL de la vista previa.",
+  "ef953e975a2e6258": [
+    "¿Detener ",
+    [
+      "stack"
+    ],
+    "?"
+  ],
+  "2795f924df1211a6": "Sus servicios se apagan hasta que vuelvas a iniciar el stack.",
+  "849c12a8fb8adf38": [
+    "¿Eliminar ",
+    [
+      "stack"
+    ],
+    "?"
+  ],
+  "63863e6231c84ac8": "Esto elimina su namespace de Kubernetes.",
+  "c13a61837611d78c": "Esta conexión no puede administrar App Stacks.",
   "bac7725617e0f96f": "Editar comentario de revisión",
   "b0c86e4e8675d6f6": "Escribe tus comentarios sobre esta línea…",
   "04455cce34bd64d6": "Los comentarios guardados son privados hasta que envíes tu revisión.",
@@ -2749,6 +2810,30 @@
   "8a1f9bbe21d7c3c8": "Anterior",
   "5eb8c8980296dbfb": "Siguiente",
   "78b926809086135f": "Eliminando…",
+  "8564d7131f013fbb": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Eliminar ",
+          [
+            "count"
+          ],
+          " stack"
+        ],
+        "other": [
+          "Eliminar ",
+          [
+            "count"
+          ],
+          " stacks"
+        ]
+      }
+    ]
+  ],
+  "120eb06b162f0b8e": "Este hilo",
+  "ec64cbde9ac1123b": "Plataforma",
   "7d0b5223ec4c79e0": "Vuelve a conectarte para eliminar esta rama.",
   "6c9068d271f17f91": [
     "¿Eliminar ",
@@ -6436,6 +6521,12 @@
           " pestañas del navegador"
         ]
       }
+    ]
+  ],
+  "ddc347a4ac5a940c": [
+    "App Stack: ",
+    [
+      "status"
     ]
   ],
   "46215f972e430c49": "Invitado",
@@ -14898,6 +14989,132 @@
   "775c4a4f12684201": "Necesita tu respuesta",
   "7648cd8201317d85": "Falló",
   "e906eb9a8052b2c2": "Protegido",
+  "3bf3cf64ebace7ba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " pod"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " pods"
+        ]
+      }
+    ]
+  ],
+  "c1a6e39cb4073356": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " contenedor"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " contenedores"
+        ]
+      }
+    ]
+  ],
+  "1b07ba15c088adac": [
+    [
+      "count"
+    ],
+    " con errores"
+  ],
+  "1021289580aa3697": [
+    "Obtenido a las ",
+    [
+      "time"
+    ]
+  ],
+  "d77897f90e1e6026": "No se devolvieron líneas de registro.",
+  "fd8bbadad25831eb": "Ningún registro coincide con el filtro.",
+  "b4a11877daea39ca": "Ningún contenedor devolvió registros.",
+  "91ce35d3e4da2cdf": "Filtrar pods, contenedores, líneas",
+  "389e5459eca88680": "Copiar todos los registros",
+  "67affc5384643b2f": "Actualizar registros",
+  "64202eae4241a528": "Ocultar contenedores vacíos",
+  "8aefaf4985108644": "Actualización automática",
+  "b59f8e4bf277c055": "Cada 5 segundos mientras está abierto",
+  "e1abf5fb9ded95b1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " error"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " errores"
+        ]
+      }
+    ]
+  ],
+  "6e616e68c48a5b75": "listo",
+  "08b09f205cec968f": "no listo",
+  "292c787bd00e99a9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " reinicio"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " reinicios"
+        ]
+      }
+    ]
+  ],
+  "58cabd3151a51c43": "Worktree activo",
+  "13c3fcdd8ddfee43": "Raíz del espacio de trabajo",
+  "6d5816ac82eb5dca": "Ruta del worktree",
+  "afd146b55dc69c1d": "Variante del stack",
+  "b6f34944072b4c3b": "Dev (recarga en caliente)",
+  "3d709a8d29541b5e": "Prod (compilación de producción)",
+  "d16dca962da997fd": "Servidores de desarrollo con recarga en caliente sobre el worktree montado.",
+  "adbbad1b3b9d4e68": "Compila la imagen de producción desde este worktree y la ejecuta sin montar el código. Nada la inicia por ti; vuelve a compilar tras cada cambio.",
+  "4a6d9410b495181c": [
+    "Apps en ",
+    [
+      "branch"
+    ]
+  ],
+  "3aeccf8798fe9020": "Las apps marcadas se ejecutan desde sus worktrees en esta rama y se comunican entre sí. Las no marcadas siguen en sus copias de desarrollo permanentes. Los servicios no marcados no se inician.",
+  "12d9c3a3aff8cb74": "Al iniciar, primero se crean los worktrees que faltan.",
+  "63363c7ad52dae87": "Creando worktrees…",
+  "69534163a54e1eb4": "Solo crear worktrees",
+  "4653e080295895b2": "Namespace de Kubernetes",
+  "1f128ae15f0d9194": "Marca al menos una app.",
+  "74d54f2e983d5190": "Cada app recibe su propio namespace.",
+  "a0de872ff410bb10": "Iniciando App Stack…",
+  "24b1f487e7034128": "Iniciar App Stack",
   "9c52068e9de94e44": [
     "Dejar de proteger ",
     [
@@ -19680,67 +19897,6 @@
   "25d449961765212f": "No se pudieron leer los permisos de notificaciones.",
   "e2609c7786505d7f": "No se pudieron solicitar los permisos de notificaciones.",
   "6a23e2b2e563f467": "Alertas de agentes",
-  "20a67a2ae5d35ef0": "No se puede abrir",
-  "6d0960c60a8b8a90": "No se pudo abrir el enlace.",
-  "7312e1971df74f8b": "Pruebas de extremo a extremo",
-  "bd28d017032ec6e0": "Este comando no grabó ninguna prueba.",
-  "acc04772ead4f446": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " prueba grabada"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " pruebas grabadas"
-        ]
-      }
-    ]
-  ],
-  "3f73b48511e55c39": [
-    "Reproducir la grabación de ",
-    [
-      "test"
-    ]
-  ],
-  "6e3adc70f6c3c1c9": "Veredicto",
-  "388e7f6b4d6b43b3": [
-    [
-      "verdict",
-      "select",
-      {
-        "failed": "Veredicto: fallido",
-        "other": "Veredicto: pendiente",
-        "passed": "Veredicto: aprobado"
-      }
-    ]
-  ],
-  "acc49937d741f501": "El documento de la revisión está pendiente.",
-  "fbcc40cf723ae6f8": "Comprobaciones",
-  "5e52096e3f6b9c35": "No se registró ninguna comprobación.",
-  "cadb212d8da8226c": "Hallazgos",
-  "adea295579b40a8a": "No se registró ningún hallazgo.",
-  "691f24b100de0a4f": [
-    "Evidencia: ",
-    [
-      "evidence"
-    ]
-  ],
-  "0ad620a0896427ae": "Preguntas",
-  "55386518d785f65e": "Ninguna.",
-  "14d9708c9aa5e023": "Próximos pasos",
-  "0c43bcfe77fdcb90": "Abre la repetición del ejecutor de pruebas en el navegador",
-  "0da9519a8485f42d": "Reproducir repetición",
-  "b17154422fa11636": "Abrir la repetición web",
-  "0ab8f7020466374f": "Grabación",
-  "69ec1271f1d3fabd": "Reproducir grabación",
   "8483b7ab8af1d10a": "Opciones de hilos archivados",
   "28c0be74dd5fad3b": "Actualizar hilos archivados",
   "ef5fd3138f95f318": "No se pudieron cargar todos los archivados",
@@ -25527,8 +25683,73 @@
     ]
   ],
   "5fb95a2bd8a66ed7": "App Stack",
+  "a97d5a5255a75491": "Nuevo stack",
+  "37c2650be24fb6a2": "App Stacks",
+  "2b6868ec821c31cb": "Registros",
   "ceed10b186f6033d": "Deploy this worktree as a preview stack",
   "419fb8616e5a05f5": "App Review",
+  "f738b9b4423e0975": "Las pruebas de extremo a extremo y las comprobaciones en el navegador del agente",
+  "20a67a2ae5d35ef0": "No se puede abrir",
+  "6d0960c60a8b8a90": "No se pudo abrir el enlace.",
+  "7312e1971df74f8b": "Pruebas de extremo a extremo",
+  "bd28d017032ec6e0": "Este comando no grabó ninguna prueba.",
+  "acc04772ead4f446": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " prueba grabada"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " pruebas grabadas"
+        ]
+      }
+    ]
+  ],
+  "3f73b48511e55c39": [
+    "Reproducir la grabación de ",
+    [
+      "test"
+    ]
+  ],
+  "6e3adc70f6c3c1c9": "Veredicto",
+  "388e7f6b4d6b43b3": [
+    [
+      "verdict",
+      "select",
+      {
+        "failed": "Veredicto: fallido",
+        "other": "Veredicto: pendiente",
+        "passed": "Veredicto: aprobado"
+      }
+    ]
+  ],
+  "acc49937d741f501": "El documento de la revisión está pendiente.",
+  "fbcc40cf723ae6f8": "Comprobaciones",
+  "5e52096e3f6b9c35": "No se registró ninguna comprobación.",
+  "cadb212d8da8226c": "Hallazgos",
+  "adea295579b40a8a": "No se registró ningún hallazgo.",
+  "691f24b100de0a4f": [
+    "Evidencia: ",
+    [
+      "evidence"
+    ]
+  ],
+  "0ad620a0896427ae": "Preguntas",
+  "55386518d785f65e": "Ninguna.",
+  "14d9708c9aa5e023": "Próximos pasos",
+  "0c43bcfe77fdcb90": "Abre la repetición del ejecutor de pruebas en el navegador",
+  "0da9519a8485f42d": "Reproducir repetición",
+  "b17154422fa11636": "Abrir la repetición web",
+  "0ab8f7020466374f": "Grabación",
+  "69ec1271f1d3fabd": "Reproducir grabación",
   "0565e4a30156d0b1": "Grabación en curso…",
   "8b11be524a8fc974": "La grabación falló.",
   "ea3dc0a459644650": "Aún no hay ninguna grabación.",
@@ -25594,7 +25815,6 @@
   "7e56db4b6d2c9d31": "Grave",
   "3dad3497afcf06d8": "Leve",
   "3d4254848d754189": "Nota",
-  "f738b9b4423e0975": "Las pruebas de extremo a extremo y las comprobaciones en el navegador del agente",
   "fb523025f63be451": "Seleccionar todo",
   "90994366e9e3bf18": "Eliminar",
   "89ece225c8f91361": [
@@ -25603,14 +25823,11 @@
       "count"
     ]
   ],
-  "df3f89128d638a1f": "Seleccionar stacks para eliminar",
-  "37c2650be24fb6a2": "App Stacks",
   "d60848a703020f53": "Terminar la selección",
   "74ae42184a1933be": "Nuevo stack",
   "0a530206abbcfb75": "Los App Stacks están desactivados en este entorno.",
   "a3f8870101db7e2e": "Ningún stack coincide con este filtro.",
   "fcc8886bf5454296": "No hay App Stacks.",
-  "120eb06b162f0b8e": "Este hilo",
   "117f303894286567": [
     "Bundle ",
     [
@@ -25626,56 +25843,6 @@
   ],
   "cd80a4e010ce788f": "Filtrar registros",
   "c985d6ead1f96217": "Borrar el filtro de registros",
-  "91ce35d3e4da2cdf": "Filtrar pods, contenedores, líneas",
-  "64202eae4241a528": "Ocultar contenedores vacíos",
-  "8aefaf4985108644": "Actualización automática",
-  "b59f8e4bf277c055": "Cada 5 segundos mientras está abierto",
-  "3bf3cf64ebace7ba": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " pod"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " pods"
-        ]
-      }
-    ]
-  ],
-  "c1a6e39cb4073356": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " contenedor"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " contenedores"
-        ]
-      }
-    ]
-  ],
-  "1b07ba15c088adac": [
-    [
-      "count"
-    ],
-    " con errores"
-  ],
   "3ad9fe574cf15d05": [
     "obtenido a las ",
     [
@@ -25683,30 +25850,6 @@
     ]
   ],
   "f218a4bf235df3e1": "Pods y registros",
-  "389e5459eca88680": "Copiar todos los registros",
-  "67affc5384643b2f": "Actualizar registros",
-  "fd8bbadad25831eb": "Ningún registro coincide con el filtro.",
-  "b4a11877daea39ca": "Ningún contenedor devolvió registros.",
-  "e1abf5fb9ded95b1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " error"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " errores"
-        ]
-      }
-    ]
-  ],
   "2c9fd4d4cf5658b6": [
     [
       "count",
@@ -25737,26 +25880,6 @@
   ],
   "b574f48cd62f7490": "listo",
   "164cdb9b123e8e95": "no listo",
-  "292c787bd00e99a9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " reinicio"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " reinicios"
-        ]
-      }
-    ]
-  ],
   "9d8db7ada8ef5415": [
     "Abrir la vista previa de ",
     [
@@ -25773,32 +25896,10 @@
       "containerName"
     ]
   ],
-  "d77897f90e1e6026": "No se devolvieron líneas de registro.",
   "b0da9554d51e1f9e": "Worktree del hilo",
-  "13c3fcdd8ddfee43": "Raíz del espacio de trabajo",
   "340148e17dd889c4": "Introduce la ruta de un worktree.",
   "bf6c133c7a647109": "Buscando las apps de este worktree…",
-  "1f128ae15f0d9194": "Marca al menos una app.",
-  "74d54f2e983d5190": "Cada app recibe su propio namespace.",
-  "21b79bccbc078721": "Los App Stacks están desactivados",
-  "c1e395a9b632a680": "Este entorno no tiene configurado ningún controlador de App Stack.",
-  "6d5816ac82eb5dca": "Ruta del worktree",
   "aab3974477109d0e": "Variante",
-  "b6f34944072b4c3b": "Dev (recarga en caliente)",
-  "d16dca962da997fd": "Servidores de desarrollo con recarga en caliente sobre el worktree montado.",
-  "3d709a8d29541b5e": "Prod (compilación de producción)",
-  "adbbad1b3b9d4e68": "Compila la imagen de producción desde este worktree y la ejecuta sin montar el código. Nada la inicia por ti; vuelve a compilar tras cada cambio.",
-  "12d9c3a3aff8cb74": "Al iniciar, primero se crean los worktrees que faltan.",
-  "69534163a54e1eb4": "Solo crear worktrees",
-  "4653e080295895b2": "Namespace de Kubernetes",
-  "034fbfba6f22fde7": "Iniciar",
-  "4a6d9410b495181c": [
-    "Apps en ",
-    [
-      "branch"
-    ]
-  ],
-  "3aeccf8798fe9020": "Las apps marcadas se ejecutan desde sus worktrees en esta rama y se comunican entre sí. Las no marcadas siguen en sus copias de desarrollo permanentes. Los servicios no marcados no se inician.",
   "134e9868b1a3e86d": [
     "Servicios de ",
     [
@@ -25826,8 +25927,6 @@
   "f9acc25e569544c1": "Una app necesita al menos un servicio",
   "f2603efb9f52d369": "Abrir la app en ejecución",
   "c930e31a84c40785": "Actualizar App Stack",
-  "763d223d3cd05542": "Sin App Stack",
-  "ba13f5c8d1923f95": "Este hilo no tiene ningún worktree que desplegar.",
   "097e4d0c06db38cf": [
     "No hay nada desplegado para ",
     [
@@ -25835,12 +25934,8 @@
     ],
     "."
   ],
-  "24b1f487e7034128": "Iniciar App Stack",
   "5e62dd9bf1be96d7": "Personalizar…",
   "f5b7fcd9d818cd33": "Elegir la variante, las apps, los servicios y el namespace",
-  "27e241e0d992a87f": "Todos los App Stacks",
-  "c10221d3cb60d4ae": "Todos los stacks de este entorno",
-  "e141d98e38752864": "Namespace pendiente",
   "330fd3dd67452c55": "Vista previa",
   "7e2cbdc213386be7": [
     "Abrir ",
@@ -25848,26 +25943,17 @@
       "serviceName"
     ]
   ],
-  "e23a337ce7f03a2c": "Abrir en el navegador del sistema",
   "86a99c2fdac34df7": "Gestionar",
-  "322bca2933135a48": "Vuelve a iniciar todo el conjunto",
-  "614eaab438c06a8d": "Reiniciar",
-  "eeb76af55b1f895f": "Detener",
   "de4f3933706ef9ba": "Protegido",
-  "c1c8a288b6171b19": "Se descarta el último cuando falta memoria",
   "063d715c04ab1987": "Estado, reinicios y registros por servicio",
-  "ad7a8f38e16fde7e": "Elimina el namespace de Kubernetes",
   "47ccc706fbdc2119": "También en este worktree",
   "5ab4a9b8b9629e91": "Stack de producción",
   "90d282cda4f8cbd9": "Stack de desarrollo",
   "51f6b6f240072a14": "Otro worktree u otra variante",
   "c73413184f58c7cb": "Contraseña de prueba copiada",
-  "0381b539240b9aa1": "Copiar contraseña de prueba",
   "f68fcf0a707d8432": "Para los usuarios de prueba de este stack; exclusiva de este stack",
   "846d65b7edc5677a": "Servicios",
-  "f13a22f3315f4551": "No se informó de ningún servicio.",
   "62d108a1c0910cf0": "Apps",
-  "d7587c76d0e8d802": "No se informó de ninguna app.",
   "569bd1aa5f459896": [
     "App Stack: ",
     [
@@ -25875,7 +25961,6 @@
     ]
   ],
   "dd645b25c5365eab": "Abre el App Stack de este hilo",
-  "c13a61837611d78c": "Esta conexión no puede administrar App Stacks.",
   "a03ebf6faf61b96c": "La acción de App Stack ha fallado.",
   "bae396b67f93eda9": [
     "¿Detener ",
@@ -25884,7 +25969,6 @@
     ],
     "?"
   ],
-  "2795f924df1211a6": "Sus servicios se apagan hasta que vuelvas a iniciar el stack.",
   "92e55c57575ec979": "Se interrumpió la eliminación.",
   "2c4d55544ae97ffb": [
     "¿Eliminar ",
@@ -25892,8 +25976,5 @@
       "stackName"
     ],
     "?"
-  ],
-  "63863e6231c84ac8": "Esto elimina su namespace de Kubernetes.",
-  "b59db11faa0ed7ac": "No se puede abrir la vista previa",
-  "1a6187464a287529": "No se pudo abrir la URL de la vista previa."
+  ]
 }
