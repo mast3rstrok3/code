@@ -60,6 +60,8 @@ export type ThreadGitMenuProps = {
   readonly onOpenFilesInspector?: () => void;
   readonly onOpenGitInspector?: () => void;
   readonly onMergeBack?: () => void;
+  readonly onOpenAppStack?: () => void;
+  readonly onOpenAppReview?: () => void;
   readonly onPull: () => Promise<void>;
   readonly onRunAction: (input: GitActionRequestInput) => Promise<GitRunStackedActionResult | null>;
 };
@@ -424,6 +426,26 @@ export function useThreadGitMenuDefinition(props: ThreadGitMenuProps): AppBarMen
               icon: PullRequestGlyph.merged,
               subtitle: gt`Bring this thread's latest turn into its source`,
               onPress: props.onMergeBack,
+            },
+          ]
+        : []),
+      ...(props.onOpenAppStack
+        ? [
+            {
+              id: "thread-app-stack",
+              title: gt`App Stack`,
+              icon: "server.rack",
+              onPress: props.onOpenAppStack,
+            },
+          ]
+        : []),
+      ...(props.onOpenAppReview
+        ? [
+            {
+              id: "thread-app-review",
+              title: gt`App Review`,
+              icon: "checkmark.circle",
+              onPress: props.onOpenAppReview,
             },
           ]
         : []),
