@@ -4,7 +4,6 @@ import {
   resolveCurrentStackPath,
 } from "@t3tools/client-runtime/app-stack-logs";
 import { isTransitioningAppStackStatus } from "@t3tools/client-runtime/app-stack-panel";
-import { showThreadAppStackChip } from "@t3tools/client-runtime/app-stack-presentation";
 import {
   type AppStackStartDraft,
   resolveAppStackStart,
@@ -101,14 +100,11 @@ export function useThreadAppStackTarget(threadRef: ScopedThreadRef) {
 export interface ThreadAppStackSummary {
   readonly enabled: boolean;
   readonly status: AppStackStatus | null;
-  readonly showChip: boolean;
 }
 
-const NO_SUMMARY: ThreadAppStackSummary = { enabled: false, status: null, showChip: false };
+const NO_SUMMARY: ThreadAppStackSummary = { enabled: false, status: null };
 const sameSummary = (left: ThreadAppStackSummary, right: ThreadAppStackSummary) =>
-  left.enabled === right.enabled &&
-  left.status === right.status &&
-  left.showChip === right.showChip;
+  left.enabled === right.enabled && left.status === right.status;
 
 /**
  * What a thread's entry points show: nothing until the environment reports App Stacks as on. A
@@ -132,11 +128,7 @@ export function useThreadAppStackSummary(
       if (backend?.enabled !== true) return NO_SUMMARY;
       const stack =
         lookup === null ? null : (AsyncResult.getOrElse(get(lookup), () => null)?.stack ?? null);
-      return {
-        enabled: true,
-        status: stack?.status ?? null,
-        showChip: showThreadAppStackChip(stack),
-      };
+      return { enabled: true, status: stack?.status ?? null };
     }).pipe(Atom.withEquality(sameSummary));
     return { status, lookup, summary };
   }, [environmentId, offered, path]);

@@ -13601,7 +13601,6 @@
   "849c12a8fb8adf38": ["删除 ", ["stack"], "？"],
   "8564d7131f013fbb": [["count", "plural", { "other": ["删除 ", ["count"], " 个 Stack"] }]],
   "ec64cbde9ac1123b": "平台",
-  "ddc347a4ac5a940c": ["App Stack：", ["status"]],
   "1021289580aa3697": ["获取时间 ", ["time"]],
   "6e616e68c48a5b75": "就绪",
   "08b09f205cec968f": "未就绪",

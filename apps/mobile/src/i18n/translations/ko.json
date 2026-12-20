@@ -13942,7 +13942,6 @@
   "849c12a8fb8adf38": [["stack"], "을(를) 삭제할까요?"],
   "8564d7131f013fbb": [["count", "plural", { "other": ["Stack ", ["count"], "개 삭제"] }]],
   "ec64cbde9ac1123b": "플랫폼",
-  "ddc347a4ac5a940c": ["App Stack: ", ["status"]],
   "1021289580aa3697": [["time"], "에 가져옴"],
   "6e616e68c48a5b75": "준비됨",
   "08b09f205cec968f": "준비 안 됨",

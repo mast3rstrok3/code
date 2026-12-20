@@ -1136,15 +1136,6 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
           },
         ]
       : []),
-    ...(appStack.showChip && appStackStatus !== null
-      ? [
-          {
-            id: "app-stack",
-            title: m(msg`App Stack: ${{ status: appStackStatus }}`),
-            systemImage: "server.rack",
-          },
-        ]
-      : []),
     ...(cwd === null || inspectorPreview !== undefined
       ? []
       : [
@@ -1383,8 +1374,6 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
                       openDevicePreview();
                     } else if (id === "browser") {
                       openBrowserPreview();
-                    } else if (id === "app-stack") {
-                      navigation.push("ThreadAppStack", threadRef);
                     } else if (id === "git") {
                       if (canUseInspector) toggleInspectorMode("git");
                       else navigation.push("GitOverview", { environmentId, threadId });
