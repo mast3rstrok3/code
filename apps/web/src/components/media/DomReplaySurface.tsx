@@ -20,6 +20,9 @@ const META_EVENT_TYPE = 4;
 /** How often the scrubber samples the replayer's clock while playing. */
 const CLOCK_SAMPLE_MS = 250;
 
+// React Compiler skips a component that holds a dynamic import.
+const loadReplay = () => import("@rrweb/replay");
+
 interface RecordedViewport {
   readonly width: number;
   readonly height: number;
@@ -98,7 +101,7 @@ export default function DomReplaySurface({
 
     void (async () => {
       try {
-        const [{ Replayer }, response] = await Promise.all([import("@rrweb/replay"), fetch(url)]);
+        const [{ Replayer }, response] = await Promise.all([loadReplay(), fetch(url)]);
         if (disposed) return;
         if (!response.ok) {
           setError(msg`Recording request failed (${{ status: response.status }}).`);

@@ -1,3 +1,4 @@
+import { appStackStatusLabel } from "@t3tools/client-runtime/app-stack-presentation";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import {
   buildMenuItems,
@@ -17,6 +18,7 @@ import { NavigationBar } from "../../../ui/NavigationBar.tsx";
 import { ScrollPage } from "../../../ui/ScrollPage.tsx";
 import { useTheme } from "../../../ui/theme.ts";
 import { copyText } from "../../../ui/uikit.ts";
+import { useThreadAppStackSummary } from "../../app-stacks/appStackQueries.ts";
 import {
   openExistingPullRequest,
   pullThreadBranch,
@@ -60,6 +62,7 @@ export function GitOverviewScreen(props?: { readonly inspector?: GitOverviewInsp
   }));
   const git = useThreadGit(threadRef);
   const { status, target } = git;
+  const appStack = useThreadAppStackSummary(threadRef);
   const busy = git.operationLabel !== null;
   const isRepo = status?.isRepo ?? true;
   const [refreshing, setRefreshing] = useState(false);
@@ -225,6 +228,19 @@ export function GitOverviewScreen(props?: { readonly inspector?: GitOverviewInsp
             chevron
             onPress={() => openFromInspector(() => navigation.push("GitBranches", threadRef))}
           />
+          {appStack.enabled ? (
+            <GroupedRow
+              icon="server.rack"
+              title={m(msg("App Stack"))}
+              subtitle={
+                appStack.status === null
+                  ? m(msg("Deploy this worktree as a preview stack"))
+                  : appStackStatusLabel(appStack.status, m)
+              }
+              chevron
+              onPress={() => openFromInspector(() => navigation.push("ThreadAppStack", threadRef))}
+            />
+          ) : null}
           <GroupedRow
             icon="checkmark.circle"
             title={m(msg("App Review"))}

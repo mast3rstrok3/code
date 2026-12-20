@@ -3,6 +3,7 @@
  * Android but still sit above the workspace there.
  */
 const LISTED_OVERLAY_ROUTES: ReadonlySet<string> = new Set([
+  "AppReviewReplay",
   "PullRequestReview",
   "PullRequestInlineComment",
   "ConnectOnboarding",
@@ -33,6 +34,7 @@ const LISTED_OVERLAY_ROUTES: ReadonlySet<string> = new Set([
   "ThreadAppReviewDocument",
   "ThreadAppStack",
   "ThreadAppStackLogs",
+  "ThreadAppStackNew",
   "ThreadAppStacks",
   "ThreadBackgroundWork",
   "ThreadGuestShare",

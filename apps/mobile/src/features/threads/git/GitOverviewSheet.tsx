@@ -580,13 +580,15 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
               description={
                 appStack.stack === null
                   ? gt`Deploy this worktree as a preview stack`
-                  : appStackStatusLabel(appStack.stack.status)
+                  : appStackStatusLabel(appStack.stack.status, m)
               }
               onPress={() =>
-                navigation.navigate("ThreadAppStack", {
-                  environmentId: String(environmentId),
-                  threadId: String(threadId),
-                })
+                presentRoute(() =>
+                  navigation.navigate("ThreadAppStack", {
+                    environmentId: String(environmentId),
+                    threadId: String(threadId),
+                  }),
+                )
               }
             />
           ) : null}
@@ -594,7 +596,11 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
             icon="checkmark.circle"
             label={gt`App Review`}
             description={gt`The agent's end-to-end tests and browser checks`}
-            onPress={() => navigation.navigate("ThreadAppReview", { environmentId, threadId })}
+            onPress={() =>
+              presentRoute(() =>
+                navigation.navigate("ThreadAppReview", { environmentId, threadId }),
+              )
+            }
           />
         </ListSection>
       ) : null}

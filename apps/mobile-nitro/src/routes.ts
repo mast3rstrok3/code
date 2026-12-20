@@ -256,6 +256,19 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly threadId: ThreadId;
     readonly confirmAction: DefaultBranchConfirmableAction;
   };
+  /** The thread's App Stack, or the one a row of the stack list opened. */
+  ThreadAppStack: {
+    readonly environmentId: EnvironmentId;
+    readonly threadId: ThreadId;
+    readonly stackId?: string;
+  };
+  ThreadAppStackNew: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
+  ThreadAppStacks: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
+  ThreadAppStackLogs: {
+    readonly environmentId: EnvironmentId;
+    readonly threadId: ThreadId;
+    readonly stackId: string;
+  };
   /** apps/mobile's thread sheets, pushed: this turn's agents, background work, linked PRs, guest link. */
   ThreadAgents: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadBackgroundWork: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
