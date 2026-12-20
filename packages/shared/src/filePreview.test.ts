@@ -3,6 +3,8 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   filePreviewKind,
   decodeFilePreviewText,
+  domReplayRequest,
+  domReplayUrl,
   epubPreviewRequest,
   epubPreviewUrl,
   hostPreviewMimeTypeFromExtension,
@@ -16,7 +18,7 @@ import {
 } from "./filePreview.ts";
 
 describe("workspace file previews", () => {
-  it("passes only a same-origin signed file to the EPUB reader", () => {
+  it("passes only a same-origin signed file to the EPUB reader and the replay player", () => {
     const source = "https://code.example/api/assets/signed/Example.epub?version=1";
     const viewer = new URL(epubPreviewUrl(source, "Example #1.epub")!);
     expect(viewer.pathname).toBe("/epub-preview.html");
@@ -25,6 +27,9 @@ describe("workspace file previews", () => {
     expect(epubPreviewUrl("file:///user/Example.epub", "Example.epub")).toBeNull();
     viewer.hash = new URLSearchParams({ file: "/api/assets/../../admin" }).toString();
     expect(epubPreviewRequest(viewer)).toBeNull();
+    expect(domReplayRequest(viewer)).toBeNull();
+    expect(domReplayUrl("https://code.example/elsewhere.jsonl")).toBeNull();
+    expect(domReplayRequest(new URL(domReplayUrl(source)!))).toBe(source);
   });
 
   it("does not split an emoji at the EPUB preview name limit", () => {

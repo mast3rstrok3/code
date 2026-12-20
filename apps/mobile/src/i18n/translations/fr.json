@@ -4536,6 +4536,9 @@
   "4cdb2df34a972b7a": "Ramener le dernier tour de ce fil dans sa source",
   "2a91e070e09c10f2": "Commit, branches, dépôts",
   "0bd50ddaa62021e1": "Commit, fichiers, branches",
+  "915c92ecde05b381": "En attente",
+  "9f6c523d5c8281ea": "En cours",
+  "90ccec40604a0e75": "Réussie",
   "ee478f4526b4ca8f": "Fil",
   "e059497cb4d3306a": ["Fil sur ", ["machine"]],
   "921d084f1108785b": "Machine",
@@ -8101,6 +8104,98 @@
   "8f87dd57633cf866": "Approbation requise",
   "775c4a4f12684201": "Attend votre réponse",
   "7648cd8201317d85": "Échec",
+  "e906eb9a8052b2c2": "Protégée",
+  "9c52068e9de94e44": ["Ne plus protéger ", ["stackName"], " de l'arrêt automatique"],
+  "a4a3640d88b0fda8": "Protéger",
+  "7e4946e5708a2b67": ["Protéger ", ["stackName"], " de l'arrêt automatique"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Supprimer ", ["count"], " App Stack ?"],
+        "other": ["Supprimer ", ["count"], " App Stacks ?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Son namespace Kubernetes sera supprimé.",
+        "other": "Leurs namespaces Kubernetes seront supprimés."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": [
+          "Échec de la suppression de ",
+          ["failed"],
+          " App Stack sur ",
+          ["total"],
+          ". ",
+          ["details"]
+        ],
+        "other": [
+          "Échec de la suppression de ",
+          ["failed"],
+          " App Stacks sur ",
+          ["total"],
+          ". ",
+          ["details"]
+        ]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Worktree créé pour le bundle : ", ["paths"]],
+        "other": ["Worktrees créés pour le bundle : ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "Cette branche est servie par le déploiement permanent ; aucun stack de développement n'a été créé.",
+  "be1a6ccf1dbe0b32": "Un App Stack est déjà en cours d'exécution pour ce worktree ; affichage du stack existant.",
+  "39c1185097092bbd": "Chaque app cochée a déjà un worktree sur cette branche.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      { "one": ["Worktree créé : ", ["list"]], "other": ["Worktrees créés : ", ["list"]] }
+    ]
+  ],
+  "617b5d43589a085d": "Ce worktree",
+  "eec697a4a7801d41": "Copie de développement permanente",
+  "bf141d23577b5cf4": "Worktree sur cette branche",
+  "9924e944a7db9c21": [
+    "Nouveau worktree ",
+    ["path"],
+    " depuis origin/",
+    ["branch"],
+    ", sinon origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": [
+    "Nouveau worktree depuis origin/",
+    ["branch"],
+    ", sinon origin/",
+    ["baseBranch"]
+  ],
+  "7a7911f9e50a9243": "En attente",
+  "5e98844d89b089ff": "Démarrage",
+  "b40e756b18ba03ad": "En cours d'exécution",
+  "151cd3986e34ed99": "Arrêt en cours",
+  "c4fbe02a5d4c08ee": "Arrêté",
+  "28ac9bb9268e5637": "Erreur",
+  "25aed11975d2179e": "Tous",
   "cfc3f175863ddf0f": "Arrêté",
   "914c456caa0095e0": ["Chargement des plugins de ", ["provider"]],
   "51922e4821d3a5fd": ["Démarrage des serveurs MCP de ", ["provider"]],

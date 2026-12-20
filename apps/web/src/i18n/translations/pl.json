@@ -4229,6 +4229,125 @@
   "775c4a4f12684201": "Wymaga Twojej odpowiedzi",
   "0a85b907cb9dc873": "Gotowe",
   "7648cd8201317d85": "Niepowodzenie",
+  "e906eb9a8052b2c2": "Chroniony",
+  "9c52068e9de94e44": ["Przestań chronić ", ["stackName"], " przed automatycznym zatrzymaniem"],
+  "a4a3640d88b0fda8": "Chroń",
+  "7e4946e5708a2b67": ["Chroń ", ["stackName"], " przed automatycznym zatrzymaniem"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usunąć ", ["count"], " App Stack?"],
+        "few": ["Usunąć ", ["count"], " App Stacki?"],
+        "many": ["Usunąć ", ["count"], " App Stacków?"],
+        "other": ["Usunąć ", ["count"], " App Stacka?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Spowoduje to usunięcie jego przestrzeni nazw Kubernetes.",
+        "few": "Spowoduje to usunięcie ich przestrzeni nazw Kubernetes.",
+        "many": "Spowoduje to usunięcie ich przestrzeni nazw Kubernetes.",
+        "other": "Spowoduje to usunięcie ich przestrzeni nazw Kubernetes."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacka. ",
+          ["details"]
+        ],
+        "few": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacków. ",
+          ["details"]
+        ],
+        "many": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacków. ",
+          ["details"]
+        ],
+        "other": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacka. ",
+          ["details"]
+        ]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Utworzono worktree dla pakietu: ", ["paths"]],
+        "few": ["Utworzono worktree dla pakietu: ", ["paths"]],
+        "many": ["Utworzono worktree dla pakietu: ", ["paths"]],
+        "other": ["Utworzono worktree dla pakietu: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "Tę gałąź obsługuje stałe wdrożenie; nie utworzono stacka deweloperskiego.",
+  "be1a6ccf1dbe0b32": "App Stack dla tego worktree już działa; pokazano istniejący.",
+  "39c1185097092bbd": "Każda zaznaczona aplikacja ma już worktree na tej gałęzi.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Utworzono worktree: ", ["list"]],
+        "few": ["Utworzono worktree: ", ["list"]],
+        "many": ["Utworzono worktree: ", ["list"]],
+        "other": ["Utworzono worktree: ", ["list"]]
+      }
+    ]
+  ],
+  "617b5d43589a085d": "Ten worktree",
+  "eec697a4a7801d41": "Stała kopia deweloperska",
+  "bf141d23577b5cf4": "Worktree na tej gałęzi",
+  "9924e944a7db9c21": [
+    "Nowy worktree ",
+    ["path"],
+    " z origin/",
+    ["branch"],
+    ", w przeciwnym razie origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": [
+    "Nowy worktree z origin/",
+    ["branch"],
+    ", w przeciwnym razie origin/",
+    ["baseBranch"]
+  ],
+  "7a7911f9e50a9243": "Oczekuje",
+  "5e98844d89b089ff": "Uruchamianie",
+  "b40e756b18ba03ad": "Działa",
+  "151cd3986e34ed99": "Zatrzymywanie",
+  "c4fbe02a5d4c08ee": "Zatrzymany",
+  "28ac9bb9268e5637": "Błąd",
+  "25aed11975d2179e": "Wszystkie",
   "cfc3f175863ddf0f": "Zatrzymano",
   "914c456caa0095e0": ["Ładowanie wtyczek ", ["provider"]],
   "51922e4821d3a5fd": ["Uruchamianie serwerów MCP ", ["provider"]],
@@ -14129,6 +14248,12 @@
   "066001599b487d19": ["Skopiuj wiadomość i otwórz ", ["app"]],
   "f4b1dbf0f214c2f8": "Skopiowano wiadomość",
   "1049e069e412a33c": "Nie udało się połączyć z T3 Connect.",
+  "e2bf0796f2c0125c": ["Nie udało się pobrać nagrania (", ["status"], ")."],
+  "6f8c3f6311d265c4": "To nagranie zawiera zbyt mało zdarzeń, aby je odtworzyć.",
+  "fdd7b009a9328bbe": "Nie można wczytać tego nagrania.",
+  "434e56cd74e98446": "Pauza",
+  "c8f628c10dd40f1c": "Odtwórz",
+  "e10cce0aa5479864": "Pozycja nagrania",
   "78a3e2dfa09aa9e0": "Te multimedia są niedostępne. Spróbuj ponownie otworzyć podgląd.",
   "8d312dd412580772": "Połącz się ponownie z tym środowiskiem i spróbuj ponownie.",
   "8a46b319e4725444": "Kopiowanie obrazów jest niedostępne. Użyj bezpiecznego połączenia przeglądarki lub zapisz obraz.",
@@ -23192,7 +23317,9 @@
   "f2c2d92538d121a6": "Niepowodzenie",
   "615d2fdc0a93bb24": "Obudzony",
   "3289313a9cc92802": "Gotowe",
-  "915c92ecde05b381": "Oczekujące",
+  "915c92ecde05b381": "Oczekuje",
+  "9f6c523d5c8281ea": "W toku",
+  "90ccec40604a0e75": "Zaliczono",
   "231c9f85d96ddef0": ["Zgłoszenie ", ["key"], ": ", ["title"], ", ", ["state"]],
   "aa39617918698ec0": [
     [

@@ -9,6 +9,7 @@ import type {
 } from "@t3tools/contracts";
 import { normalizePreviewUrl } from "@t3tools/shared/preview";
 import { appStackVariantForComposePath } from "@t3tools/shared/appStack";
+import { type M, mSource, msg, part, plural } from "gt-i18n";
 
 export function isProtectedAppStack(stack: AppStack): boolean {
   return stack.protected === true;
@@ -19,7 +20,10 @@ export function isProtectedAppStack(stack: AppStack): boolean {
  * environment sheds under memory pressure, so the button says what pressing
  * it gives up.
  */
-export function appStackProtectionAction(stack: AppStack): {
+export function appStackProtectionAction(
+  stack: AppStack,
+  resolve: M = mSource,
+): {
   readonly label: string;
   readonly ariaLabel: string;
   readonly nextProtected: boolean;
@@ -27,13 +31,13 @@ export function appStackProtectionAction(stack: AppStack): {
   const stackName = stack.displayName?.trim() || stack.namespace || stack.id;
   return isProtectedAppStack(stack)
     ? {
-        label: "Protected",
-        ariaLabel: `Stop protecting ${stackName} from automatic teardown`,
+        label: resolve(msg({ context: "App Stack badge" })`Protected`),
+        ariaLabel: resolve(msg`Stop protecting ${{ stackName }} from automatic teardown`),
         nextProtected: false,
       }
     : {
-        label: "Protect",
-        ariaLabel: `Protect ${stackName} from automatic teardown`,
+        label: resolve(msg({ context: "verb, keeps an App Stack running" })`Protect`),
+        ariaLabel: resolve(msg`Protect ${{ stackName }} from automatic teardown`),
         nextProtected: true,
       };
 }
@@ -196,11 +200,23 @@ export function appStackRangeIds(
   return stacks.slice(start, end + 1).map((stack) => stack.id);
 }
 
+export function appStackBulkDeleteCopy(
+  count: number,
+  resolve: M = mSource,
+): { readonly title: string; readonly message: string } {
+  return {
+    title: resolve(
+      msg`${plural({ count }, { one: part`Delete ${{ count }} App Stack?`, other: part`Delete ${{ count }} App Stacks?` })}`,
+    ),
+    message: resolve(
+      msg`${plural({ count }, { one: "This will remove its Kubernetes namespace.", other: "This will remove their Kubernetes namespaces." })}`,
+    ),
+  };
+}
+
 export function appStackBulkDeleteConfirmation(count: number): string {
-  return [
-    `Delete ${count} App Stack${count === 1 ? "" : "s"}?`,
-    `This will remove ${count === 1 ? "its" : "their"} Kubernetes namespace${count === 1 ? "" : "s"}.`,
-  ].join("\n");
+  const { title, message } = appStackBulkDeleteCopy(count);
+  return `${title}\n${message}`;
 }
 
 /**
@@ -232,21 +248,32 @@ export async function deleteAppStacks(
 export function appStackBulkDeleteFailureMessage(
   failures: ReadonlyArray<AppStackDeleteFailure>,
   totalCount: number,
+  resolve: M = mSource,
 ): string | null {
   if (failures.length === 0) return null;
   const details = failures
     .map(({ stack, message }) => `${stack.displayName?.trim() || stack.id}: ${message}`)
     .join("; ");
-  return `Failed to delete ${failures.length} of ${totalCount} App Stack${totalCount === 1 ? "" : "s"}. ${details}`;
+  const failed = failures.length;
+  return resolve(
+    msg`${plural({ total: totalCount }, { one: part`Failed to delete ${{ failed }} of ${{ total: totalCount }} App Stack. ${{ details }}`, other: part`Failed to delete ${{ failed }} of ${{ total: totalCount }} App Stacks. ${{ details }}` })}`,
+  );
 }
 
 /** Informational (non-error) notice when auto-create returned an existing stack. */
-export function autoCreateNotice(result: AppStackAutoCreateResult): AutoCreateNotice | null {
+export function autoCreateNotice(
+  result: AppStackAutoCreateResult,
+  resolve: M = mSource,
+): AutoCreateNotice | null {
   const createdWorktreePaths = result.createdWorktreePaths ?? [];
   if (createdWorktreePaths.length > 0) {
+    const count = createdWorktreePaths.length;
+    const paths = createdWorktreePaths.join(", ");
     return {
       kind: "created-worktrees",
-      message: `Created ${createdWorktreePaths.length === 1 ? "a worktree" : "worktrees"} for the bundle: ${createdWorktreePaths.join(", ")}`,
+      message: resolve(
+        msg`${plural({ count }, { one: part`Created a worktree for the bundle: ${{ paths }}`, other: part`Created worktrees for the bundle: ${{ paths }}` })}`,
+      ),
       url: result.frontendUrl,
       stackId: result.stack?.id ?? null,
     };
@@ -257,7 +284,8 @@ export function autoCreateNotice(result: AppStackAutoCreateResult): AutoCreateNo
     return {
       kind: "reserved",
       message:
-        message || "This branch is served by the standing deployment; no dev stack was created.",
+        message ||
+        resolve(msg("This branch is served by the standing deployment; no dev stack was created.")),
       url: result.frontendUrl,
       stackId: null,
     };
@@ -265,9 +293,32 @@ export function autoCreateNotice(result: AppStackAutoCreateResult): AutoCreateNo
   return {
     kind: "already-running",
     message:
-      message || "An app stack for this worktree is already running; showing the existing stack.",
+      message ||
+      resolve(
+        msg("An app stack for this worktree is already running; showing the existing stack."),
+      ),
     url: result.frontendUrl,
     stackId: result.stack?.id ?? null,
+  };
+}
+
+/** What creating a bundle's worktrees alone reports: the paths, or that none were missing. */
+export function createdWorktreesNotice(
+  paths: ReadonlyArray<string>,
+  resolve: M = mSource,
+): AutoCreateNotice {
+  const count = paths.length;
+  const list = paths.join(", ");
+  return {
+    kind: "created-worktrees",
+    message:
+      count === 0
+        ? resolve(msg("Every checked app already has a worktree on this branch."))
+        : resolve(
+            msg`${plural({ count }, { one: part`Created a worktree: ${{ list }}`, other: part`Created worktrees: ${{ list }}` })}`,
+          ),
+    url: null,
+    stackId: null,
   };
 }
 
@@ -421,14 +472,19 @@ export function appStackBundleApps(
 export function appStackBundleMemberDescription(
   member: AppStackBundlePlanMember,
   input: { readonly own: boolean; readonly selected: boolean; readonly branch: string },
+  resolve: M = mSource,
 ): string {
-  if (input.own) return "This worktree";
-  if (!input.selected) return "Standing dev copy";
-  if (member.found) return member.worktreePath ?? "Worktree on this branch";
-  const origin = `origin/${input.branch}, else origin/${member.baseBranch}`;
-  return member.worktreePath
-    ? `New worktree ${member.worktreePath} from ${origin}`
-    : `New worktree from ${origin}`;
+  if (input.own) return resolve(msg("This worktree"));
+  if (!input.selected) return resolve(msg("Standing dev copy"));
+  if (member.found) return member.worktreePath ?? resolve(msg("Worktree on this branch"));
+  const { branch } = input;
+  const { baseBranch } = member;
+  const path = member.worktreePath;
+  return path
+    ? resolve(
+        msg`New worktree ${{ path }} from origin/${{ branch }}, else origin/${{ baseBranch }}`,
+      )
+    : resolve(msg`New worktree from origin/${{ branch }}, else origin/${{ baseBranch }}`);
 }
 
 /**

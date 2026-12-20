@@ -454,9 +454,9 @@
   "537ec701af9e7cd6": "Skopiuj zawartość",
   "25dc9ca4a6b85807": "Couldn't show this file",
   "0e209a6a9b297a7d": "Preview limited to the first 1 MB of this file.",
-  "434e56cd74e98446": "Wstrzymaj",
+  "434e56cd74e98446": "Pauza",
   "da538f16f19de0d3": "Wczytywanie…",
-  "c8f628c10dd40f1c": "Odtwarzaj",
+  "c8f628c10dd40f1c": "Odtwórz",
   "8d035762fcba998e": "Tabela ograniczona do pierwszych 100 wierszy i 30 kolumn. Źródło pokazuje resztę.",
   "a7723be8b02333ac": "Brak podglądu dla tego pliku",
   "f21cba54359bc29e": "Nie udało się wyrenderować pliku.",
@@ -4648,6 +4648,9 @@
   "4cdb2df34a972b7a": "Przenieś najnowszą wymianę tego wątku do jej źródła",
   "2a91e070e09c10f2": "Commit, gałęzie, repozytoria",
   "0bd50ddaa62021e1": "Commit, pliki, gałęzie",
+  "915c92ecde05b381": "Oczekuje",
+  "9f6c523d5c8281ea": "W toku",
+  "90ccec40604a0e75": "Zaliczono",
   "ee478f4526b4ca8f": "Wątek",
   "e059497cb4d3306a": ["Wątek na ", ["machine"]],
   "921d084f1108785b": "Maszyna",
@@ -8798,6 +8801,125 @@
   "8f87dd57633cf866": "Wymaga zatwierdzenia",
   "775c4a4f12684201": "Wymaga Twojego wkładu",
   "7648cd8201317d85": "Nieudane",
+  "e906eb9a8052b2c2": "Chroniony",
+  "9c52068e9de94e44": ["Przestań chronić ", ["stackName"], " przed automatycznym zatrzymaniem"],
+  "a4a3640d88b0fda8": "Chroń",
+  "7e4946e5708a2b67": ["Chroń ", ["stackName"], " przed automatycznym zatrzymaniem"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usunąć ", ["count"], " App Stack?"],
+        "few": ["Usunąć ", ["count"], " App Stacki?"],
+        "many": ["Usunąć ", ["count"], " App Stacków?"],
+        "other": ["Usunąć ", ["count"], " App Stacka?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Spowoduje to usunięcie jego przestrzeni nazw Kubernetes.",
+        "few": "Spowoduje to usunięcie ich przestrzeni nazw Kubernetes.",
+        "many": "Spowoduje to usunięcie ich przestrzeni nazw Kubernetes.",
+        "other": "Spowoduje to usunięcie ich przestrzeni nazw Kubernetes."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacka. ",
+          ["details"]
+        ],
+        "few": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacków. ",
+          ["details"]
+        ],
+        "many": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacków. ",
+          ["details"]
+        ],
+        "other": [
+          "Nie udało się usunąć ",
+          ["failed"],
+          " z ",
+          ["total"],
+          " App Stacka. ",
+          ["details"]
+        ]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Utworzono worktree dla pakietu: ", ["paths"]],
+        "few": ["Utworzono worktree dla pakietu: ", ["paths"]],
+        "many": ["Utworzono worktree dla pakietu: ", ["paths"]],
+        "other": ["Utworzono worktree dla pakietu: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "Tę gałąź obsługuje stałe wdrożenie; nie utworzono stacka deweloperskiego.",
+  "be1a6ccf1dbe0b32": "App Stack dla tego worktree już działa; pokazano istniejący.",
+  "39c1185097092bbd": "Każda zaznaczona aplikacja ma już worktree na tej gałęzi.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Utworzono worktree: ", ["list"]],
+        "few": ["Utworzono worktree: ", ["list"]],
+        "many": ["Utworzono worktree: ", ["list"]],
+        "other": ["Utworzono worktree: ", ["list"]]
+      }
+    ]
+  ],
+  "617b5d43589a085d": "Ten worktree",
+  "eec697a4a7801d41": "Stała kopia deweloperska",
+  "bf141d23577b5cf4": "Worktree na tej gałęzi",
+  "9924e944a7db9c21": [
+    "Nowy worktree ",
+    ["path"],
+    " z origin/",
+    ["branch"],
+    ", w przeciwnym razie origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": [
+    "Nowy worktree z origin/",
+    ["branch"],
+    ", w przeciwnym razie origin/",
+    ["baseBranch"]
+  ],
+  "7a7911f9e50a9243": "Oczekuje",
+  "5e98844d89b089ff": "Uruchamianie",
+  "b40e756b18ba03ad": "Działa",
+  "151cd3986e34ed99": "Zatrzymywanie",
+  "c4fbe02a5d4c08ee": "Zatrzymany",
+  "28ac9bb9268e5637": "Błąd",
+  "25aed11975d2179e": "Wszystkie",
   "cfc3f175863ddf0f": "Zatrzymane",
   "914c456caa0095e0": ["Wczytywanie wtyczek ", ["provider"]],
   "51922e4821d3a5fd": ["Uruchamianie serwerów MCP ", ["provider"]],

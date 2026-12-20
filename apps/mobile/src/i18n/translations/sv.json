@@ -441,7 +441,7 @@
   "0e209a6a9b297a7d": "Förhandsvisningen är begränsad till den första 1 MB av filen.",
   "434e56cd74e98446": "Pausa",
   "da538f16f19de0d3": "Läser in…",
-  "c8f628c10dd40f1c": "Spela",
+  "c8f628c10dd40f1c": "Spela upp",
   "8d035762fcba998e": "Tabellen är begränsad till de första 100 raderna och 30 kolumnerna. Källa visar resten.",
   "a7723be8b02333ac": "Ingen förhandsvisning för den här filen",
   "f21cba54359bc29e": "Filen kunde inte återges.",
@@ -4476,6 +4476,9 @@
   "4cdb2df34a972b7a": "För in trådens senaste omgång i dess källa",
   "2a91e070e09c10f2": "Commit, grenar, repon",
   "0bd50ddaa62021e1": "Commit, filer, grenar",
+  "915c92ecde05b381": "Väntar",
+  "9f6c523d5c8281ea": "Pågår",
+  "90ccec40604a0e75": "Godkänd",
   "ee478f4526b4ca8f": "Tråd",
   "e059497cb4d3306a": ["Tråd på ", ["machine"]],
   "921d084f1108785b": "Dator",
@@ -7987,6 +7990,93 @@
   "8f87dd57633cf866": "Behöver godkännande",
   "775c4a4f12684201": "Behöver din input",
   "7648cd8201317d85": "Misslyckades",
+  "e906eb9a8052b2c2": "Skyddad",
+  "9c52068e9de94e44": ["Sluta skydda ", ["stackName"], " mot automatisk avstängning"],
+  "a4a3640d88b0fda8": "Skydda",
+  "7e4946e5708a2b67": ["Skydda ", ["stackName"], " mot automatisk avstängning"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Ta bort ", ["count"], " App Stack?"],
+        "other": ["Ta bort ", ["count"], " App Stacks?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Dess Kubernetes-namnrymd tas bort.",
+        "other": "Deras Kubernetes-namnrymder tas bort."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": [
+          "Det gick inte att ta bort ",
+          ["failed"],
+          " av ",
+          ["total"],
+          " App Stack. ",
+          ["details"]
+        ],
+        "other": [
+          "Det gick inte att ta bort ",
+          ["failed"],
+          " av ",
+          ["total"],
+          " App Stacks. ",
+          ["details"]
+        ]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Skapade en worktree för paketet: ", ["paths"]],
+        "other": ["Skapade worktrees för paketet: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "Den här grenen körs av den permanenta driftsättningen; ingen dev-stack skapades.",
+  "be1a6ccf1dbe0b32": "En App Stack för den här worktreen körs redan; den befintliga visas.",
+  "39c1185097092bbd": "Alla markerade appar har redan en worktree på den här grenen.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      { "one": ["Skapade en worktree: ", ["list"]], "other": ["Skapade worktrees: ", ["list"]] }
+    ]
+  ],
+  "617b5d43589a085d": "Den här worktreen",
+  "eec697a4a7801d41": "Permanent dev-kopia",
+  "bf141d23577b5cf4": "Worktree på den här grenen",
+  "9924e944a7db9c21": [
+    "Ny worktree ",
+    ["path"],
+    " från origin/",
+    ["branch"],
+    ", annars origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": ["Ny worktree från origin/", ["branch"], ", annars origin/", ["baseBranch"]],
+  "7a7911f9e50a9243": "Väntar",
+  "5e98844d89b089ff": "Startar",
+  "b40e756b18ba03ad": "Körs",
+  "151cd3986e34ed99": "Stoppas",
+  "c4fbe02a5d4c08ee": "Stoppad",
+  "28ac9bb9268e5637": "Fel",
+  "25aed11975d2179e": "Alla",
   "cfc3f175863ddf0f": "Stoppad",
   "914c456caa0095e0": ["Läser in plugins för ", ["provider"]],
   "51922e4821d3a5fd": ["Startar MCP-servrar för ", ["provider"]],

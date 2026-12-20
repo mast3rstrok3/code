@@ -3476,6 +3476,79 @@
   "775c4a4f12684201": "Needs your input",
   "0a85b907cb9dc873": "Done",
   "7648cd8201317d85": "Failed",
+  "e906eb9a8052b2c2": "Protected",
+  "9c52068e9de94e44": ["Stop protecting ", ["stackName"], " from automatic teardown"],
+  "a4a3640d88b0fda8": "Protect",
+  "7e4946e5708a2b67": ["Protect ", ["stackName"], " from automatic teardown"],
+  "f2d48a0e51134353": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Delete ", ["count"], " App Stack?"],
+        "other": ["Delete ", ["count"], " App Stacks?"]
+      }
+    ]
+  ],
+  "3c5203491afe6bf4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "This will remove its Kubernetes namespace.",
+        "other": "This will remove their Kubernetes namespaces."
+      }
+    ]
+  ],
+  "a31c4b060f58a551": [
+    [
+      "total",
+      "plural",
+      {
+        "one": ["Failed to delete ", ["failed"], " of ", ["total"], " App Stack. ", ["details"]],
+        "other": ["Failed to delete ", ["failed"], " of ", ["total"], " App Stacks. ", ["details"]]
+      }
+    ]
+  ],
+  "feb9fef3cd5a58a6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Created a worktree for the bundle: ", ["paths"]],
+        "other": ["Created worktrees for the bundle: ", ["paths"]]
+      }
+    ]
+  ],
+  "ef8ceb96a5befab9": "This branch is served by the standing deployment; no dev stack was created.",
+  "be1a6ccf1dbe0b32": "An app stack for this worktree is already running; showing the existing stack.",
+  "39c1185097092bbd": "Every checked app already has a worktree on this branch.",
+  "5dd91a126e8536e3": [
+    [
+      "count",
+      "plural",
+      { "one": ["Created a worktree: ", ["list"]], "other": ["Created worktrees: ", ["list"]] }
+    ]
+  ],
+  "617b5d43589a085d": "This worktree",
+  "eec697a4a7801d41": "Standing dev copy",
+  "bf141d23577b5cf4": "Worktree on this branch",
+  "9924e944a7db9c21": [
+    "New worktree ",
+    ["path"],
+    " from origin/",
+    ["branch"],
+    ", else origin/",
+    ["baseBranch"]
+  ],
+  "edb19fd5e6630763": ["New worktree from origin/", ["branch"], ", else origin/", ["baseBranch"]],
+  "7a7911f9e50a9243": "Pending",
+  "5e98844d89b089ff": "Starting",
+  "b40e756b18ba03ad": "Running",
+  "151cd3986e34ed99": "Stopping",
+  "c4fbe02a5d4c08ee": "Stopped",
+  "28ac9bb9268e5637": "Error",
+  "25aed11975d2179e": "All",
   "cfc3f175863ddf0f": "Stopped",
   "914c456caa0095e0": ["Loading ", ["provider"], " plugins"],
   "51922e4821d3a5fd": ["Starting ", ["provider"], " MCP servers"],
@@ -12816,6 +12889,12 @@
   "066001599b487d19": ["Copy message and open ", ["app"]],
   "f4b1dbf0f214c2f8": "Message copied",
   "1049e069e412a33c": "Could not reach T3 Connect.",
+  "e2bf0796f2c0125c": ["Recording request failed (", ["status"], ")."],
+  "6f8c3f6311d265c4": "This recording holds too few events to replay.",
+  "fdd7b009a9328bbe": "Unable to load this recording.",
+  "434e56cd74e98446": "Pause",
+  "c8f628c10dd40f1c": "Play",
+  "e10cce0aa5479864": "Recording position",
   "78a3e2dfa09aa9e0": "This media is unavailable. Try reopening the preview.",
   "8d312dd412580772": "Reconnect to this environment and try again.",
   "8a46b319e4725444": "Image copying is unavailable. Use a secure browser connection or save the image.",
@@ -21308,6 +21387,8 @@
   "615d2fdc0a93bb24": "Woke",
   "3289313a9cc92802": "Done",
   "915c92ecde05b381": "Pending",
+  "9f6c523d5c8281ea": "In progress",
+  "90ccec40604a0e75": "Passed",
   "231c9f85d96ddef0": ["Issue ", ["key"], ": ", ["title"], ", ", ["state"]],
   "aa39617918698ec0": [
     [

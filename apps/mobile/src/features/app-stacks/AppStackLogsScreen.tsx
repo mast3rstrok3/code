@@ -7,6 +7,11 @@ import {
   formatAllStackPodLogsForClipboard,
   stackPodLogOwnerLabel,
 } from "@t3tools/client-runtime/app-stack-logs";
+import {
+  APP_STACK_LOG_TAIL_OPTIONS,
+  type AppStackLogListItem,
+  appStackLogListItems,
+} from "@t3tools/client-runtime/app-stack-presentation";
 import { EnvironmentId, type AppStackPodLogEntry } from "@t3tools/contracts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, Platform, Pressable, type TextInputInstance, View } from "react-native";
@@ -24,11 +29,6 @@ import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { appStackEnvironment } from "../../state/appStacks";
 import { useEnvironmentQuery } from "../../state/query";
 import { AppStackSheetFrame } from "./AppStackSheetFrame";
-import {
-  APP_STACK_LOG_TAIL_OPTIONS,
-  type AppStackLogListItem,
-  appStackLogListItems,
-} from "./appStackPresentation";
 
 const AUTO_REFRESH_INTERVAL_MS = 5_000;
 const TAIL_OPTIONS = APP_STACK_LOG_TAIL_OPTIONS.map((value) => ({
