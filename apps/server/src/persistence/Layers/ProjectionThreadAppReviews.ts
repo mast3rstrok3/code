@@ -10,7 +10,9 @@ import { toPersistenceSqlError } from "../Errors.ts";
 import {
   GetProjectionThreadAppReviewInput,
   ListProjectionThreadAppReviewsByThreadInput,
+  ListRecentProjectionThreadAppReviewsInput,
   ProjectionThreadAppReview,
+  ProjectionThreadAppReviewHeader,
   ProjectionThreadAppReviewRepository,
   type ProjectionThreadAppReviewRepositoryShape,
 } from "../Services/ProjectionThreadAppReviews.ts";
@@ -20,6 +22,10 @@ const ProjectionThreadAppReviewDbRow = ProjectionThreadAppReview.mapFields(
     document: Schema.fromJsonString(AppReviewDocument),
     evidence: Schema.fromJsonString(AppReviewEvidence),
   }),
+);
+
+const ProjectionThreadAppReviewHeaderDbRow = ProjectionThreadAppReviewHeader.mapFields(
+  Struct.assign({ document: Schema.fromJsonString(AppReviewDocument) }),
 );
 
 // Workflow-era columns (planning tickets, proposed plan) keep their defaults on new rows.
@@ -110,6 +116,26 @@ const makeProjectionThreadAppReviewRepository = Effect.gen(function* () {
     `,
   });
 
+  const listRecentProjectionThreadAppReviewRows = SqlSchema.findAll({
+    Request: ListRecentProjectionThreadAppReviewsInput,
+    Result: ProjectionThreadAppReviewHeaderDbRow,
+    execute: ({ limit }) => sql`
+      SELECT
+        review_id AS "reviewId",
+        source_thread_id AS "sourceThreadId",
+        review_thread_id AS "reviewThreadId",
+        app_review_scope AS "appReviewScope",
+        source_turn_id AS "sourceTurnId",
+        status,
+        document_json AS "document",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt"
+      FROM projection_thread_app_reviews
+      ORDER BY updated_at DESC, rowid DESC
+      LIMIT ${limit}
+    `,
+  });
+
   const upsert: ProjectionThreadAppReviewRepositoryShape["upsert"] = (row) =>
     upsertProjectionThreadAppReviewRow(row).pipe(
       Effect.mapError(toPersistenceSqlError("ProjectionThreadAppReviewRepository.upsert:query")),
@@ -127,7 +153,19 @@ const makeProjectionThreadAppReviewRepository = Effect.gen(function* () {
       ),
     );
 
-  return { upsert, getById, listByThreadId } satisfies ProjectionThreadAppReviewRepositoryShape;
+  const listRecent: ProjectionThreadAppReviewRepositoryShape["listRecent"] = (input) =>
+    listRecentProjectionThreadAppReviewRows(input).pipe(
+      Effect.mapError(
+        toPersistenceSqlError("ProjectionThreadAppReviewRepository.listRecent:query"),
+      ),
+    );
+
+  return {
+    upsert,
+    getById,
+    listByThreadId,
+    listRecent,
+  } satisfies ProjectionThreadAppReviewRepositoryShape;
 });
 
 export const ProjectionThreadAppReviewRepositoryLive = Layer.effect(

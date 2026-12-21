@@ -9,6 +9,7 @@ import {
   EMPTY_APP_REVIEW_EVIDENCE,
   type AppReviewRecord,
   type AppReviewScope,
+  type AppReviewSummary,
   type ThreadId,
 } from "@t3tools/contracts";
 import * as Context from "effect/Context";
@@ -36,6 +37,9 @@ const EMPTY_DOCUMENT: AppReviewRecord["document"] = {
   questions: [],
   nextSteps: [],
 };
+
+const DEFAULT_RECENT_LIMIT = 200;
+const SUMMARY_MAX_LENGTH = 280;
 
 const isFinished = (record: AppReviewRecord) =>
   record.status === "passed" || record.status === "failed";
@@ -83,6 +87,10 @@ export class AppReviewStore extends Context.Service<
       target: AppReviewUpdateTarget,
       change: (record: AppReviewRecord) => Effect.Effect<AppReviewRecord, E, R>,
     ) => Effect.Effect<AppReviewRecord, AppReviewError | E, R>;
+    /** Every thread's reviews, most recently changed first, without their evidence. */
+    readonly listRecent: (input: {
+      readonly limit?: number | undefined;
+    }) => Effect.Effect<ReadonlyArray<AppReviewSummary>, AppReviewError>;
     /** The thread's reviews now, then again after every change to one of them. */
     readonly subscribeThread: (
       threadId: ThreadId,
@@ -189,6 +197,28 @@ const make = Effect.gen(function* () {
     );
   });
 
+  const listRecent = Effect.fn("AppReviewStore.listRecent")(function* (input: {
+    readonly limit?: number | undefined;
+  }) {
+    const rows = yield* repository
+      .listRecent({ limit: input.limit ?? DEFAULT_RECENT_LIMIT })
+      .pipe(Effect.mapError((cause) => storageError(cause)));
+    return rows.map((row): AppReviewSummary => ({
+      id: row.reviewId,
+      sourceThreadId: row.sourceThreadId,
+      reviewThreadId: row.reviewThreadId,
+      status: row.status,
+      verdict: row.document.verdict,
+      brief: row.document.brief ?? "",
+      summary: row.document.summary.slice(0, SUMMARY_MAX_LENGTH),
+      checkCount: row.document.checks.length,
+      failedCheckCount: row.document.checks.filter((check) => check.status === "failed").length,
+      findingCount: row.document.findings.length,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+    }));
+  });
+
   const subscribeThread: AppReviewStore["Service"]["subscribeThread"] = (threadId) =>
     Stream.unwrap(
       Effect.gen(function* () {
@@ -204,7 +234,15 @@ const make = Effect.gen(function* () {
       }),
     );
 
-  return AppReviewStore.of({ listForThread, get, active, start, update, subscribeThread });
+  return AppReviewStore.of({
+    listForThread,
+    get,
+    active,
+    start,
+    update,
+    listRecent,
+    subscribeThread,
+  });
 });
 
 export const layer = Layer.effect(AppReviewStore, make).pipe(

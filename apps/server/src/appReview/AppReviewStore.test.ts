@@ -7,6 +7,7 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
 
 import { layerMemory as SqlitePersistenceMemory } from "../persistence/Sqlite.ts";
 import { ProjectionThreadAppReviewRepositoryLive } from "../persistence/Layers/ProjectionThreadAppReviews.ts";
@@ -97,6 +98,48 @@ layer("AppReviewStore", (it) => {
         (yield* store.listForThread(threadId)).map((record) => record.id),
         [legacyId, started.id],
       );
+    }),
+  );
+
+  it.effect("lists every thread's reviews by latest change, summarized", () =>
+    Effect.gen(function* () {
+      const store = yield* AppReviewStore.AppReviewStore;
+      const first = ThreadId.make("thread-recent-1");
+      const second = ThreadId.make("thread-recent-2");
+      const older = yield* store.start({ threadId: first, scope: "e2e", brief: "Sign in" });
+      yield* TestClock.adjust("1 minute");
+      const newer = yield* store.start({ threadId: second, scope: "browser" });
+      yield* TestClock.adjust("1 minute");
+      yield* store.update({ threadId: first }, (record) =>
+        Effect.succeed({
+          ...record,
+          status: "failed" as const,
+          document: {
+            ...record.document,
+            verdict: "failed" as const,
+            summary: "x".repeat(400),
+            checks: [
+              { id: "a", label: "Loads", status: "passed" as const, notes: "" },
+              { id: "b", label: "Saves", status: "failed" as const, notes: "" },
+            ],
+          },
+        }),
+      );
+
+      const recent = (yield* store.listRecent({})).filter(
+        (summary) => summary.id === older.id || summary.id === newer.id,
+      );
+      assert.deepStrictEqual(
+        recent.map((summary) => summary.id),
+        [older.id, newer.id],
+      );
+      const [changed] = recent;
+      assert.strictEqual(changed?.sourceThreadId, first);
+      assert.strictEqual(changed?.brief, "Sign in");
+      assert.strictEqual(changed?.verdict, "failed");
+      assert.strictEqual(changed?.summary.length, 280);
+      assert.strictEqual(changed?.checkCount, 2);
+      assert.strictEqual(changed?.failedCheckCount, 1);
     }),
   );
 

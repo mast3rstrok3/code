@@ -2150,6 +2150,29 @@ function OpenCommandPaletteDialog(props: {
     });
   }
 
+  actionItems.push(
+    {
+      kind: "action",
+      value: "action:app-stacks",
+      searchTerms: ["app stacks", "stack", "kubernetes", "pods", "preview", "frontend", "url"],
+      title: gt`Open App Stacks`,
+      icon: <LayersIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/app-stacks", search: {} });
+      },
+    },
+    {
+      kind: "action",
+      value: "action:app-reviews",
+      searchTerms: ["app reviews", "review", "e2e", "evidence", "verification"],
+      title: gt`Open App Reviews`,
+      icon: <ClipboardCheckIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/app-reviews", search: {} });
+      },
+    },
+  );
+
   actionItems.push({
     kind: "action",
     value: "action:usage",

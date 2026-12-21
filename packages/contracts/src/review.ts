@@ -4,6 +4,7 @@ import {
   IsoDateTime,
   NonBlankString,
   NonNegativeInt,
+  PositiveInt,
   ThreadId,
   TrimmedNonEmptyString,
   TurnId,
@@ -199,6 +200,28 @@ export const AppReviewRecord = Schema.Struct({
   updatedAt: IsoDateTime,
 });
 export type AppReviewRecord = typeof AppReviewRecord.Type;
+
+/** One review in the environment-wide list: enough to pick it, without its evidence. */
+export const AppReviewSummary = Schema.Struct({
+  id: AppReviewId,
+  sourceThreadId: ThreadId,
+  reviewThreadId: ThreadId,
+  status: AppReviewStatus,
+  verdict: AppReviewVerdict,
+  brief: Schema.String,
+  summary: Schema.String,
+  checkCount: NonNegativeInt,
+  failedCheckCount: NonNegativeInt,
+  findingCount: NonNegativeInt,
+  createdAt: IsoDateTime,
+  updatedAt: IsoDateTime,
+});
+export type AppReviewSummary = typeof AppReviewSummary.Type;
+
+export const AppReviewListRecentInput = Schema.Struct({
+  limit: Schema.optional(PositiveInt.check(Schema.isLessThanOrEqualTo(500))),
+});
+export type AppReviewListRecentInput = typeof AppReviewListRecentInput.Type;
 
 export class AppReviewError extends Schema.TaggedError<AppReviewError>()("AppReviewError", {
   reviewId: Schema.optional(AppReviewId),

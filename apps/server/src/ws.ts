@@ -5018,6 +5018,7 @@ const layerWsRpc = (
                 Effect.as(appReviews.subscribeThread(input.threadId)),
               ),
             ),
+          [WS_METHODS.appReviewListRecent]: (input) => appReviews.listRecent(input),
           [WS_METHODS.previewOpen]: (input) => previewManager.open(input),
           [WS_METHODS.previewResize]: (input) => previewManager.resize(input),
           [WS_METHODS.previewAdjust]: (input) => previewManager.adjust(input),
