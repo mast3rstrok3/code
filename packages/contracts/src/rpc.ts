@@ -192,7 +192,9 @@ import {
 } from "./git.ts";
 import {
   AppReviewError,
+  AppReviewListRecentInput,
   AppReviewRecord,
+  AppReviewSummary,
   ReviewBranchCommitsInput,
   ReviewBranchCommitsResult,
   ReviewDiffFileContentsInput,
@@ -666,6 +668,7 @@ export const WS_METHODS = {
   reviewGetDiffPreview: "review.getDiffPreview",
   reviewGetDiffFileContents: "review.getDiffFileContents",
   appReviewSubscribeThread: "appReview.subscribeThread",
+  appReviewListRecent: "appReview.listRecent",
 
   terminalOpen: "terminal.open",
   terminalAttach: "terminal.attach",
@@ -2274,6 +2277,13 @@ const WsAppReviewSubscribeThreadRpc = Rpc.make(WS_METHODS.appReviewSubscribeThre
   stream: true,
 });
 
+/** The environment's App Reviews across threads, newest change first. */
+const WsAppReviewListRecentRpc = Rpc.make(WS_METHODS.appReviewListRecent, {
+  payload: AppReviewListRecentInput,
+  success: Schema.Array(AppReviewSummary),
+  error: Schema.Union([AppReviewError, EnvironmentAuthorizationError]),
+});
+
 export const WsReviewGetDiffFileContentsRpc = Rpc.make(WS_METHODS.reviewGetDiffFileContents, {
   payload: ReviewDiffFileContentsInput,
   success: ReviewDiffFileContentsResult,
@@ -3258,6 +3268,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsReviewGetDiffPreviewRpc,
   WsReviewGetDiffFileContentsRpc,
   WsAppReviewSubscribeThreadRpc,
+  WsAppReviewListRecentRpc,
   WsTerminalOpenRpc,
   WsTerminalAttachRpc,
   WsTerminalObserveRpc,
