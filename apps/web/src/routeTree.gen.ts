@@ -24,6 +24,8 @@ import { Route as ChatSettingsRouteImport } from './routes/_chat.settings'
 import { Route as ChatPullRequestsRouteImport } from './routes/_chat.pull-requests'
 import { Route as ChatNewRouteImport } from './routes/_chat.new'
 import { Route as ChatIssuesRouteImport } from './routes/_chat.issues'
+import { Route as ChatAppStacksRouteImport } from './routes/_chat.app-stacks'
+import { Route as ChatAppReviewsRouteImport } from './routes/_chat.app-reviews'
 import { Route as ThreadsEnvironmentIdThreadIdRouteImport } from './routes/threads.$environmentId.$threadId'
 import { Route as ChatSettingsWorktreesRouteImport } from './routes/_chat.settings.worktrees'
 import { Route as ChatSettingsVoiceRouteImport } from './routes/_chat.settings.voice'
@@ -132,6 +134,16 @@ const ChatNewRoute = ChatNewRouteImport.update({
 const ChatIssuesRoute = ChatIssuesRouteImport.update({
   id: '/issues',
   path: '/issues',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatAppStacksRoute = ChatAppStacksRouteImport.update({
+  id: '/app-stacks',
+  path: '/app-stacks',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatAppReviewsRoute = ChatAppReviewsRouteImport.update({
+  id: '/app-reviews',
+  path: '/app-reviews',
   getParentRoute: () => ChatRoute,
 } as any)
 const ThreadsEnvironmentIdThreadIdRoute =
@@ -327,6 +339,8 @@ export interface FileRoutesByFullPath {
   '/guest': typeof GuestRoute
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
+  '/app-reviews': typeof ChatAppReviewsRoute
+  '/app-stacks': typeof ChatAppStacksRoute
   '/issues': typeof ChatIssuesRoute
   '/new': typeof ChatNewRoute
   '/pull-requests': typeof ChatPullRequestsRoute
@@ -377,6 +391,8 @@ export interface FileRoutesByTo {
   '/guest': typeof GuestRoute
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
+  '/app-reviews': typeof ChatAppReviewsRoute
+  '/app-stacks': typeof ChatAppStacksRoute
   '/issues': typeof ChatIssuesRoute
   '/new': typeof ChatNewRoute
   '/pull-requests': typeof ChatPullRequestsRoute
@@ -430,6 +446,8 @@ export interface FileRoutesById {
   '/guest': typeof GuestRoute
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
+  '/_chat/app-reviews': typeof ChatAppReviewsRoute
+  '/_chat/app-stacks': typeof ChatAppStacksRoute
   '/_chat/issues': typeof ChatIssuesRoute
   '/_chat/new': typeof ChatNewRoute
   '/_chat/pull-requests': typeof ChatPullRequestsRoute
@@ -484,6 +502,8 @@ export interface FileRouteTypes {
     | '/guest'
     | '/pair'
     | '/welcome'
+    | '/app-reviews'
+    | '/app-stacks'
     | '/issues'
     | '/new'
     | '/pull-requests'
@@ -534,6 +554,8 @@ export interface FileRouteTypes {
     | '/guest'
     | '/pair'
     | '/welcome'
+    | '/app-reviews'
+    | '/app-stacks'
     | '/issues'
     | '/new'
     | '/pull-requests'
@@ -586,6 +608,8 @@ export interface FileRouteTypes {
     | '/guest'
     | '/pair'
     | '/welcome'
+    | '/_chat/app-reviews'
+    | '/_chat/app-stacks'
     | '/_chat/issues'
     | '/_chat/new'
     | '/_chat/pull-requests'
@@ -748,6 +772,20 @@ declare module '@tanstack/react-router' {
       path: '/issues'
       fullPath: '/issues'
       preLoaderRoute: typeof ChatIssuesRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/app-stacks': {
+      id: '/_chat/app-stacks'
+      path: '/app-stacks'
+      fullPath: '/app-stacks'
+      preLoaderRoute: typeof ChatAppStacksRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/app-reviews': {
+      id: '/_chat/app-reviews'
+      path: '/app-reviews'
+      fullPath: '/app-reviews'
+      preLoaderRoute: typeof ChatAppReviewsRouteImport
       parentRoute: typeof ChatRoute
     }
     '/threads/$environmentId/$threadId': {
@@ -1071,6 +1109,8 @@ const ChatSettingsRouteWithChildren = ChatSettingsRoute._addFileChildren(
 )
 
 interface ChatRouteChildren {
+  ChatAppReviewsRoute: typeof ChatAppReviewsRoute
+  ChatAppStacksRoute: typeof ChatAppStacksRoute
   ChatIssuesRoute: typeof ChatIssuesRoute
   ChatNewRoute: typeof ChatNewRoute
   ChatPullRequestsRoute: typeof ChatPullRequestsRoute
@@ -1084,6 +1124,8 @@ interface ChatRouteChildren {
 }
 
 const ChatRouteChildren: ChatRouteChildren = {
+  ChatAppReviewsRoute: ChatAppReviewsRoute,
+  ChatAppStacksRoute: ChatAppStacksRoute,
   ChatIssuesRoute: ChatIssuesRoute,
   ChatNewRoute: ChatNewRoute,
   ChatPullRequestsRoute: ChatPullRequestsRoute,

@@ -1,5 +1,3 @@
-import { useHandleNewThread } from "~/hooks/useHandleNewThread";
-import { useRightPanelStore } from "~/rightPanelStore";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -247,7 +245,6 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const hasMcpFailures = useAtomValue(hasMcpFailuresAtom);
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
-  const { routeThreadRef } = useHandleNewThread();
   const [hiddenEntries] = useHiddenNavigationEntries();
   const closeMobileSidebar = () => {
     if (isMobile) {
@@ -284,22 +281,22 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
 
   return (
     <>
-      {!isOnUtilityPage && routeThreadRef ? (
+      {!isOnUtilityPage ? (
         <SidebarMenu className="flex-row items-center">
           <SidebarUtilityItem
             icon={<LayersIcon />}
-            label={gt`App Stack`}
+            label={gt`App Stacks`}
             onClick={() => {
               closeMobileSidebar();
-              useRightPanelStore.getState().open(routeThreadRef, "app-stack");
+              void navigate({ to: "/app-stacks", search: {} });
             }}
           />
           <SidebarUtilityItem
             icon={<ClipboardCheckIcon />}
-            label={gt`App Review`}
+            label={gt`App Reviews`}
             onClick={() => {
               closeMobileSidebar();
-              useRightPanelStore.getState().open(routeThreadRef, "app-review");
+              void navigate({ to: "/app-reviews", search: {} });
             }}
           />
         </SidebarMenu>

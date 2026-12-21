@@ -13,6 +13,7 @@ import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import type { ProjectionRepositoryError } from "../Errors.ts";
 
@@ -40,6 +41,18 @@ export const ListProjectionThreadAppReviewsByThreadInput = Schema.Struct({
 });
 export type ListProjectionThreadAppReviewsByThreadInput =
   typeof ListProjectionThreadAppReviewsByThreadInput.Type;
+
+export const ListRecentProjectionThreadAppReviewsInput = Schema.Struct({
+  limit: Schema.Int,
+});
+export type ListRecentProjectionThreadAppReviewsInput =
+  typeof ListRecentProjectionThreadAppReviewsInput.Type;
+
+/** A review row without its evidence, which carries every screenshot and test result. */
+export const ProjectionThreadAppReviewHeader = ProjectionThreadAppReview.mapFields(
+  Struct.omit(["evidence"]),
+);
+export type ProjectionThreadAppReviewHeader = typeof ProjectionThreadAppReviewHeader.Type;
 
 export function appReviewRecordToProjection(record: AppReviewRecord): ProjectionThreadAppReview {
   return {
@@ -82,6 +95,10 @@ export interface ProjectionThreadAppReviewRepositoryShape {
   readonly listByThreadId: (
     input: ListProjectionThreadAppReviewsByThreadInput,
   ) => Effect.Effect<ReadonlyArray<ProjectionThreadAppReview>, ProjectionRepositoryError>;
+  /** Every thread's reviews, most recently changed first. */
+  readonly listRecent: (
+    input: ListRecentProjectionThreadAppReviewsInput,
+  ) => Effect.Effect<ReadonlyArray<ProjectionThreadAppReviewHeader>, ProjectionRepositoryError>;
 }
 
 export class ProjectionThreadAppReviewRepository extends Context.Service<

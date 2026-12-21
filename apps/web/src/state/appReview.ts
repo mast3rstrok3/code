@@ -1,5 +1,5 @@
 import { createAppReviewEnvironmentAtoms } from "@t3tools/client-runtime/state/app-review";
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { useEnvironmentQuery } from "./query";
@@ -15,5 +15,12 @@ export function useThreadAppReviews(ref: ScopedThreadRef | null) {
           environmentId: ref.environmentId,
           input: { threadId: ref.threadId },
         }),
+  );
+}
+
+/** Every thread's App Reviews in the environment, most recently changed first. */
+export function useRecentAppReviews(environmentId: EnvironmentId | null) {
+  return useEnvironmentQuery(
+    environmentId === null ? null : appReviewEnvironment.recent({ environmentId, input: {} }),
   );
 }

@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg, T, useGT } from "gt-react";
 import {
   type AppStack,
   type AppStackBundlePlanMember,
@@ -19,7 +19,6 @@ import {
   ChevronRightIcon,
   CopyIcon,
   CornerLeftUpIcon,
-  ExternalLinkIcon,
   FolderIcon,
   InfoIcon,
   KeyRoundIcon,
@@ -38,7 +37,7 @@ import {
   TriangleAlertIcon,
   XIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { openUrlInPreview } from "~/browser/openFileInPreview";
@@ -60,7 +59,6 @@ import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { Input } from "./ui/input";
 import { Toggle, ToggleGroup } from "./ui/toggle-group";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";
 import {
   APP_STACK_VARIANTS,
   appStackDisplayName,
@@ -106,9 +104,10 @@ import {
 
 const KUBERNETES_NAMESPACE_MAX_LENGTH = 63;
 
+// The thread fields are null on the App Stacks page, which belongs to no thread.
 interface AppStackPanelProps {
   readonly environmentId: EnvironmentId;
-  readonly threadRef: ScopedThreadRef;
+  readonly threadRef: ScopedThreadRef | null;
   readonly activeThread: {
     readonly branch: string | null;
     readonly worktreePath: string | null;
@@ -117,10 +116,10 @@ interface AppStackPanelProps {
     readonly title: string;
     readonly workspaceRoot: string;
     readonly environmentId: EnvironmentId;
-  };
-  readonly workspaceRoot: string;
+  } | null;
+  readonly workspaceRoot: string | null;
   readonly gitCwd: string | null;
-  readonly openPreview: OpenPreviewMutation;
+  readonly openPreview: OpenPreviewMutation | null;
 }
 
 interface StartPathChoice {
@@ -209,6 +208,63 @@ function EmptyPanelState(props: { readonly title: string; readonly description: 
   );
 }
 
+/** A URL the stack serves, written out so it can be read, copied and opened. */
+function StackUrl(props: { readonly label: string; readonly url: string }) {
+  const gt = useGT();
+  const { copyToClipboard, isCopied } = useCopyToClipboard({
+    target: {
+      target: "stack URL",
+      unavailableMessage: msg("Clipboard API is unavailable while copying the stack URL."),
+      failureMessage: msg("Failed to copy the stack URL to the clipboard."),
+    },
+  });
+  return (
+    <div className="flex min-w-0 items-start gap-1">
+      <a
+        href={props.url}
+        target="_blank"
+        rel="noreferrer"
+        className="min-w-0 flex-1 break-all font-mono text-2xs leading-5 text-primary hover:underline"
+        aria-label={gt`Open ${{ label: props.label }}: ${{ url: props.url }}`}
+      >
+        {props.url}
+      </a>
+      <Button
+        size="icon-xs"
+        variant="ghost"
+        onClick={() => copyToClipboard(props.url)}
+        aria-label={gt`Copy the ${{ label: props.label }} URL`}
+      >
+        {isCopied ? <CheckIcon className="size-3" /> : <CopyIcon className="size-3" />}
+      </Button>
+    </div>
+  );
+}
+
+/** The stack's frontend, or each bundled app's frontend, shown even while the row is collapsed. */
+function StackFrontendUrls(props: { readonly targets: ReadonlyArray<AppStack> }) {
+  const links = props.targets.flatMap((target) => {
+    const preview = primaryPreviewForStack(target);
+    if (preview === null) return [];
+    const label =
+      props.targets.length > 1 && target.app
+        ? `${target.app} ${preview.serviceName}`
+        : preview.serviceName;
+    return [{ key: `${target.id}:${preview.url}`, label, url: preview.url }];
+  });
+  if (links.length === 0) return null;
+  return (
+    <div className="mt-2 space-y-0.5">
+      {links.map((link) => (
+        <div key={link.key} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2">
+          <span className="text-2xs leading-5 text-muted-foreground">{link.label}</span>
+          <StackUrl label={link.label} url={link.url} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function StackServices({ stack }: { readonly stack: AppStack }) {
   const services = stack.services ?? [];
   if (services.length === 0) {
@@ -219,36 +275,14 @@ function StackServices({ stack }: { readonly stack: AppStack }) {
       {services.map((service) => {
         const previewUrl = previewUrlForService(service, stack);
         return (
-          <div
-            key={service.name}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md bg-muted/40 px-2 py-1.5"
-          >
-            <div className="min-w-0">
-              <div className="truncate text-xs font-medium">{service.name}</div>
-              <div className="truncate text-2xs text-muted-foreground">
-                {service.status}
-                {service.containerPort ? ` · :${service.containerPort}` : ""}
-                {service.health ? ` · ${service.health}` : ""}
-              </div>
+          <div key={service.name} className="min-w-0 rounded-md bg-muted/40 px-2 py-1.5">
+            <div className="truncate text-xs font-medium">{service.name}</div>
+            <div className="truncate text-2xs text-muted-foreground">
+              {service.status}
+              {service.containerPort ? ` · :${service.containerPort}` : ""}
+              {service.health ? ` · ${service.health}` : ""}
             </div>
-            {previewUrl ? (
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <a
-                      href={previewUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-                      aria-label={`Open ${service.name}`}
-                    />
-                  }
-                >
-                  <ExternalLinkIcon className="size-3.5" />
-                </TooltipTrigger>
-                <TooltipPopup side="top">{previewUrl}</TooltipPopup>
-              </Tooltip>
-            ) : null}
+            {previewUrl ? <StackUrl label={service.name} url={previewUrl} /> : null}
           </div>
         );
       })}
@@ -280,40 +314,43 @@ function StackTestPasswordButton(props: { readonly password: string; readonly st
   );
 }
 
-function PlatformMembers(props: { readonly members: ReadonlyArray<AppStack> }) {
+/** The apps a platform record started, each with its services, URLs and pods. */
+function PlatformMembers(props: {
+  readonly members: ReadonlyArray<AppStack>;
+  readonly inspectedStackId: string | null;
+  readonly onInspect: (member: AppStack) => void;
+  readonly renderInspect: (member: AppStack) => ReactNode;
+}) {
+  const gt = useGT();
   if (props.members.length === 0) {
     return <div className="text-xs text-muted-foreground">No apps reported.</div>;
   }
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-3">
       {props.members.map((member) => {
-        const preview = primaryPreviewForStack(member);
+        const name = member.app ?? member.id;
+        const inspected = props.inspectedStackId === member.id;
         return (
-          <div
-            key={member.id}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md bg-muted/40 px-2 py-1.5"
-          >
-            <div className="min-w-0">
-              <div className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate text-xs font-medium">{member.app ?? member.id}</span>
-                <StatusBadge status={member.status} />
-              </div>
-              <div className="truncate text-2xs text-muted-foreground">
+          <div key={member.id} className="space-y-2">
+            <div className="flex min-w-0 items-center gap-1.5">
+              <span className="truncate text-xs font-medium">{name}</span>
+              <StatusBadge status={member.status} />
+              <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">
                 {member.namespace ? `namespace ${member.namespace}` : "namespace pending"}
-                {preview ? ` · ${preview.url}` : ""}
-              </div>
-            </div>
-            {preview ? (
-              <a
-                href={preview.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-                aria-label={`Open ${member.app ?? member.id}`}
+              </span>
+              <Button
+                size="xs"
+                variant="ghost"
+                onClick={() => props.onInspect(member)}
+                data-pressed={inspected ? "" : undefined}
+                aria-label={gt`Inspect Kubernetes pods and logs for ${{ name }}`}
               >
-                <ExternalLinkIcon className="size-3.5" />
-              </a>
-            ) : null}
+                <Rows3Icon className="size-3.5" />
+                <T>Pods</T>
+              </Button>
+            </div>
+            <StackServices stack={member} />
+            {inspected ? props.renderInspect(member) : null}
           </div>
         );
       })}
@@ -467,27 +504,12 @@ function StackKubernetesInspect(props: {
                     {owner ? ` · ${owner}` : ""}
                   </span>
                 </button>
-                <span className="flex shrink-0 items-center gap-1">
-                  {preview ? (
-                    <Tooltip>
-                      <TooltipTrigger
-                        render={
-                          <a
-                            href={preview.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-                            aria-label={`Open ${preview.serviceName}`}
-                          />
-                        }
-                      >
-                        <ExternalLinkIcon className="size-3.5" />
-                      </TooltipTrigger>
-                      <TooltipPopup side="top">{preview.url}</TooltipPopup>
-                    </Tooltip>
-                  ) : null}
-                  <PodPhaseBadge phase={pod.phase} />
-                </span>
+                <PodPhaseBadge phase={pod.phase} />
+                {preview ? (
+                  <div className="col-span-2">
+                    <StackUrl label={preview.serviceName} url={preview.url} />
+                  </div>
+                ) : null}
               </div>
             );
           })}
@@ -555,13 +577,16 @@ function StackKubernetesInspect(props: {
 }
 
 export function AppStackPanel(props: AppStackPanelProps) {
+  const gt = useGT();
   const currentWorktreePath = useMemo(
     () =>
       resolveCurrentStackPath({
         activeThreadWorktreePath: props.activeThread?.worktreePath,
         gitCwd: props.gitCwd,
         workspaceRoot: props.workspaceRoot,
-      }) ?? props.workspaceRoot,
+      }) ??
+      props.workspaceRoot ??
+      "",
     [props.activeThread?.worktreePath, props.gitCwd, props.workspaceRoot],
   );
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -596,7 +621,10 @@ export function AppStackPanel(props: AppStackPanelProps) {
   const [selectedPodName, setSelectedPodName] = useState<string | null>(null);
   const [selectedContainerName, setSelectedContainerName] = useState<string | null>(null);
   const serverConfigs = useServerConfigs();
-  const previewSupported = isPreviewSupportedInRuntime(serverConfigs.get(props.environmentId));
+  const previewSupported =
+    props.threadRef !== null &&
+    props.openPreview !== null &&
+    isPreviewSupportedInRuntime(serverConfigs.get(props.environmentId));
 
   useEffect(() => {
     const normalizedCurrentPath = normalizeWorktreePath(currentWorktreePath);
@@ -662,7 +690,7 @@ export function AppStackPanel(props: AppStackPanelProps) {
           environmentId: props.environmentId,
           input: {
             partialPath: browsePath,
-            cwd: props.workspaceRoot,
+            ...(props.workspaceRoot ? { cwd: props.workspaceRoot } : {}),
           },
         })
       : null,
@@ -1079,7 +1107,7 @@ export function AppStackPanel(props: AppStackPanelProps) {
 
   const openPreview = useCallback(
     async (candidate: PreviewCandidate) => {
-      if (!previewSupported) return;
+      if (!previewSupported || props.threadRef === null || props.openPreview === null) return;
       setActionError(null);
       const result = await openUrlInPreview({
         threadRef: props.threadRef,
@@ -1178,9 +1206,17 @@ export function AppStackPanel(props: AppStackPanelProps) {
         else next.add(stack.id);
         return next;
       });
-      if (collapsing && inspectedStackId === stack.id) setInspectedStackId(null);
+      if (
+        collapsing &&
+        (inspectedStackId === stack.id ||
+          appStackPlatformMembers(stack, listedStacks).some(
+            (member) => member.id === inspectedStackId,
+          ))
+      ) {
+        setInspectedStackId(null);
+      }
     },
-    [expandedStackIds, inspectedStackId],
+    [expandedStackIds, inspectedStackId, listedStacks],
   );
 
   const toggleStackSelected = useCallback(
@@ -1203,8 +1239,34 @@ export function AppStackPanel(props: AppStackPanelProps) {
     [pendingActions, visibleStacks],
   );
 
+  const renderInspect = (target: AppStack) => (
+    <StackKubernetesInspect
+      stack={target}
+      pods={podsQuery.data?.pods ?? []}
+      podsError={podsQuery.error}
+      podsPending={podsQuery.isPending}
+      logs={podLogsQuery.data}
+      logsError={podLogsQuery.error}
+      logsPending={podLogsQuery.isPending}
+      selectedPodName={selectedPod?.name ?? selectedPodName}
+      selectedContainerName={selectedLogContainerName}
+      onSelectPod={selectPod}
+      onSelectContainer={setSelectedContainerName}
+      onRefresh={() => {
+        podsQuery.refresh();
+        podLogsQuery.refresh();
+      }}
+    />
+  );
+
   const renderStackRow = (stack: AppStack) => {
-    const preview = primaryPreviewForStack(stack);
+    const isPlatform = stack.platform === true;
+    const platformMembers = appStackPlatformMembers(stack, listedStacks);
+    // A platform record serves nothing itself; its first app's frontend stands in.
+    const preview =
+      [stack, ...platformMembers]
+        .map(primaryPreviewForStack)
+        .find((candidate) => candidate !== null) ?? null;
     const pendingAction = pendingActions.get(stack.id);
     const inspectSelected = inspectedStackId === stack.id;
     const expanded = expandedStackIds.has(stack.id);
@@ -1214,7 +1276,6 @@ export function AppStackPanel(props: AppStackPanelProps) {
     const bundleApps = appStackBundleApps(stack, listedStacks);
     const variant = stack.variant ?? appStackVariantForComposePath(stack.composePath);
     const stackName = displayStackName(stack);
-    const isPlatform = stack.platform === true;
     // A stopped bundle starts again in its shape; a plain start would drop
     // the other apps and the services it left out.
     const startsByRestart =
@@ -1327,33 +1388,23 @@ export function AppStackPanel(props: AppStackPanelProps) {
           </div>
         </div>
 
+        <div className="ml-11">
+          <StackFrontendUrls targets={isPlatform ? platformMembers : [stack]} />
+        </div>
+
         {expanded ? (
           <div className="mt-3 border-t border-border/70 pt-3">
             <div className="flex flex-wrap items-center gap-1">
-              {preview ? (
-                <>
-                  <Button
-                    size="xs"
-                    variant="ghost"
-                    render={<a href={preview.url} target="_blank" rel="noreferrer" />}
-                    title={preview.url}
-                    aria-label={`Open ${preview.serviceName} for ${stackName} externally`}
-                  >
-                    <ExternalLinkIcon className="size-3.5" />
-                    Preview
-                  </Button>
-                  {previewSupported ? (
-                    <Button
-                      size="xs"
-                      variant="ghost"
-                      onClick={() => void openPreview(preview)}
-                      aria-label={`Open ${preview.serviceName} for ${stackName} in the browser panel`}
-                    >
-                      <PanelRightIcon className="size-3.5" />
-                      Browser
-                    </Button>
-                  ) : null}
-                </>
+              {preview && previewSupported ? (
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => void openPreview(preview)}
+                  aria-label={gt`Open ${{ service: preview.serviceName }} for ${{ stackName }} in the browser panel`}
+                >
+                  <PanelRightIcon className="size-3.5" />
+                  <T>Browser</T>
+                </Button>
               ) : null}
               {stack.testPassword ? (
                 <StackTestPasswordButton password={stack.testPassword} stackName={stackName} />
@@ -1428,30 +1479,17 @@ export function AppStackPanel(props: AppStackPanelProps) {
             ) : null}
             <div className="mt-3">
               {isPlatform ? (
-                <PlatformMembers members={appStackPlatformMembers(stack, listedStacks)} />
+                <PlatformMembers
+                  members={platformMembers}
+                  inspectedStackId={inspectedStackId}
+                  onInspect={toggleInspectStack}
+                  renderInspect={renderInspect}
+                />
               ) : (
                 <StackServices stack={stack} />
               )}
             </div>
-            {inspectSelected && !isPlatform ? (
-              <StackKubernetesInspect
-                stack={stack}
-                pods={podsQuery.data?.pods ?? []}
-                podsError={podsQuery.error}
-                podsPending={podsQuery.isPending}
-                logs={podLogsQuery.data}
-                logsError={podLogsQuery.error}
-                logsPending={podLogsQuery.isPending}
-                selectedPodName={selectedPod?.name ?? selectedPodName}
-                selectedContainerName={selectedLogContainerName}
-                onSelectPod={selectPod}
-                onSelectContainer={setSelectedContainerName}
-                onRefresh={() => {
-                  podsQuery.refresh();
-                  podLogsQuery.refresh();
-                }}
-              />
-            ) : null}
+            {inspectSelected && !isPlatform ? renderInspect(stack) : null}
           </div>
         ) : null}
       </div>
@@ -1477,7 +1515,7 @@ export function AppStackPanel(props: AppStackPanelProps) {
               App Stack
             </div>
             <div className="mt-1 truncate text-xs text-muted-foreground">
-              {props.activeProject.title}
+              {props.activeProject?.title ?? gt`Every stack in this environment`}
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1">
@@ -1524,7 +1562,7 @@ export function AppStackPanel(props: AppStackPanelProps) {
                 <div className="min-w-0">
                   <div className="text-sm font-medium">New Stack</div>
                   <div className="mt-1 truncate text-xs text-muted-foreground">
-                    {props.activeProject.title}
+                    {props.activeProject?.title ?? gt`Any worktree in this environment`}
                   </div>
                 </div>
                 <Button
