@@ -10,6 +10,7 @@ import type { DetailRoutes } from "../../routes.ts";
 import { refreshAssetUrl } from "../../state/assets.ts";
 import { ActivityIndicator } from "../../ui/ActivityIndicator.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
+import { useBottomInset } from "../../ui/bottomInsets.ts";
 import { useSafeArea } from "../../ui/safeArea.ts";
 import { useTheme } from "../../ui/theme.ts";
 import { WebView } from "../../ui/WebView.tsx";
@@ -37,7 +38,8 @@ export function AppReviewReplayScreen() {
 
 function ReplayPlayer(props: { readonly params: ReplayParams; readonly onRetry: () => void }) {
   const m = useMessages();
-  const insets = useSafeArea("bottom", "left", "right");
+  const insets = useSafeArea("left", "right");
+  const bottomInset = useBottomInset();
   const { environmentId, source } = props.params;
   const resource = "resource" in source ? source.resource : null;
   const [playerUrl, setPlayerUrl] = useState(() =>
@@ -87,7 +89,7 @@ function ReplayPlayer(props: { readonly params: ReplayParams; readonly onRetry: 
     <View
       layout={{
         flex: 1,
-        paddingBottom: insets.bottom,
+        paddingBottom: bottomInset,
         paddingLeft: insets.left,
         paddingRight: insets.right,
       }}
