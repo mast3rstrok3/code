@@ -3614,7 +3614,10 @@
     [
       "count",
       "plural",
-      { "one": ["Worktree criado: ", ["list"]], "other": ["Worktrees criados: ", ["list"]] }
+      {
+        "one": ["Worktree criado: ", ["list"]],
+        "other": ["Worktrees criados: ", ["list"]]
+      }
     ]
   ],
   "617b5d43589a085d": "Este worktree",
@@ -3744,10 +3747,6 @@
   "b194c0c461e28712": ["Feedback enviado para a OpenAI.\n\nID da thread: `", ["feedbackId"], "`"],
   "a1dbcb6bfbe48af8": ["Não foi possível enviar o feedback para a OpenAI.\n\n", ["errorMessage"]],
   "4f6f8b15315d1da7": "Ocorreu um erro.",
-  "7c3356f5c9b20257": "<1min",
-  "be0b1613de92e6ea": [["count"], "min"],
-  "2623428ac6566efa": [["count"], "h"],
-  "0494da6b334ce1dc": [["count"], "d"],
   "99176868269d7231": "Mais",
   "768276567a03861e": "Concluir",
   "9d8419ae066f8832": "Reordenar",
@@ -6220,36 +6219,6 @@
   "6201064c845571c1": "Reconecte-se ao ambiente e tente novamente.",
   "973ddef4f49f2163": "Dispositivo",
   "8d7d4c2cb1e435e6": ["Tentando o provedor novamente (", ["progress"], ")"],
-  "bbcaa620cee86923": [
-    [
-      "attempt",
-      "plural",
-      {
-        "one": ["Provedor recuperado (", ["progress"], " tentativas)"],
-        "other": ["Provedor recuperado (", ["progress"], " tentativas)"]
-      }
-    ]
-  ],
-  "4eabca0c205a03e4": [
-    [
-      "attempt",
-      "plural",
-      {
-        "one": ["Limite de uso atingido após ", ["progress"], " tentativas"],
-        "other": ["Limite de uso atingido após ", ["progress"], " tentativas"]
-      }
-    ]
-  ],
-  "16c4ec04bb4ced1f": [
-    [
-      "attempt",
-      "plural",
-      {
-        "one": ["Erro do provedor após ", ["progress"], " tentativas"],
-        "other": ["Erro do provedor após ", ["progress"], " tentativas"]
-      }
-    ]
-  ],
   "aa136a6a72e0aa8b": ["Novas tentativas no provedor interrompidas (", ["progress"], ")"],
   "e30ed48a0b98a0ca": ["Tentando novamente em ", ["delay"], "ms."],
   "6a566abbb26c0730": ["Tentando novamente em ", ["delay"], "s."],
@@ -8513,7 +8482,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitação de alteração", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitação de alteração",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8522,7 +8495,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitações de alteração", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitações de alteração",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9727,7 +9704,6 @@
   "0ebf9046d78c81e0": "Anexar arquivos ou uma pasta",
   "3e04fb123bbf31b4": "Não foi possível salvar o anexo do rascunho localmente, e ele pode se perder ao navegar.",
   "81709882b9996586": "Anexar arquivos",
-  "4b560e8031503fc3": "Anexar arquivos ou uma pasta",
   "5f1018e6ac1d0b37": "Arquivos…",
   "5170ee5a3814cc69": "Pasta…",
   "7f8baa751c911108": "Detalhes do aviso",
@@ -12935,7 +12911,6 @@
   "9d82ebf35bfb4043": "Nada aconteceu aqui ainda.",
   "72676bb6ee0259c2": "Estado",
   "b41dac24853bef0c": "Envolvimento",
-  "5bcb1854d06fdb27": [["hidden"], " ocultos"],
   "e339f34bb2e4ad66": "Qualquer",
   "2b234896c0ffea22": [
     [
@@ -13735,7 +13710,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quer mesclar em ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quer mesclar em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
   "0132728080519974": [
     "Falha ao copiar o link ",
@@ -15394,7 +15379,14 @@
   "90084d8fffa782d8": "Vinculado por você",
   "d7ed527e069220cf": "Criado a partir desta thread",
   "8f6d43742110dd63": "Vinculado pelo agente",
-  "a3d03da7c8b9912e": ["vinculado", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrado na pilha",
   "edd5611a96a67013": "Dispensado",
   "3d6039f3e56f6448": "Aguardando o estado do host",
@@ -15427,10 +15419,24 @@
   "5f029a6440de2840": "Itens vinculados indisponíveis",
   "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculado"], "other": [["count"], " vinculados"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculado"],
+        "other": [["count"], " vinculados"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " aberto"], "other": [["count"], " abertos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aberto"],
+        "other": [["count"], " abertos"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
   "15a560968264b0ed": "Abrir",
@@ -16123,7 +16129,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -16702,7 +16717,6 @@
     "."
   ],
   "366db3049be070cc": "Exposto em todas as interfaces.",
-  "e296d3b314d1ec4c": "Limitado a esta máquina.",
   "792ac45bbfe850bd": "Esta conexão não pode ver nem alterar a exposição na rede.",
   "95fdc73f6ac30759": "O acesso remoto já está configurado. Altere a exposição na rede onde o servidor é iniciado.",
   "a85d67300d52c648": "Só esta máquina pode se conectar. Reinicie com um host que não seja loopback para o pareamento remoto.",
@@ -17695,7 +17709,6 @@
   "8c876bf61f962449": "Mostra uma próxima mensagem prevista no editor vazio após um turno, nos provedores que oferecem suporte. Tab a usa na web e no desktop, Espaço no celular. Cada uma é uma requisição extra em cache no seu plano. Threads abertas podem precisar ser reiniciadas para aplicar uma mudança.",
   "ab8c13ed56c1c28b": "Sugerir próximo prompt",
   "bfe8496c33b2169d": "Compactação em segundo plano",
-  "4674823505f89562": "Os agentes acessam servidores MCP HTTP pelo T3 Code, que faz o login neles e mantém o login fora da configuração do agente. Servidores conectados em outro lugar fazem login de novo aqui. Threads abertas mudam quando o agente reinicia.",
   "889c35cc22f62748": "Gateway MCP",
   "a9a30551ce8c448f": "Hosts de dispositivos Simlock",
   "852caba091be79ab": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta T3 home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
@@ -20870,7 +20883,6 @@
   "599789f783e8fee1": "Sem login",
   "9eac33b5dfe37339": "Não precisa de login. Todo agente o recebe.",
   "c81395b5770debd2": "Não precisa de login. Todo agente deste projeto o recebe.",
-  "df44fd2648fe2216": "Roda nesta máquina; os agentes o iniciam por conta própria.",
   "9707bea3eb79cb1a": "HTTP sem criptografia para outra máquina; o T3 Code não envia login para ele.",
   "87f474254f5564fe": "Desativado nas configurações.",
   "d7bf7c4fdd617190": "Verificando seus servidores MCP…",
@@ -20880,13 +20892,7 @@
   "dd2e77252c30ab9d": "Nenhum servidor MCP configurado neste ambiente.",
   "d2186474e9a34805": "Servidor",
   "e0f1789c4964d62c": "Endereço ou comando",
-  "27e7ad8e58037a82": "O Gateway MCP está desativado, então você não pode fazer login aqui.",
-  "19eb5d33bba23381": "O Gateway MCP está desativado, então os agentes não usam estes logins.",
-  "412211be51fc42c1": "O Gateway MCP está desativado. Ative-o em Labs para usar logins aqui.",
   "96a93da2b0cbb58c": "Abrir Labs",
-  "1513719fec2eab1c": "Conectado",
-  "09699211838572a5": "Precisa de login",
-  "4cfc9c05b5b568d7": "Outros servidores",
   "ce3e67b64d87bb9c": "Saindo…",
   "1982fcdabf3508e7": "O T3 Code encerra a sessão, a menos que outra configuração a utilize.",
   "e1c877654d08f0ac": "Os agentes deixam de recebê-lo do T3 Code.",
@@ -22491,12 +22497,8 @@
   "d1d1a52cef61e4ec": "Padrão",
   "713e62905a105d79": "Rápido",
   "b451c62a2d45932a": "Ultrarrápido",
-  "f8bfe6b9e3a7d662": [
-    ["target"],
-    " mapeia este modelo. Remova-o de \"Aplicar a\" ou limpe o mapeamento dele primeiro."
-  ],
   "bb2db27d3ed868e3": "Mapeie para outro modelo.",
-  "71d97f138542bbf4": [["field"], " é obrigatório em ", ["target"], "."],
+  "71d97f138542bbf4": [["field"], " é obrigatória em ", ["target"], "."],
   "e54f751c41b4342b": "Use números não negativos para os preços.",
   "ffcc98184d347eb2": ["Os mapeamentos de modelos não podem formar um ciclo em ", ["target"], "."],
   "bb73dd0d9c91a45a": "Atualize o servidor para mapear modelos",
@@ -23806,8 +23808,21 @@
   "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
   "6bfbb7478e35f0f6": "dicionário",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
@@ -23831,11 +23846,21 @@
     " nas configurações de Controle de versão."
   ],
   "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Padrão (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Padrão",
   "9074ac3bf0bf490a": [
     "Este login não está mais conectado, então ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " usa a conta padrão."
   ],
   "4e1b110c75783939": "Remover substituição",
@@ -23927,11 +23952,289 @@
   "8e48e8efbc210dcf": "Connect an environment to see its App Stacks.",
   "b6c2265787056e01": [["passed"], "/", ["total"], " checks passed"],
   "8796a4d349ef7058": [
-    ["count", "plural", { "one": [["count"], " finding"], "other": [["count"], " findings"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " finding"],
+        "other": [["count"], " findings"]
+      }
+    ]
   ],
   "c1e12513949f244a": "Back to App Reviews",
   "cd54c4aa02e7b2ea": "App Reviews",
   "038b5a75101a565b": "Loading App Reviews",
   "4f64100018a21fe5": "No App Reviews yet. Ask an agent in a thread to run one.",
-  "a124af770e7cbc74": "Pick a review to read it."
+  "a124af770e7cbc74": "Pick a review to read it.",
+  "cbf47c59b0ae22c4": "Conectado",
+  "a41f942a5d5544d7": "Precisa de login",
+  "c7b3ae5f93e6f973": "Outros servidores",
+  "e68dd637d9cfef4e": "O Gateway MCP está desativado, então você não pode fazer login aqui.",
+  "ebdbdde697bb064d": "O Gateway MCP está desativado, então os agentes não usam estes logins.",
+  "8fe865d8891b046f": "O Gateway MCP está desativado. Ative-o em Labs para usar logins aqui.",
+  "d6064ab3de2ceb9b": "Esquecer esta tentativa de envio?",
+  "95f6e6eb39eb739a": "A entrega não foi confirmada. A mensagem original ainda pode chegar.",
+  "5862b59a59f2ffb3": "Seu rascunho ficará aqui. Se você esquecer esta tentativa, o próximo envio iniciará outro chat lateral.",
+  "2aabcddd7a2b2a6b": [
+    "'",
+    ["name"],
+    "' excede o limite de anexo de ",
+    ["limit"],
+    " MB pelo T3 Connect. Conecte-se por LAN ou Tailscale para anexar arquivos de até ",
+    ["directLimit"],
+    " GB."
+  ],
+  "41bbc658cf19dbe0": [
+    "'",
+    ["name"],
+    "' excede o limite de anexo de ",
+    ["limit"],
+    " MB nesta conexão. Conecte-se por LAN ou Tailscale para anexar arquivos de até ",
+    ["directLimit"],
+    " GB."
+  ],
+  "24d9cbd49d4a3685": "A conexão caiu antes de isto terminar.",
+  "9934be8a15d616f3": [["amount"], " (parcial)"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Provedor recuperado (", ["progress"], " tentativa)"],
+        "other": ["Provedor recuperado (", ["progress"], " tentativas)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Limite de uso atingido após ", ["progress"], " tentativa"],
+        "other": ["Limite de uso atingido após ", ["progress"], " tentativas"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Erro do provedor após ", ["progress"], " tentativa"],
+        "other": ["Erro do provedor após ", ["progress"], " tentativas"]
+      }
+    ]
+  ],
+  "2c9a9539e606d4fd": "Nenhuma thread nos ambientes selecionados",
+  "7bac7ac07f4f49f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Desafixar ", ["count"], " thread?"],
+        "other": ["Desafixar ", ["count"], " threads?"]
+      }
+    ]
+  ],
+  "d6c1accd646153b4": "Essas threads sairão da seção de fixadas.",
+  "4c0c891c91aca1dd": "Não foi possível marcar a thread como não lida",
+  "b2df1f5aabfaddb7": "Adicionar à mensagem",
+  "27418c5d14b935cf": "Use letras, dígitos e sublinhados, começando com uma letra ou sublinhado.",
+  "706af922fb7e59d9": "Esta mensagem já tem uma chave com esse nome.",
+  "cabc718fa1a5c436": "Valor",
+  "34aabf4a37fed1e5": "Adicionar um segredo",
+  "6b9a9acebe42c1e4": "Anexar",
+  "e5c66582b2bd9e12": "Anexar arquivos ou um segredo",
+  "faa1b39d65f7cb62": "Segredo…",
+  "d081e3732b61a373": "Adicionar uma chave ou senha, mantida fora do chat",
+  "9e0d01a5e08c6f0a": "Esta linha é longa demais para leitores de tela. Desative a quebra de linha para lê-la.",
+  "09f1f528b665c4e2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["[blob: ", ["count"], " byte]"],
+        "other": ["[blob: ", ["count"], " bytes]"]
+      }
+    ]
+  ],
+  "f05f9e7ce750bfdf": [
+    ["path"],
+    " mudou no disco enquanto você editava. Abra-o novamente para escolher qual versão manter."
+  ],
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " ocultos"]
+      }
+    ]
+  ],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ arquivos"],
+        "other": [["count"], "+ arquivos"]
+      }
+    ]
+  ],
+  "f81210ecb91f54fd": "Somente esta máquina pode se conectar, além dos seus próprios dispositivos quando o T3 Connect está ativado.",
+  "26cd67453faa971d": "O T3 Code gerencia o login nos servidores MCP HTTP. Se você entrou em outro lugar, entre novamente aqui. Assim que o T3 Code identifica as ferramentas, o Claude inicia os servidores de comandos no primeiro uso. Para iniciar um servidor em todas as sessões, acesse Configurações → Ferramentas. As alterações entram em vigor quando o agente é reiniciado.",
+  "652e3e4292197762": "Só quando uma thread precisar de você",
+  "80a5a5cada75eaa6": "Aprovações, perguntas e falhas. Turnos concluídos ficam em silêncio.",
+  "e3dc3aec2178d44a": "Iniciar a cada sessão do Claude",
+  "500ee9f256ddaf2f": "Certificado não confiável",
+  "75bda118b81be0be": "O T3 Code não conseguiu verificar o certificado TLS do servidor MCP ao consultar as opções de login. Se você usa uma autoridade certificadora privada, defina NODE_EXTRA_CA_CERTS com o caminho do arquivo PEM dessa autoridade e reinicie o servidor do T3 Code.",
+  "ad480c858a398334": "É executado nesta máquina.",
+  "0aa70bdc67e51816": "notificação som silêncio conclusão concluído aprovação resposta falha",
+  "49a7a4ee4cebf518": "Os mapeamentos de modelos não podem formar um ciclo.",
+  "479fd7841e2bcf7c": [["field"], " é obrigatória."],
+  "c3de9d2c72180c5a": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": [
+          ["target"],
+          " mapeia este modelo. Remova-o de \"Aplicar a\" ou limpe o mapeamento dele primeiro."
+        ],
+        "other": [
+          ["target"],
+          " mapeiam este modelo. Remova-os de \"Aplicar a\" ou limpe os mapeamentos deles primeiro."
+        ]
+      }
+    ]
+  ],
+  "8d152cc8a5489b5d": "Valor",
+  "9f42ea1a264a99bd": [
+    "Aberta ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "dd64ea6549b72a54": [
+    "Fechada ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "0ae5631a48a3f69f": [
+    "Atualizado ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "9da2c420fd6b4f71": [
+    "Solicitado ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "6788f89a9d8b676d": [
+    "perguntou ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "82db057fe2984d62": [
+    "respondido ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "87b26e723e2264c4": [
+    "por você, ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "f1acf6250b2122a1": [
+    "por ",
+    ["who"],
+    ", ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "0423fedc1a75d222": [
+    ["workflow"],
+    " · iniciado ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "945d51eefb352167": "Um convidado enviou uma mensagem para esta thread. Revise-a antes de adiar a thread.",
+  "1e7db752035af50b": "Esta thread ainda está iniciando um turno. Tente novamente quando ela estiver em execução.",
+  "0a3aced20df43c2c": "Adicionar máquina ao T3 Connect?",
+  "a45e9ac0fee48bf8": "Revisar",
+  "c92bbabf1eecd3d7": "Solicitações de entrada no T3 Connect",
+  "af82430ae1f4707a": "Mostrar uma notificação quando uma máquina solicitar acesso. Dispensar a notificação ou rejeitar a solicitação silencia novas notificações por 24 horas.",
+  "01a419e11bbdf6df": "Adicionar máquina",
+  "db97f5806fa2df30": "Nome informado"
 }

@@ -31,6 +31,7 @@ import { GroupedSection } from "../../ui/Grouped.tsx";
 import { Icon } from "../../ui/Icon.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
+import { useListBottomPadding } from "../../ui/bottomInsets.ts";
 import { useSafeArea } from "../../ui/safeArea.ts";
 import { SegmentedControl } from "../../ui/SegmentedControl.tsx";
 import { useTheme } from "../../ui/theme.ts";
@@ -104,7 +105,8 @@ export function AppStackLogsScreen() {
   const theme = useTheme();
   const m = useMessages();
   const locale = useFormattingLocale();
-  const insets = useSafeArea("bottom", "left", "right");
+  const insets = useSafeArea("left", "right");
+  const listBottomPadding = useListBottomPadding(24);
   const { environmentId, stackId } = useRoute().params as DetailRoutes["ThreadAppStackLogs"];
   const [tailLines, setTailLines] = useState<TailLines>(300);
   const [search, setSearch] = useState("");
@@ -260,7 +262,7 @@ export function AppStackLogsScreen() {
             left: insets.left + 16,
             right: insets.right + 16,
             top: 12,
-            bottom: insets.bottom + 24,
+            bottom: listBottomPadding,
           }}
           refreshControl={{ refreshing: false, onRefresh: refresh }}
           layout={{ flex: 1 }}

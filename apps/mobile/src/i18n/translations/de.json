@@ -326,7 +326,10 @@
     [
       "count",
       "plural",
-      { "one": [["count"], " aufgezeichneter Test"], "other": [["count"], " aufgezeichnete Tests"] }
+      {
+        "one": [["count"], " aufgezeichneter Test"],
+        "other": [["count"], " aufgezeichnete Tests"]
+      }
     ]
   ],
   "1deb25de4ea1a4d6": "Aufnahme",
@@ -603,7 +606,14 @@
   "b0bd487407ef7cfe": "Nächste Schritte",
   "2fa5d7c2a85dc328": "Keine",
   "7bffbaaa8c6666b1": [
-    ["count", "plural", { "one": [["count"], " Testlauf"], "other": [["count"], " Testläufe"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Testlauf"],
+        "other": [["count"], " Testläufe"]
+      }
+    ]
   ],
   "a94f62bd9dfa9ab5": ["App Reviews · ", ["count"]],
   "86c262218598e263": ["App Review ", ["number"]],
@@ -871,11 +881,6 @@
   "97be0bc26acbaf9b": "Thread konnte nicht verschoben werden",
   "81e765a9d8205e0d": "Der Server dieser Umgebung unterstützt das Neuordnen dieser Threads nicht. Aktualisiere den Server, um sie anzuordnen.",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",
-  "2c48d0c6ee3cc9ec": "jetzt",
-  "be0b1613de92e6ea": [["count"], " Min."],
-  "2623428ac6566efa": [["count"], " Std."],
-  "0494da6b334ce1dc": [["count"], " T."],
-  "740d0e527a516259": [["count"], " Wo."],
   "b4ccae094c938f64": "Erledigter Thread",
   "a8fc51f0b2663813": "Zurückgestellter Thread",
   "01d4c303ea0528cd": "Losgelöster Thread",
@@ -903,8 +908,6 @@
   "49e9fd60a80f16b4": ["Issue-Status, ", ["state"]],
   "10970e64555d9978": "Issue-Status",
   "dba9c00ab2c89e1a": "Unbekannter Autor",
-  "1f2a1a01291a134d": ["Vor ", ["time"], " geschlossen"],
-  "e6b4b5bdcd6e1fdd": ["Vor ", ["time"], " geöffnet"],
   "da726a0e478a93bd": "Bearbeiten",
   "c250e7baa84197cf": "Labels hinzufügen",
   "f44329dc97a47c84": "keine",
@@ -1367,7 +1370,6 @@
     ]
   ],
   "f1a92226021b1db2": "Privat",
-  "635cf59a04929016": ["Vor ", ["time"], " aktualisiert"],
   "d87f14c8d9a1e099": "Übersicht",
   "bbb056dfb2f5537f": "Artefakte",
   "1fbb9b3b758e0d32": "Leitfaden",
@@ -2197,12 +2199,6 @@
   "db330a304b3c7a17": "Nicht verbunden",
   "f642a2c310cf519a": "Geleert.",
   "cb3de01825167957": "Der Cache konnte nicht geleert werden.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads und die Server-Konfiguration unter ",
-    ["path"],
-    " im Cache, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. iOS kann ihn auch leeren, wenn der Speicher knapp wird."
-  ],
   "d08ab04f7b784240": "Umgebungen im Cache",
   "544ce45e6b104f54": "Keine Umgebungen im Cache.",
   "1ad69e8ba2851141": [["environment"], " leeren"],
@@ -4201,7 +4197,6 @@
   "71c5c59d780cc21a": "Sprachtranskription fehlgeschlagen.",
   "d5c3087874b4aaba": "Die Antwort konnte nicht gesendet werden",
   "a39bd5adbd093b60": "Braucht dich",
-  "d468c34ed4d4c170": ["gefragt ", ["time"]],
   "b309ef79a47395cb": "Warum, in einem Satz. Gilt für die Antwort, die du wählst.",
   "2aba4111ef8b63ea": [["choice"], " braucht eine Begründung."],
   "c1b3a8d67bf48697": "Erst den Agenten fragen",
@@ -4217,7 +4212,6 @@
   "c5b5baa12282ba8b": "Sie kann erst weitergehen, wenn ihre Workflow-Version wieder registriert ist.",
   "3c1a42111c032ddc": "Sie wartet darauf, dass du sie fortsetzt.",
   "a5c7dbc7c3a4452d": "Sie versucht es von selbst erneut, oder setze sie jetzt fort.",
-  "9c37dfce9fdbb448": [["workflow"], " · gestartet ", ["time"]],
   "cc1e7cb932c643db": "Schritte der Ausführung werden geladen…",
   "2f5a7fc2b59e90be": "Ausführung wird geladen…",
   "1560ba9b106abab6": "Die Ausführung konnte nicht geladen werden",
@@ -4230,9 +4224,6 @@
   "6f9212ed860d178f": "Fertig",
   "8594db67359d5fac": [["choice"], " geantwortet"],
   "65ce18ed9e68a629": [["choice"], " geantwortet: ", ["reason"]],
-  "366e81c3514df129": ["von dir, ", ["time"]],
-  "71c95a5976a3f601": ["beantwortet ", ["time"]],
-  "2f09590a7f4f03e3": ["von ", ["who"], ", ", ["time"]],
   "cd29db2808e23bcb": ["Zurückgezogen von ", ["by"], "."],
   "f6f26af74f5e9ec3": ["Zurückgezogen von ", ["by"], ": ", ["reason"]],
   "5cf1711f75abaf49": "Live ansehen",
@@ -8131,7 +8122,10 @@
     [
       "count",
       "plural",
-      { "one": [["count"], " App Stack löschen?"], "other": [["count"], " App Stacks löschen?"] }
+      {
+        "one": [["count"], " App Stack löschen?"],
+        "other": [["count"], " App Stacks löschen?"]
+      }
     ]
   ],
   "3c5203491afe6bf4": [
@@ -8183,7 +8177,10 @@
     [
       "count",
       "plural",
-      { "one": ["Worktree erstellt: ", ["list"]], "other": ["Worktrees erstellt: ", ["list"]] }
+      {
+        "one": ["Worktree erstellt: ", ["list"]],
+        "other": ["Worktrees erstellt: ", ["list"]]
+      }
     ]
   ],
   "617b5d43589a085d": "Dieser Worktree",
@@ -8304,7 +8301,6 @@
   "dd07bcf545851ad4": "Feedback konnte nicht an OpenAI gesendet werden",
   "b194c0c461e28712": ["Feedback an OpenAI gesendet.\n\nThread-ID: `", ["feedbackId"], "`"],
   "a1dbcb6bfbe48af8": ["Feedback konnte nicht an OpenAI gesendet werden.\n\n", ["errorMessage"]],
-  "7c3356f5c9b20257": "<1 Min.",
   "99176868269d7231": "Mehr",
   "9d8419ae066f8832": "Neu anordnen",
   "912fa18b4e5bb780": "Erledigt aufheben",
@@ -11721,26 +11717,6 @@
   "c8d9ad531533cb32": [["status"], " Pull Request ", ["number"], ", ", ["title"]],
   "ef739f0494c3851b": ["Thread ", ["title"], " öffnen"],
   "ccb1bd8c7385aa66": "Issue wird geladen",
-  "dd9fcfe87ea82d44": [
-    "Vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "geschlossen"
-  ],
-  "a2660cb34c30e67d": [
-    "Vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "eröffnet"
-  ],
   "115e0df4e8da2704": "Zugewiesene Personen",
   "7dd58ad67a6de5ba": "niemand",
   "325276a3fe4e9d12": "Verknüpfte Pull Requests",
@@ -11788,10 +11764,24 @@
   "8aefaf4985108644": "Automatisch aktualisieren",
   "b59f8e4bf277c055": "Alle 5 Sekunden, solange geöffnet",
   "3bf3cf64ebace7ba": [
-    ["count", "plural", { "one": [["count"], " Pod"], "other": [["count"], " Pods"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Pod"],
+        "other": [["count"], " Pods"]
+      }
+    ]
   ],
   "c1a6e39cb4073356": [
-    ["count", "plural", { "one": [["count"], " Container"], "other": [["count"], " Container"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Container"],
+        "other": [["count"], " Container"]
+      }
+    ]
   ],
   "1b07ba15c088adac": [["count"], " mit Fehlern"],
   "3ad9fe574cf15d05": ["abgerufen um ", ["time"]],
@@ -11801,7 +11791,14 @@
   "fd8bbadad25831eb": "Keine Logs entsprechen dem Filter.",
   "b4a11877daea39ca": "Kein Container hat Logs zurückgegeben.",
   "e1abf5fb9ded95b1": [
-    ["count", "plural", { "one": [["count"], " Fehler"], "other": [["count"], " Fehler"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Fehler"],
+        "other": [["count"], " Fehler"]
+      }
+    ]
   ],
   "2c9fd4d4cf5658b6": [
     [
@@ -11816,7 +11813,14 @@
   "b574f48cd62f7490": "bereit",
   "164cdb9b123e8e95": "nicht bereit",
   "292c787bd00e99a9": [
-    ["count", "plural", { "one": [["count"], " Neustart"], "other": [["count"], " Neustarts"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Neustart"],
+        "other": [["count"], " Neustarts"]
+      }
+    ]
   ],
   "9d8db7ada8ef5415": ["Vorschau von ", ["podName"], " öffnen"],
   "4ea44b8c7284c46d": ["Logs von ", ["podName"], " / ", ["containerName"], " kopieren"],
@@ -12154,14 +12158,6 @@
   ],
   "14ef7f4326f2df8f": "Laden der übrigen Dateien wiederholen",
   "129a5cce3c991555": "Keine Aktivität entspricht diesen Filtern.",
-  "eee7d2e73ea2c1eb": [
-    "Aktualisiert vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "624da266e73f125b": "Wähle eine aktuelle Zeile und dann „Entwurf in diese Zeile verschieben“ in ihrem Menü.",
   "8731a3896978fa9f": "Der Branch hat sich geändert. Lade neu, bevor du Zeilenkommentare hinzufügst.",
   "099f09dc56979b98": "Weitere Dateien werden geladen…",
@@ -13738,14 +13734,6 @@
   "136e886dfbe5951a": "Die Sprachaufnahme ist nicht bereit. Versuch es erneut.",
   "8aa3e3ac3bbc5255": "Aktualisiere T3 Code, um in einer Umgebung zu transkribieren.",
   "60fbd9ca94b40a70": ["Begründung für ", ["title"]],
-  "5609160185fd6322": [
-    "gefragt",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "15cf3d003cde7ed7": [
     {
       "i": 1,
@@ -13754,47 +13742,6 @@
     " braucht eine Begründung."
   ],
   "9de4e24c9273b496": "Diese Verbindung kann Ausführungen lesen, aber nicht beantworten.",
-  "de0fac3298075778": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " · gestartet",
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    }
-  ],
-  "4706e84535c91ec9": [
-    "von dir,",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "182751b6ee839a4a": [
-    "beantwortet",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "9697d26849df3c8d": [
-    "von ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ",",
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    }
-  ],
   "f86e230035fbc5eb": "Issues filtern",
   "34bb3200495d37ad": "Pull Requests filtern",
   "51e4c77f8ed218f0": [
@@ -14000,7 +13947,6 @@
     ["version"]
   ],
   "e126665a344fb619": ["Gesehen aus ", ["observed"]],
-  "ae12614ead202764": ["Angefragt ", ["time"]],
   "7edc09b5a4d33940": "Füge ihn nur hinzu, wenn der Rechner diesen Code anzeigt.",
   "e302302d2510a1fc": "Warten auf die Verbindung des Rechners",
   "b62ac288a6997417": "Der Schlüssel dieser Anfrage passt nicht. Lehne sie ab.",
@@ -14883,7 +14829,10 @@
     [
       "count",
       "plural",
-      { "one": [["count"], " Stack löschen"], "other": [["count"], " Stacks löschen"] }
+      {
+        "one": [["count"], " Stack löschen"],
+        "other": [["count"], " Stacks löschen"]
+      }
     ]
   ],
   "ec64cbde9ac1123b": "Plattform",
@@ -14937,5 +14886,314 @@
   "5e5dc8e38c4f5ca8": "Blocker",
   "7e56db4b6d2c9d31": "Schwerwiegend",
   "3dad3497afcf06d8": "Geringfügig",
-  "3d4254848d754189": "Hinweis"
+  "3d4254848d754189": "Hinweis",
+  "55d6547d5a55c878": "Dieses Audio konnte nicht abgespielt werden. Versuch es erneut oder speichere es, um es in einer anderen App zu öffnen.",
+  "e7f5f1c91048079e": "Öffne sie im Browser oder teile sie mit einer anderen App.",
+  "7a5fe3b80532692e": "Gruppe zurückstellen",
+  "41a56c46e2dd681d": "Gruppe loslösen",
+  "4da8560a17b4d404": "Gruppe anheften",
+  "11808094777900f8": "Gruppe wieder öffnen",
+  "6e8a03b314b28718": "Gruppe abschließen",
+  "66029954dc3532cb": "MCP-Server",
+  "9e2624f11f648c4c": "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads, deren Bilder und die Server-Konfiguration im Cache-Verzeichnis der App, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. Android kann ihn auch leeren, wenn der Speicher knapp wird.",
+  "e82d9cb4f8739fb0": [
+    "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads, deren Bilder und die Server-Konfiguration unter ",
+    ["path"],
+    " im Cache, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. iOS kann ihn auch leeren, wenn der Speicher knapp wird."
+  ],
+  "889c35cc22f62748": "MCP-Gateway",
+  "26cd67453faa971d": "T3 Code übernimmt die Anmeldung bei HTTP-MCP-Servern. Wenn du dich anderswo angemeldet hast, melde dich hier erneut an. Sobald T3 Code die Tools kennt, startet Claude Befehlsserver bei der ersten Nutzung. Soll ein Server bei jeder Sitzung starten, wähle ihn unter Einstellungen → Tools aus. Änderungen gelten nach dem Neustart des Agenten.",
+  "6c58d7f5133ae3a8": "Mit einem Beispiel beginnen",
+  "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
+  "8c876bf61f962449": "Nach einer Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen, sofern der Anbieter das unterstützt. Im Web und auf dem Desktop übernimmt Tab sie, auf Mobilgeräten die Leertaste. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Offene Threads übernehmen eine Änderung eventuell erst nach einem Neustart.",
+  "df8a013dbb54d56e": "nächsten prompt vorschlagen",
+  "a68b70b8c6e78dfc": "tab-vervollständigung",
+  "04e194d3cc7ae81e": "autovervollständigung",
+  "6d094f19f872ffda": "Werkzeuge",
+  "ee8e6f38359d106a": "MCP-Server",
+  "5eaae12d8b0208db": "Gateway",
+  "57f61620a52a9a16": "Connector",
+  "eeb001ea5e6cefc8": "Das Modell konnte nicht entladen werden",
+  "dc6f407ba5e69d41": "Modell im Speicher",
+  "64b7380f4187297c": "Die Spracherkennung ist gerade beschäftigt.",
+  "0f9626425493a0bf": "Es ist kein Sprachmodell geladen.",
+  "7a04546cd84a02fd": "Das Modell wird bei der nächsten Transkription erneut geladen.",
+  "4e571ddcd370f1fc": "Jetzt entladen",
+  "bb79a7ca8beeecaf": "Secret hinzufügen",
+  "d081e3732b61a373": "Schlüssel oder Passwort hinzufügen, außerhalb des Chats gespeichert",
+  "0019e97b2f3494a0": "Aktivieren",
+  "10ebf59714ace649": "Server aus den eigenen Konfigurationen deiner Agenten. Füge einen im Web oder auf dem Desktop zu T3 Code hinzu.",
+  "9f91196ac3d30cab": "Konfigurationen deiner Agenten werden gelesen …",
+  "8deba54eb5e045d1": "Konfigurationen deiner Agenten konnten nicht gelesen werden",
+  "c0de756bfd28035a": "Keine MCP-Server gefunden",
+  "db6d9be9e4adf903": "Weder Claude, Codex, Grok Build, Kiro, Antigravity noch fx nennt einen in seiner Konfiguration.",
+  "5b58929ccaaf1135": "SSE-Transport",
+  "e24849f4b9104688": "Hinzugefügt",
+  "cef1b6a90a93731d": "Nicht unterstützt",
+  "cc40fa7b1a0a2f5b": "Diesen Schlüssel privat speichern?",
+  "2cb9e12025a5b275": "Diese Schlüssel privat speichern?",
+  "be73d131bed13c80": [
+    ["names"],
+    " sieht wie ein API-Schlüssel aus. Speichere ihn in einer privaten Datei, dann zeigt der Chat nur seinen Namen. Die Befehle des Agenten können ihn 24 Stunden lang lesen."
+  ],
+  "fc14e544fd463669": [
+    ["names"],
+    " sehen wie API-Schlüssel aus. Speichere sie in privaten Dateien, dann zeigt der Chat nur ihre Namen. Die Befehle des Agenten können sie 24 Stunden lang lesen."
+  ],
+  "701a74d85479226f": "Secret hinzufügen",
+  "2006d0a0a9f8ebcb": "Name",
+  "8952c7b5414527c2": "Zur Nachricht hinzufügen",
+  "6ea1dcffff0db492": "Diese Nachricht hat bereits einen Schlüssel mit diesem Namen.",
+  "f5a4f5ff72463432": "Verwende Buchstaben, Ziffern und Unterstriche, beginnend mit einem Buchstaben oder Unterstrich.",
+  "045c9363e47784ef": "Secret konnte nicht gespeichert werden. Versuche es erneut.",
+  "3e18133e696d7e8c": "Als Text einfügen",
+  "f68ff0d3f701cb10": "Privat speichern",
+  "be8d454af1a073e6": "Der Schlüssel wurde aus deinem Entwurf entfernt. Füge ihn erneut ein, um es noch einmal zu versuchen.",
+  "cbf47c59b0ae22c4": "Angemeldet",
+  "a41f942a5d5544d7": "Anmeldung erforderlich",
+  "c7b3ae5f93e6f973": "Weitere Server",
+  "e68dd637d9cfef4e": "Das MCP-Gateway ist aus, daher kannst du dich hier nicht anmelden.",
+  "ebdbdde697bb064d": "Das MCP-Gateway ist aus, daher nutzen Agenten diese Anmeldungen nicht.",
+  "8fe865d8891b046f": "Das MCP-Gateway ist aus. Schalte es unter Labs ein, um Anmeldungen hier zu nutzen.",
+  "62f675cebd956a18": "Deaktiviert",
+  "e2ee6e4a9f2bcaaa": "In den Einstellungen deaktiviert. T3 Code ist weiterhin angemeldet.",
+  "0462bb0803bc46c8": "Lokal",
+  "cc1a9b02fe13c9a9": "Läuft auf diesem Rechner. T3 Code ist weiterhin angemeldet.",
+  "4fb23f60717d69d3": "Nur HTTP",
+  "507dc2d8e54de112": "Unverschlüsseltes HTTP zu einem anderen Rechner; T3 Code sendet keine Anmeldung dorthin. T3 Code ist weiterhin angemeldet.",
+  "500ee9f256ddaf2f": "Nicht vertrauenswürdiges Zertifikat",
+  "75bda118b81be0be": "T3 Code konnte das TLS-Zertifikat des MCP-Servers beim Prüfen der Anmeldeoptionen nicht verifizieren. Wenn du eine private Zertifizierungsstelle verwendest, setze NODE_EXTRA_CA_CERTS auf den Pfad zu ihrer PEM-Datei und starte den T3 Code-Server neu.",
+  "eb18941d08cbd941": "Nicht erreichbar",
+  "56f2dbd498ad43c7": "Konnte ihn nicht erreichen, um eine Anmeldung zu prüfen.",
+  "6e26e63dc5feafca": "Nutzt Header",
+  "2c61b7165fa9c4bb": "Nutzt die hier gesetzten Header. Jeder Agent in diesem Projekt erhält ihn.",
+  "f32721eb9465ffc3": "Nutzt die hier gesetzten Header. Jeder Agent erhält ihn.",
+  "599789f783e8fee1": "Keine Anmeldung",
+  "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
+  "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
+  "ad480c858a398334": "Läuft auf diesem Computer.",
+  "9707bea3eb79cb1a": "Unverschlüsseltes HTTP zu einem anderen Rechner; T3 Code sendet keine Anmeldung dorthin.",
+  "87f474254f5564fe": "In den Einstellungen deaktiviert.",
+  "d6064ab3de2ceb9b": "Diesen Sendeversuch vergessen?",
+  "95f6e6eb39eb739a": "Die Zustellung wurde nicht bestätigt. Die ursprüngliche Nachricht kann noch ankommen.",
+  "5862b59a59f2ffb3": "Dein Entwurf bleibt hier. Wenn du diesen Versuch vergisst, startet ein erneutes Senden einen separaten Nebenchat.",
+  "2aabcddd7a2b2a6b": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB über T3 Connect. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
+  "41bbc658cf19dbe0": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB für diese Verbindung. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
+  "945d51eefb352167": "Ein Gast hat diesem Thread eine Nachricht geschickt. Sieh sie dir an, bevor du den Thread zurückstellst.",
+  "8d7d4c2cb1e435e6": ["Anbieter wird erneut versucht (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Anbieter wiederhergestellt (", ["progress"], " Versuch)"],
+        "other": ["Anbieter wiederhergestellt (", ["progress"], " Versuche)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Nutzungslimit nach ", ["progress"], " Versuch erreicht"],
+        "other": ["Nutzungslimit nach ", ["progress"], " Versuchen erreicht"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Anbieterfehler nach ", ["progress"], " Versuch"],
+        "other": ["Anbieterfehler nach ", ["progress"], " Versuchen"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Wiederholung beim Anbieter gestoppt (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Neuer Versuch in ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Neuer Versuch in ", ["delay"], " s."],
+  "9934be8a15d616f3": [["amount"], " (teilweise)"],
+  "624eea0e74492d5d": "Diese Datei wird im Dateibetrachter geöffnet.",
+  "6d55f7af5d5b5d2c": "Öffnen",
+  "0a669d9783403000": "Diff öffnen",
+  "9e0d01a5e08c6f0a": "Diese Zeile ist zu lang für Screenreader. Deaktiviere den Zeilenumbruch, um sie zu lesen.",
+  "01bec54f937f8e44": "Personen werden gesucht...",
+  "a36c546f930bd744": "Mit einem Beispiel beginnen",
+  "44b60fcd0e8fdf12": "Dieser Verbindung fehlt die Berechtigung, Einstellungen in der ausgewählten Umgebung zu ändern.",
+  "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
+  "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
+  "737cf82c622fa96f": "Mit jeder Claude-Sitzung starten",
+  "ed16b7112186fcee": "In deinen Agenten gefunden",
+  "8459848bb2b3b3ec": "MCP-Server werden geprüft …",
+  "01d3bf21b276a7dc": "MCP-Server konnten nicht geprüft werden",
+  "ab2634e4754978dc": "Keine MCP-Server",
+  "474caea13d8fc842": "In dieser Umgebung sind keine MCP-Server konfiguriert.",
+  "68175de4e6df4d1d": [["server"], " entfernen?"],
+  "b29ec552c308203a": "T3 Code meldet dich ab, sofern keine andere Konfiguration diese Anmeldung verwendet.",
+  "4f168b63675a02e1": "Agenten erhalten ihn nicht mehr über T3 Code.",
+  "3945df5ce3096fc9": ["Abmelden von ", ["server"]],
+  "ca1bdac0c5379462": [["server"], " erneut prüfen"],
+  "2354a8fa6832f30f": [["server"], " für Agenten in T3 Code wieder aktivieren"],
+  "961326a902d7b9df": [["server"], " aus T3 Code entfernen"],
+  "8d152cc8a5489b5d": "Wert",
+  "dabce79473702a2b": "Gruppe reaktivieren",
+  "eb14d290369ac632": "Gruppe zurückstellen…",
+  "4c8a1ee83d5e3939": "Gruppe konnte nicht zurückgestellt werden",
+  "e91952ce5869d80c": "jetzt",
+  "a97d902d2ae15d65": [["count"], " Min."],
+  "0cb3ef0a31d378bd": [["count"], " Std."],
+  "1c5bbc27975de5fd": [["count"], " T."],
+  "b14f3ea04823081f": "gerade eben",
+  "e8218ab1e3f848fe": ["vor ", ["count"], " Min."],
+  "2ca22ce96f00d9a1": ["vor ", ["count"], " Std."],
+  "fa500368c74b6c98": ["vor ", ["count"], " T."],
+  "72cd46bcad05b934": "her",
+  "9f42ea1a264a99bd": [
+    "Geöffnet ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "dd64ea6549b72a54": [
+    "Geschlossen ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "0ae5631a48a3f69f": [
+    "Aktualisiert ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "9da2c420fd6b4f71": [
+    "Angefragt ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "6788f89a9d8b676d": [
+    "gefragt ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "82db057fe2984d62": [
+    "beantwortet ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "87b26e723e2264c4": [
+    "von dir, ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "f1acf6250b2122a1": [
+    "von ",
+    ["who"],
+    ", ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "0423fedc1a75d222": [
+    ["workflow"],
+    " · gestartet ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "e28153207f21dbf5": "Täglich um 02:00",
+  "c7ad0565a997b609": "Nächtliche Abhängigkeitsprüfung",
+  "a9578aef80c2bf95": "Veraltete Abhängigkeiten aktualisieren und einen PR öffnen, wenn die Tests bestehen.",
+  "e8026bc1ecebaeb9": "Werktags um 09:30",
+  "6e3e60deba762662": "Neue Issues sichten",
+  "4d9fd9a664938601": "Seit gestern eröffnete Issues labeln und zusammenfassen.",
+  "3a213909e52af774": "Alle 6 Stunden",
+  "6cb54d08789d796f": "Instabile Tests beobachten",
+  "0b56144cfba079e9": "Die instabile Testsuite erneut ausführen und Tests melden, die zweimal fehlgeschlagen sind.",
+  "69b9a667f6add019": ["Referenz in ", ["source"]]
 }

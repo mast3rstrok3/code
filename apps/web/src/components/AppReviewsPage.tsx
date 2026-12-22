@@ -28,10 +28,10 @@ export function AppReviewsPage() {
   const environmentId = usePageEnvironmentId(search.env);
   const reviews = useRecentAppReviews(environmentId);
   const summaries = reviews.data ?? [];
-  const selected = summaries.find((summary) => summary.id === search.review) ?? null;
+  const selected = summaries.find((summary) => summary.id === search.appReview) ?? null;
 
   const select = (reviewId: string | undefined) =>
-    void navigate({ search: (current) => ({ ...current, review: reviewId }), replace: true });
+    void navigate({ search: (current) => ({ ...current, appReview: reviewId }), replace: true });
 
   return (
     <SidebarInset
