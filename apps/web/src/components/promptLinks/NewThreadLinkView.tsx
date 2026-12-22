@@ -39,6 +39,7 @@ import { isElectron } from "~/env";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useClientSettings, usePrimarySettings } from "~/hooks/useSettings";
 import { useScratchProject } from "~/hooks/useScratchProject";
+import { readNewThreadProject } from "~/lib/newThreadProject";
 import { newProjectId } from "~/lib/utils";
 import { resolveDefaultThreadOwnerUserId } from "@t3tools/shared/workspaceUsers";
 import { readThreadShells, useProjects, waitForProject } from "~/state/entities";
@@ -318,10 +319,11 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
     setStarted(true);
     const pullRequestThread = localPullRequestThread ?? serverPullRequestThread ?? undefined;
     const repository = link.kind === "new" ? link.repository : link.pullRequest.repository;
-    const project =
+    const recentProject =
       repository === null
         ? undefined
         : findPromptLinkProjects(recentProjects(decisionThreads), repository)[0];
+    const project = recentProject && readNewThreadProject(recentProject);
     if (pullRequestThread !== undefined) {
       setState({ status: "opened" });
       setLaunch({ kind: "thread", thread: pullRequestThread });

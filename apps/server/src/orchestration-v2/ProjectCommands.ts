@@ -1,5 +1,6 @@
 import type { WorkspaceUserId, PreviewRecordingMode } from "@t3tools/contracts";
-import { graphemeSegmenter } from "../utils/graphemePrefix.ts";
+import { graphemeSegmenter } from "@t3tools/shared/graphemes";
+
 import {
   type CommandId,
   type EventId,

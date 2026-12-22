@@ -10,10 +10,12 @@ const decodeEnvironmentId = Schema.decodeUnknownOption(EnvironmentId);
 export const Route = createFileRoute("/_chat/app-reviews")({
   validateSearch: (
     raw: Record<string, unknown>,
-  ): { env?: EnvironmentId | undefined; review?: string | undefined } => ({
+  ): { env?: EnvironmentId | undefined; appReview?: string | undefined } => ({
     env: Option.getOrUndefined(decodeEnvironmentId(raw.env)),
-    review:
-      typeof raw.review === "string" && raw.review.trim() ? raw.review.slice(0, 200) : undefined,
+    appReview:
+      typeof raw.appReview === "string" && raw.appReview.trim()
+        ? raw.appReview.slice(0, 200)
+        : undefined,
   }),
   component: AppReviewsPage,
 });

@@ -10,11 +10,13 @@ import {
   APP_STACK_STATUS_FILTERS,
   appStackBundleApps,
   appStackMatchesStatusFilter,
+  appStackPlatformMembers,
   appStackProtectionAction,
   appStackSelectionState,
   appStackStatusFilterCounts,
   type AppStackStatusFilter,
   isProtectedAppStack,
+  primaryPreviewForStack,
   reconcileAppStackIds,
 } from "@t3tools/client-runtime/app-stack-panel";
 import { type AppStack, EnvironmentId, ThreadId } from "@t3tools/contracts";
@@ -190,6 +192,8 @@ export function AppStackListSheet({
           <AppStackListRow
             stack={item}
             bundleApps={appStackBundleApps(item, stacks)}
+            frontendUrls={frontendUrls(item, stacks)}
+            onOpenUrl={(url) => void actions.openUrl(url)}
             current={threadStacks.some((stack) => stack.id === item.id)}
             selecting={selecting}
             selected={selection.has(item.id)}
@@ -227,9 +231,25 @@ export function AppStackListSheet({
   );
 }
 
+interface FrontendUrl {
+  readonly app: string | null;
+  readonly url: string;
+}
+
+/** A platform record runs no pods; its member apps carry the URLs. */
+function frontendUrls(stack: AppStack, stacks: ReadonlyArray<AppStack>): FrontendUrl[] {
+  const platform = stack.platform === true;
+  return (platform ? appStackPlatformMembers(stack, stacks) : [stack]).flatMap((target) => {
+    const preview = primaryPreviewForStack(target);
+    return preview ? [{ app: platform ? (target.app ?? target.id) : null, url: preview.url }] : [];
+  });
+}
+
 function AppStackListRow(props: {
   readonly stack: AppStack;
   readonly bundleApps: ReadonlyArray<string> | null;
+  readonly frontendUrls: ReadonlyArray<FrontendUrl>;
+  readonly onOpenUrl: (url: string) => void;
   readonly current: boolean;
   readonly selecting: boolean;
   readonly selected: boolean;
@@ -288,6 +308,22 @@ function AppStackListRow(props: {
             {detail}
           </Text>
         </View>
+        {props.frontendUrls.map((frontend) => (
+          <Pressable
+            key={frontend.url}
+            accessibilityRole="link"
+            accessibilityLabel={gt`Open ${{ url: frontend.url }}`}
+            disabled={props.selecting}
+            hitSlop={4}
+            onPress={() => props.onOpenUrl(frontend.url)}
+            className="active:opacity-60"
+          >
+            <Text textRole="footnote" className="text-primary-text" numberOfLines={2}>
+              {frontend.app ? `${frontend.app}: ` : ""}
+              {frontend.url.replace(/^https?:\/\//u, "")}
+            </Text>
+          </Pressable>
+        ))}
       </View>
       {props.pending ? (
         <AppActivityIndicator size="small" />
